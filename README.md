@@ -202,9 +202,11 @@ Severities above are the same in `embedded`, `strict`, `embedded-next`, and `str
 
 [`eslint-plugin-unicorn`](https://github.com/sindresorhus/eslint-plugin-unicorn) is a high-quality, widely used plugin that we **strongly recommend** — but it is built for modern JavaScript, not SFMC's **SSJS** runtime. SFMC SSJS runs on a JINT-based ES3/ES5-era engine that lacks many built-ins (`Array#includes`, `String#startsWith`, `Set`, `Map`, `Math.trunc`, spread `...`, ES modules, `async`/`await`, …). CloudPage probes found zero-argument string `slice()` throwing after a working `"Hello".substring()` call. Native `Object.fromEntries`, `toReversed`, `toSorted`, `toSpliced`, `replaceAll`, `matchAll` and `structuredClone` were unavailable: `typeof` returned `undefined` and direct calls threw, both without Core and with Core 1.1.1 or 1.1.5.
 
-For Unicorn **80.0.0**, the SSJS compatibility overrides disable **83** of its **340** enabled recommended rules: API/syntax incompatibilities, recorded runtime-semantic hazards, and diagnostic-only pressure toward unsafe changes. Unicorn **76** stays supported: the override list is the union of the v76 and v80 audits. The v80 re-audit also found 19 rules whose fixes or suggestions were already unsafe in v76 — 15 unchanged, 4 reaching more code in v80 (for example `value ||= "none"`, `1_133_955`, `"\u{E9}"`, `replaceAll`, arrow functions); they are now off for both versions. Some paths are conditionally inert under strict ES5 parsing. The other **258** remain active; this classification is not a blanket runtime-safety guarantee or new live SFMC verification.
+For Unicorn **80.0.0**, **83** of its **340** enabled recommended rules must not run on SSJS: API/syntax incompatibilities, recorded runtime-semantic hazards, and diagnostic-only pressure toward unsafe changes. The other **257** were audited as safe for SSJS; this is not a blanket runtime-safety guarantee. The v80 audit also found 19 rules whose fixes or suggestions were already unsafe in v76 — 15 unchanged, 4 reaching more code in v80 (for example `value ||= "none"`, `1_133_955`, `"\u{E9}"`, `replaceAll`, arrow functions); they are off for both versions.
 
-**Unicorn is optional; Unicorn 76 and 80 composition is upstream-supported on ESLint 10.4.0+, while the base SFMC plugin supports ESLint 10.0.0+.** The higher integration floor comes from the declared ESLint peer range of `eslint-plugin-unicorn@76`/`@80` and does not raise `eslint-plugin-sfmc`'s package-wide peer minimum. When you enable Unicorn, the matching SSJS protections are required. Include `unicorn-ssjs` when Unicorn covers standalone SSJS and `unicorn-ssjs-embedded` when it covers embedded SSJS. The example below covers both scopes, so both overrides are required. `eslint-plugin-sfmc` does **not** depend on or load unicorn. The override configs are plain rules objects with **no** `plugins` key, so they only resolve when your own unicorn config (which registers the `unicorn` plugin) is loaded **earlier** in the flat-config array. Insert each sfmc override **object** directly **after** it; only the `recommended` and `embedded` arrays are spread:
+**Supported unicorn versions: `>=57.0.0 <=80.0.0`** (optional peer dependency). 57.0.0 is the first ESM-only, flat-config-only unicorn. The ceiling is exactly the newest audited version: every unicorn release, patches included, can change what an autofix writes, so it is audited before `eslint-plugin-sfmc` allows it. Unicorn 76 and 80 were audited rule by rule; 77–79 are covered by the 76 → 80 comparison, and 57–75 were not audited. Unicorn 66 and later require ESLint **10.4.0+**; the base SFMC plugin supports ESLint 10.0.0+.
+
+Add your unicorn config, then spread `sfmc.unicornSsjs(eslintPluginUnicorn)` **after** it. For standalone `.ssjs` files and SSJS embedded in HTML, it turns off every unicorn rule that no audit marked safe — including rules a newer unicorn adds or renames, and rules you enabled yourself. The audited rules keep whatever your unicorn config sets. Pass the same unicorn object your config uses.
 
 ```js
 import sfmc from 'eslint-plugin-sfmc';
@@ -218,19 +220,13 @@ export default [
   },
   ...sfmc.configs.recommended,
   ...sfmc.configs.embedded, // AMPscript + SSJS embedded in HTML (<script runat="server">)
-  sfmc.configs['unicorn-ssjs'], // REQUIRED: protect standalone SSJS from the 83 incompatible rules
-  sfmc.configs['unicorn-ssjs-embedded'], // REQUIRED: protect SSJS embedded in HTML
+  ...sfmc.unicornSsjs(eslintPluginUnicorn), // REQUIRED: only audited unicorn rules run on SSJS
 ];
 ```
 
-| Config                                  | Files            | What it does                                              |
-| --------------------------------------- | ---------------- | --------------------------------------------------------- |
-| `sfmc.configs['unicorn-ssjs']`          | `**/*.ssjs`      | Turns off the 83 SFMC-incompatible unicorn rules for SSJS |
-| `sfmc.configs['unicorn-ssjs-embedded']` | `**/*.html/*.js` | Same 83-rule override for SSJS embedded in HTML           |
-
 Scope the complete Unicorn preset to JavaScript/SSJS, not custom AMPscript, Handlebars or MSO ASTs. Clearing its builtin map prevents modern globals leaking into SSJS; other matching configs can still supply globals. The SFMC presets do not enable general `no-undef` checking, and extracted HTML server blocks are linted independently.
 
-Only **83** of unicorn's 340 enabled recommended rules (v80) are overridden — the other **257** stay active. If you don't use unicorn, omit these configs entirely. For the full rule-by-rule breakdown (with rationale and SFMC evidence links, audited against unicorn v76.0.0 and v80.0.0), see [docs/unicorn-compatibility.md](docs/unicorn-compatibility.md).
+The earlier setup still works: `sfmc.configs['unicorn-ssjs']` (`**/*.ssjs`) and `sfmc.configs['unicorn-ssjs-embedded']` (`**/*.html/*.js`) turn off exactly the 83 rules, but leave any rule outside the audits on. If you don't use unicorn, omit all of these. For the full rule-by-rule breakdown (with rationale and SFMC evidence links), see [docs/unicorn-compatibility.md](docs/unicorn-compatibility.md).
 
 ## Processors
 

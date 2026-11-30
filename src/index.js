@@ -524,6 +524,275 @@ const unicornSsjsOffRules = {
     'unicorn/prefer-simple-sort-comparator': 'off',
 };
 
+/**
+ * Every `eslint-plugin-unicorn` rule the newest audit marked safe for SSJS
+ * (verdict `active` there and not in `unicornSsjsOffRules`). A rule only an
+ * older audit covered stays off: the newest version was not checked for it.
+ * `unicornSsjs()` leaves these to the user's own
+ * unicorn config and turns every other unicorn rule off for SSJS, so renamed,
+ * new or unaudited rules stay off until an audit adds them here.
+ * tests/unicorn-function.test.js keeps this list equal to audit/unicorn/.
+ */
+const unicornSsjsActiveRules = new Set([
+    'better-dom-traversing',
+    'catch-error-name',
+    'class-reference-in-static-methods',
+    'consistent-assert',
+    'consistent-boolean-name',
+    'consistent-class-member-order',
+    'consistent-compound-words',
+    'consistent-conditional-object-spread',
+    'consistent-empty-array-spread',
+    'consistent-existence-index-check',
+    'consistent-export-decorator-position',
+    'consistent-function-scoping',
+    'consistent-json-file-read',
+    'consistent-optional-chaining',
+    'consistent-template-literal-escape',
+    'consistent-tuple-labels',
+    'default-export-style',
+    'empty-brace-spaces',
+    'error-message',
+    'escape-case',
+    'expiring-todo-comments',
+    'explicit-length-check',
+    'explicit-timer-delay',
+    'filename-case',
+    'import-style',
+    'isolated-functions',
+    'max-nested-calls',
+    'name-replacements',
+    'new-for-builtins',
+    'no-abusive-eslint-disable',
+    'no-accessor-recursion',
+    'no-anonymous-default-export',
+    'no-array-concat-in-loop',
+    'no-array-fill-with-reference-type',
+    'no-array-from-fill',
+    'no-array-reduce',
+    'no-asterisk-prefix-in-documentation-comments',
+    'no-async-iterator-callback',
+    'no-await-expression-member',
+    'no-await-in-promise-methods',
+    'no-blob-to-file',
+    'no-break-in-nested-loop',
+    'no-canvas-to-image',
+    'no-chained-comparison',
+    'no-collection-bracket-access',
+    'no-conflicting-constraints',
+    'no-confusing-array-splice',
+    'no-confusing-array-with',
+    'no-console-spaces',
+    'no-constant-zero-expression',
+    'no-declarations-before-early-exit',
+    'no-document-cookie',
+    'no-double-comparison',
+    'no-duplicate-if-branches',
+    'no-duplicate-logical-operands',
+    'no-duplicate-loops',
+    'no-duplicate-set-values',
+    'no-empty-file',
+    'no-error-property-assignment',
+    'no-exports-in-scripts',
+    'no-global-object-property-assignment',
+    'no-incomplete-accessor-override',
+    'no-incorrect-query-selector',
+    'no-incorrect-template-string-interpolation',
+    'no-ineffective-csp-directives',
+    'no-invalid-argument-count',
+    'no-invalid-boolean-attribute-value',
+    'no-invalid-character-comparison',
+    'no-invalid-dom-token',
+    'no-invalid-fetch-options',
+    'no-invalid-integrity',
+    'no-invalid-intl-options',
+    'no-invalid-property-descriptor',
+    'no-invalid-remove-event-listener',
+    'no-invalid-response-options',
+    'no-invalid-style-set-property',
+    'no-invalid-temporal-arithmetic',
+    'no-invalid-url-protocol-comparison',
+    'no-invalid-well-known-symbol-methods',
+    'no-late-current-target-access',
+    'no-late-event-control',
+    'no-leading-empty-lines',
+    'no-lonely-if',
+    'no-loop-iterable-mutation',
+    'no-magic-array-flat-depth',
+    'no-mismatched-map-key',
+    'no-misrefactored-assignment',
+    'no-multiple-promise-resolver-calls',
+    'no-named-default',
+    'no-negated-array-predicate',
+    'no-negated-comparison',
+    'no-negated-condition',
+    'no-negation-in-equality-check',
+    'no-nested-ternary',
+    'no-new-buffer',
+    'no-non-function-verb-prefix',
+    'no-nonstandard-builtin-properties',
+    'no-null',
+    'no-object-as-default-parameter',
+    'no-object-methods-with-collections',
+    'no-optional-chaining-on-undeclared-variable',
+    'no-prevent-default-in-passive-listener',
+    'no-process-exit',
+    'no-return-array-push',
+    'no-selector-as-dom-name',
+    'no-shorthand-property-overrides',
+    'no-single-promise-in-promise-methods',
+    'no-static-only-class',
+    'no-subtraction-comparison',
+    'no-thenable',
+    'no-this-assignment',
+    'no-this-outside-of-class',
+    'no-top-level-assignment-in-function',
+    'no-top-level-side-effects',
+    'no-transition-all',
+    'no-typeof-undefined',
+    'no-uncalled-method',
+    'no-undeclared-class-members',
+    'no-unnecessary-array-flat-depth',
+    'no-unnecessary-array-flat-map',
+    'no-unnecessary-await',
+    'no-unnecessary-boolean-comparison',
+    'no-unnecessary-fetch-options',
+    'no-unnecessary-global-this',
+    'no-unnecessary-nested-ternary',
+    'no-unnecessary-parameters',
+    'no-unnecessary-polyfills',
+    'no-unnecessary-slice-end',
+    'no-unnecessary-string-trim',
+    'no-unreadable-array-destructuring',
+    'no-unreadable-for-of-expression',
+    'no-unreadable-iife',
+    'no-unreadable-object-destructuring',
+    'no-unsafe-buffer-conversion',
+    'no-unsafe-json-serialization',
+    'no-unsafe-promise-all-settled-values',
+    'no-unsafe-property-key',
+    'no-unsafe-sqlite-interpolation',
+    'no-unsafe-string-replacement',
+    'no-unused-builtin-method-return',
+    'no-unused-iterator-helper',
+    'no-url-in-search-params',
+    'no-useless-boolean-cast',
+    'no-useless-collection-argument',
+    'no-useless-compound-assignment',
+    'no-useless-concat',
+    'no-useless-continue',
+    'no-useless-delete-check',
+    'no-useless-else',
+    'no-useless-error-capture-stack-trace',
+    'no-useless-fallback-in-spread',
+    'no-useless-iterator-to-array',
+    'no-useless-length-check',
+    'no-useless-logical-operand',
+    'no-useless-override',
+    'no-useless-promise-resolve-reject',
+    'no-useless-re-export',
+    'no-useless-recursion',
+    'no-useless-set-construction',
+    'no-useless-spread',
+    'no-useless-switch-case',
+    'no-useless-template-literals',
+    'no-using-resource-escape',
+    'no-zero-fractions',
+    'number-literal-case',
+    'operator-assignment',
+    'prefer-abort-signal-any',
+    'prefer-abort-signal-timeout',
+    'prefer-add-event-listener',
+    'prefer-add-event-listener-options',
+    'prefer-aggregate-error',
+    'prefer-array-from-map',
+    'prefer-array-from-range',
+    'prefer-array-iterable-methods',
+    'prefer-array-slice',
+    'prefer-await',
+    'prefer-bigint-literals',
+    'prefer-blob-reading-methods',
+    'prefer-block-statement-over-iife',
+    'prefer-boolean-return',
+    'prefer-class-fields',
+    'prefer-classlist-toggle',
+    'prefer-combined-guards',
+    'prefer-continue',
+    'prefer-direct-iteration',
+    'prefer-dom-node-append',
+    'prefer-dom-node-html-methods',
+    'prefer-dom-node-remove',
+    'prefer-dom-node-replace-children',
+    'prefer-dom-node-text-content',
+    'prefer-early-return',
+    'prefer-else-if',
+    'prefer-event-target',
+    'prefer-flat-math-min-max',
+    'prefer-get-or-insert-computed',
+    'prefer-global-number-constants',
+    'prefer-global-this',
+    'prefer-has-check',
+    'prefer-hoisting-branch-code',
+    'prefer-identifier-import-export-specifiers',
+    'prefer-iterable-in-constructor',
+    'prefer-iterator-to-array',
+    'prefer-iterator-to-array-at-end',
+    'prefer-keyboard-event-key',
+    'prefer-location-assign',
+    'prefer-math-abs',
+    'prefer-math-constants',
+    'prefer-math-min-max',
+    'prefer-minimal-ternary',
+    'prefer-modern-dom-apis',
+    'prefer-object-destructuring-defaults',
+    'prefer-observer-apis',
+    'prefer-options-parameter',
+    'prefer-path2d',
+    'prefer-private-class-fields',
+    'prefer-promise-static-methods',
+    'prefer-promise-try',
+    'prefer-promise-with-resolvers',
+    'prefer-prototype-methods',
+    'prefer-query-selector',
+    'prefer-queue-microtask',
+    'prefer-response-static-json',
+    'prefer-scoped-selector',
+    'prefer-short-escape-sequences',
+    'prefer-simple-condition-first',
+    'prefer-simplified-conditions',
+    'prefer-single-array-predicate',
+    'prefer-single-call',
+    'prefer-single-object-destructuring',
+    'prefer-smaller-scope',
+    'prefer-split-limit',
+    'prefer-switch',
+    'prefer-ternary',
+    'prefer-then-catch',
+    'prefer-toggle-attribute',
+    'prefer-type-error',
+    'prefer-type-literal-last',
+    'prefer-unary-minus',
+    'prefer-url-can-parse',
+    'prefer-url-href',
+    'prefer-while-loop-condition',
+    'relative-url-style',
+    'require-array-join-separator',
+    'require-css-escape',
+    'require-module-attributes',
+    'require-module-specifiers',
+    'require-number-to-fixed-digits-argument',
+    'require-passive-events',
+    'require-proxy-trap-boolean-return',
+    'require-spread-parentheses',
+    'require-text-decoder-streaming',
+    'single-line-block-comment-style',
+    'switch-case-braces',
+    'switch-case-break-position',
+    'template-indent',
+    'text-encoding-identifier-case',
+    'throw-new-error',
+]);
+
 // ── MSO / Outlook email rule configs (auto-included, no separate plugin load) ──
 
 /**
@@ -918,7 +1187,7 @@ plugin.configs = {
     // ── Required overrides when eslint-plugin-unicorn covers SSJS ────────────
 
     /**
-     * REQUIRED when unicorn covers standalone `.ssjs` files: turns off the 60
+     * REQUIRED when unicorn covers standalone `.ssjs` files: turns off the 83
      * unicorn recommended rules incompatible with SFMC SSJS. Plain rules object with NO
      * `plugins` key — eslint-plugin-sfmc does not load unicorn. Insert this object
      * AFTER your own unicorn config (which registers the `unicorn` plugin);
@@ -932,7 +1201,7 @@ plugin.configs = {
     },
 
     /**
-     * REQUIRED when unicorn covers SSJS embedded in HTML: same 60-rule override
+     * REQUIRED when unicorn covers SSJS embedded in HTML: same 83-rule override
      * for virtual `**\/*.html/*.js` files. Insert AFTER your unicorn config.
      * Omit this config if unicorn is not enabled for embedded SSJS.
      */
@@ -941,6 +1210,43 @@ plugin.configs = {
         files: ['**/*.html/*.js'],
         rules: { ...unicornSsjsOffRules },
     },
+};
+
+/**
+ * One-line unicorn setup for SSJS (standalone `.ssjs` and SSJS embedded in
+ * HTML). Pass the `eslint-plugin-unicorn` object you import and spread the
+ * result after your own unicorn config:
+ *
+ *     ...sfmc.unicornSsjs(eslintPluginUnicorn)
+ *
+ * Every rule of the given unicorn version that no audit marked safe for SSJS
+ * is turned off; the audited rules keep whatever your unicorn config sets.
+ * Only `'off'` is written, so a rule missing from an older or newer unicorn
+ * never causes a "Could not find rule" error.
+ *
+ * @param {{ rules: object }} unicorn - The imported eslint-plugin-unicorn plugin.
+ * @returns {object[]} Flat config objects to spread into the config array.
+ */
+plugin.unicornSsjs = function unicornSsjs(unicorn) {
+    if (!unicorn || typeof unicorn.rules !== 'object' || unicorn.rules === null) {
+        throw new TypeError(
+            'sfmc.unicornSsjs(unicorn) expects the imported eslint-plugin-unicorn plugin',
+        );
+    }
+    const rules = {};
+    for (const name of Object.keys(unicorn.rules)) {
+        if (!unicornSsjsActiveRules.has(name)) {
+            rules[`unicorn/${name}`] = 'off';
+        }
+    }
+    return [
+        {
+            name: 'sfmc/unicorn-ssjs-allowlist',
+            files: ['**/*.ssjs', '**/*.html/*.js'],
+            plugins: { unicorn },
+            rules,
+        },
+    ];
 };
 
 export default plugin;

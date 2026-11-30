@@ -1893,6 +1893,11 @@ ssjsTester.run('ssjs-no-unavailable-method', ssjsNoUnavailableMethod, {
         },
 
         // ── KNOWN_UNSUPPORTED static members (no polyfill, suggestion only) ───
+        // Cataloged in ssjs-data 2.2.0
+        {
+            code: 'var o = { a: 1 }; Object.hasOwn(o, "a");',
+            errors: [{ messageId: 'unavailableNoPolyfill' }],
+        },
         {
             code: 'JSON.parse("{}");',
             errors: [

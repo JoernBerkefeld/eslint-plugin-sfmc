@@ -42,13 +42,19 @@
         "handlebars-data": "^0.8.2",
         "mso-conditional-parser": "^2.0.1",
         "sfmc-handlebars-parser": "^0.2.1",
-        "ssjs-data": "^2.1.3"
+        "ssjs-data": "^2.2.0"
     },
     "peerDependencies": {
-        "eslint": ">=10.0.0"
+        "eslint": ">=10.0.0",
+        "eslint-plugin-unicorn": ">=57.0.0 <=80.0.0"
+    },
+    "peerDependenciesMeta": {
+        "eslint-plugin-unicorn": {
+            "optional": true
+        }
     },
     "scripts": {
-        "test": "node --test tests/release-safeguards.test.js tests/metadata.test.js && node --test tests/rules.test.js && node --test tests/deprecated-catalog.test.js && node --test tests/fixtures.test.mjs && node --test tests/autofix-manual.test.mjs && node --test tests/unicorn-protection.test.js tests/unicorn-hazards.test.js tests/unicorn-configs.test.js tests/unicorn-audit-database.test.js && node --test tests/unicorn-minimum.test.js",
+        "test": "node --test tests/release-safeguards.test.js tests/metadata.test.js && node --test tests/rules.test.js && node --test tests/deprecated-catalog.test.js && node --test tests/fixtures.test.mjs && node --test tests/autofix-manual.test.mjs && node --test tests/unicorn-protection.test.js tests/unicorn-hazards.test.js tests/unicorn-configs.test.js tests/unicorn-audit-database.test.js tests/unicorn-function.test.js && node --test tests/unicorn-minimum.test.js",
         "verify:own-dependencies-latest": "node scripts/verify-own-dependencies-latest.mjs",
         "preversion": "npm run verify:own-dependencies-latest",
         "test:release": "node --test tests/release-safeguards.test.js",

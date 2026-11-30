@@ -2,22 +2,22 @@
 
 > **Compatibility analysis for [`eslint-plugin-unicorn@80.0.0`](https://github.com/sindresorhus/eslint-plugin-unicorn), re-audited from the v76.0.0 baseline. Both 76 and 80 are supported.**
 >
-> ⚠️ **Version warning:** This classification covers `eslint-plugin-unicorn` **v76.0.0** (315 enabled recommended rules) and **v80.0.0** (340). Newer versions may add, rename or change rules that are **not** classified here. Re-audit this page whenever you upgrade unicorn — a rule added or changed in a later version could autofix SSJS into runtime-breaking code without being in the override list below. The per-version verdicts live in `audit/unicorn/<version>.json` in the repository, and the test suite fails until an installed unicorn version has its own audit file.
+> ⚠️ **Version warning:** This classification covers `eslint-plugin-unicorn` **v76.0.0** (315 enabled recommended rules) and **v80.0.0** (340). `eslint-plugin-sfmc` declares the optional peer range `>=57.0.0 <=80.0.0`: the ceiling is exactly the newest audited version, because any unicorn release, patches included, can change what an autofix writes. `sfmc.unicornSsjs()` turns off every rule that is not audited, so a renamed or new rule cannot slip through; changed behaviour of an audited rule still needs a re-audit. Unicorn 77–79 are covered by the 76 → 80 comparison, and 57–75 were not audited (their rule names match the 76 audit, but their fixes were not checked). The per-version verdicts live in `audit/unicorn/<version>.json` in the repository, and the test suite fails until an installed unicorn version has its own audit file.
 
 `eslint-plugin-unicorn` is an excellent, actively maintained plugin that we **strongly recommend** — but it targets modern JavaScript engines, not the Salesforce Marketing Cloud **SSJS** runtime. SFMC SSJS runs on a JINT-based ES3/ES5-era engine that is missing many built-ins (`Array#includes`, `String#startsWith`, `Set`, `Map`, `Math.trunc`, spread `...`, ES modules, `async`/`await`, …). CloudPage probes also found native `Object.fromEntries`, `matchAll` and `structuredClone` unavailable, both without Core and with Core 1.1.1 or 1.1.5. See the SFMC evidence pages:
 
 - **ECMAScript built-ins support** — <https://ssjs.guide/ecmascript-builtins/>
 - **Engine limitations** — <https://ssjs.guide/engine-limitations/>
 
-Of unicorn's **340** enabled recommended rules (v80.0.0), **257** remain active (including conditional and inert cases; not a blanket runtime-safety guarantee) and **83** should be turned off. The override list is the union of the v76 and v80 audits, so projects still on unicorn 76 stay protected too. `eslint-plugin-sfmc` ships a scope-specific override config (`unicorn-ssjs` / `unicorn-ssjs-embedded`) that turns off exactly those 83 for SSJS files. `eslint-plugin-sfmc` does **not** depend on or load unicorn — the override only takes effect when you have loaded unicorn yourself. See [Section 1](#section-1--how-to-apply).
+Of unicorn's **340** enabled recommended rules (v80.0.0), **257** remain active (including conditional and inert cases; not a blanket runtime-safety guarantee) and **83** must be turned off. `sfmc.unicornSsjs(unicorn)` keeps only the audited rules for SSJS files and turns every other unicorn rule off; the older override configs (`unicorn-ssjs` / `unicorn-ssjs-embedded`) turn off exactly those 83. `eslint-plugin-sfmc` does **not** depend on or load unicorn — you pass in the unicorn plugin you already use. See [Section 1](#section-1--how-to-apply).
 
 ---
 
 ## Section 1 — How to apply
 
-The base `eslint-plugin-sfmc` package requires ESLint **10.0.0+** and Node.js **22+**. Optional composition with `eslint-plugin-unicorn@76` or `@80` is upstream-supported only on ESLint **10.4.0+**, because both declare that ESLint peer range; unicorn 80 additionally requires Node.js **22.13+**. This integration floor does not raise the package-wide SFMC peer minimum: consumers that do not compose Unicorn remain supported from ESLint 10.0.0.
+The base `eslint-plugin-sfmc` package requires ESLint **10.0.0+** and Node.js **22+**. Unicorn is an optional peer dependency in the range `>=57.0.0 <=80.0.0`. Unicorn 66 and later declare ESLint **10.4.0+**, and unicorn 80 additionally requires Node.js **22.13+**; this does not raise the SFMC peer minimum for projects without unicorn.
 
-Unicorn itself is **optional**. When you enable it for standalone SSJS, `unicorn-ssjs` is **required**; when you enable it for embedded SSJS, `unicorn-ssjs-embedded` is **required**. The example below covers both scopes, so it requires both overrides. `eslint-plugin-sfmc` never loads unicorn; the override is a plain rules object that only resolves when you have loaded your own unicorn config **earlier** in the flat-config array (that config registers the `unicorn` plugin). Insert each sfmc override **object** directly **after** it; only the `recommended` and `embedded` arrays are spread:
+Add your unicorn config, then spread `sfmc.unicornSsjs(eslintPluginUnicorn)` **after** it:
 
 ```js
 import sfmc from 'eslint-plugin-sfmc';
@@ -30,24 +30,39 @@ export default [
         languageOptions: { ...eslintPluginUnicorn.configs.recommended.languageOptions, globals: {} },
     },
     ...sfmc.configs.recommended,
-    ...sfmc.configs.embedded,                 // AMPscript + SSJS embedded in HTML (<script runat="server">)
-    sfmc.configs['unicorn-ssjs'],          // REQUIRED: protect standalone SSJS from the 83 incompatible rules
-    sfmc.configs['unicorn-ssjs-embedded'], // REQUIRED: protect SSJS embedded in HTML
+    ...sfmc.configs.embedded,                  // AMPscript + SSJS embedded in HTML (<script runat="server">)
+    ...sfmc.unicornSsjs(eslintPluginUnicorn),  // REQUIRED: only audited unicorn rules run on SSJS
 ];
 ```
 
+What `sfmc.unicornSsjs(unicorn)` returns: one config for `**/*.ssjs` and `**/*.html/*.js` (SSJS extracted from `<script runat="server">`) that registers the unicorn object you pass and sets every unicorn rule to `off` except the 257 audited as safe (Section 3). Those keep whatever your own unicorn config sets, including rules you turned off or configured. Rules outside the audits are off on SSJS even when you enabled them yourself; that is deliberate, so a new or renamed rule cannot reach SSJS before it is audited. Because it only ever writes `off`, it never fails on a unicorn version that lacks a rule.
+
 Keep the full recommended rule set, but scope it to JavaScript and SSJS (including extracted HTML JavaScript). AMPscript, Handlebars and MSO use custom ASTs that JavaScript-only Unicorn visitors cannot traverse safely. Replace Unicorn's builtin globals within this copied preset with an empty map so the language/runtime configs own globals; this does not remove globals from other matching config entries. The SFMC presets do not enable general `no-undef` checking, and separate HTML server blocks are linted independently.
+
+### Earlier setup: the two override configs
+
+The override configs still work. They turn off exactly the 83 rules of Section 2 but leave every rule outside the audits on, so they protect less than `unicornSsjs()`. They are plain rules objects without a `plugins` key; insert each directly **after** your unicorn config:
 
 | Config | Applies to |
 |---|---|
 | `unicorn-ssjs` | `**/*.ssjs` |
 | `unicorn-ssjs-embedded` | `**/*.html/*.js` (SSJS extracted from `<script runat="server">`) |
 
-If you don't use unicorn, omit these configs entirely — nothing else in `eslint-plugin-sfmc` references them.
+```js
+export default [
+    { ...eslintPluginUnicorn.configs.recommended, files: ['**/*.{js,mjs,cjs,ssjs}'] },
+    ...sfmc.configs.recommended,
+    ...sfmc.configs.embedded,
+    sfmc.configs['unicorn-ssjs'],
+    sfmc.configs['unicorn-ssjs-embedded'],
+];
+```
 
-All 12 public shapes remain unchanged: six objects (`ampscript`, `ssjs`, `ampscript-next`, `ssjs-next`, `unicorn-ssjs`, `unicorn-ssjs-embedded`) and six arrays (`recommended`, `embedded`, `strict`, `recommended-next`, `embedded-next`, `strict-next`). Raw arrays require spreading the multi-config presets as above, not the single override objects.
+If you don't use unicorn, omit all of these — nothing else in `eslint-plugin-sfmc` references them.
 
-Alternatively, ESLint's `defineConfig` flattens nested configuration arrays. The base SFMC presets are verified at exactly ESLint **10.0.0** and at **10.11.0**. The Unicorn composition shown here is tested only on an engine satisfying the Unicorn 76/80 upstream floor (**10.4.0+**); it is not presented as supported on ESLint 10.0–10.3:
+All 12 public config shapes remain unchanged: six objects (`ampscript`, `ssjs`, `ampscript-next`, `ssjs-next`, `unicorn-ssjs`, `unicorn-ssjs-embedded`) and six arrays (`recommended`, `embedded`, `strict`, `recommended-next`, `embedded-next`, `strict-next`). `unicornSsjs` is a function on the plugin, not one of the configs.
+
+Alternatively, ESLint's `defineConfig` flattens nested configuration arrays:
 
 ```js
 import { defineConfig } from 'eslint/config';
@@ -62,8 +77,7 @@ export default defineConfig(
     },
     sfmc.configs.recommended,
     sfmc.configs.embedded,
-    sfmc.configs['unicorn-ssjs'],
-    sfmc.configs['unicorn-ssjs-embedded'],
+    sfmc.unicornSsjs(eslintPluginUnicorn),
 );
 ```
 
@@ -71,7 +85,7 @@ export default defineConfig(
 
 ## Section 2 — Rules to override for SSJS (83)
 
-These 83 recommended rules introduce unavailable or unresolved APIs, conflict with recorded runtime semantics, pressure users toward unsafe changes through diagnostics, or introduce unsupported syntax. Some paths are conditionally inert under strict ES5 parsing. The override config sets each to `'off'` for SSJS. All 82 are enabled in unicorn v80.0.0's recommended configuration. Rows marked **(80 audit)** were added by the v80 re-audit; "since 76" means the same behaviour already existed in v76 and was missed by the v76 classification.
+These 83 recommended rules introduce unavailable or unresolved APIs, conflict with recorded runtime semantics, pressure users toward unsafe changes through diagnostics, or introduce unsupported syntax. Some paths are conditionally inert under strict ES5 parsing. The override config sets each to `'off'` for SSJS. All 83 are enabled in unicorn v80.0.0's recommended configuration. Rows marked **(80 audit)** were added by the v80 re-audit; "since 76" means the same behaviour already existed in v76 and was missed by the v76 classification.
 
 ### Group A — API, runtime-semantic and diagnostic protections (63)
 

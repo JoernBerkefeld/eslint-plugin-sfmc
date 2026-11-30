@@ -22,6 +22,7 @@ One JSON file per audited `eslint-plugin-unicorn` version, with one row per rule
 ## Next unicorn bump
 
 1. Add `<new version>.json` with a row for every recommended rule of the new version, compared with the latest file here.
-2. Update `unicornSsjsOffRules`, the witnesses in `tests/unicorn-protection.test.js` / `tests/unicorn-hazards.test.js` and `docs/unicorn-compatibility.md`.
+2. Update `unicornSsjsOffRules` and `unicornSsjsActiveRules` in `src/index.js`, the witnesses in `tests/unicorn-protection.test.js` / `tests/unicorn-hazards.test.js` and `docs/unicorn-compatibility.md`.
 3. Probe the new and changed rule samples as described in `probes/README.md`; samples unchanged since an earlier version keep their results. Use any `differs` / `throws` verdict of an `active` rule's fix output as input for step 1.
-4. Set `supported: false` on a version only when the override no longer needs to protect projects that use it.
+4. Raise the ceiling of the `eslint-plugin-unicorn` peer range in `package.json` to exactly the new version (patches included); `tests/unicorn-function.test.js` checks it.
+5. Set `supported: false` on a version only when the override no longer needs to protect projects that use it.
