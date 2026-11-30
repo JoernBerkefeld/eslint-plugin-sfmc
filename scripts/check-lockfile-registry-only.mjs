@@ -37,15 +37,13 @@ const lockPath = path.join(packageRoot, 'package-lock.json');
  * @returns {boolean} True when the value is a local/relative/file path
  */
 function isLocalResolved(resolved) {
-    if (typeof resolved !== 'string' || resolved.length === 0) {
-        return false;
-    }
     // Remote forms are allowed: https:, http:, git+..., ssh URLs, etc.
-    if (/^(https?:|git\+|git:|ssh:)/.test(resolved)) {
-        return false;
-    }
     // Everything else is treated as local: file:, ../, ./, bare paths, C:\...
-    return true;
+    return (
+        typeof resolved === 'string' &&
+        resolved.length > 0 &&
+        !/^(https?:|git\+|git:|ssh:)/.test(resolved)
+    );
 }
 
 /**

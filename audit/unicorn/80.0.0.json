@@ -1,0 +1,3438 @@
+{
+    "unicornVersion": "80.0.0",
+    "auditedAt": "2026-11-29",
+    "supported": true,
+    "source": "Rule-by-rule 76→80 source and meta diff, upstream release notes 77.0.0–80.0.0, a differential lint harness over ES5 SSJS (fixtures, ssjs.guide examples, mcdev-ssjs-validation scripts, targeted snippets) that re-parses every fix and suggestion as ES5, and ssjs-data built-in lookups.",
+    "recommendedCount": 340,
+    "offCount": 83,
+    "dropped": ["no-async-promise-finally"],
+    "rules": [
+        {
+            "rule": "better-dom-traversing",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "catch-error-name",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "class-reference-in-static-methods",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "consistent-assert",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "consistent-boolean-name",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "consistent-class-member-order",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "consistent-compound-words",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "consistent-conditional-object-spread",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "consistent-date-clone",
+            "verdict": "off",
+            "change": "unchanged-unsafe",
+            "group": "A",
+            "reason": "Autofix turns `new Date(d.getTime())` into `new Date(d)`. In SSJS `new Date(d)` drops the milliseconds (live probe: 1234567890123 becomes 1234567890000; `new Date(d.getTime())` keeps them), so the fix changes the value.",
+            "evidence": [
+                "harness: `new Date(d.getTime())` → `new Date(d)` (76 and 80)",
+                "live probe 2026-11-29, MCDEV_Training_QA CloudPage (preCore and Core 1.1.5): new Date(d).getTime() = 1234567890000 vs d.getTime() = 1234567890123",
+                "verification DB .claude/skills/_verification-db/entries/ssjs/date-constructor.json",
+                "tests/unicorn-protection.test.js 80 witness"
+            ],
+            "alsoIn76": "same autofix in 76; it was classified active."
+        },
+        {
+            "rule": "consistent-empty-array-spread",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "consistent-existence-index-check",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "consistent-export-decorator-position",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "consistent-function-scoping",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "consistent-json-file-read",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "consistent-optional-chaining",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "consistent-template-literal-escape",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "consistent-tuple-labels",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "default-export-style",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "dom-node-dataset",
+            "verdict": "off",
+            "change": "unchanged-unsafe",
+            "group": "A",
+            "reason": "Autofix rewrites `el.hasAttribute('data-x')` to `Object.hasOwn(el.dataset, 'x')`; `Object.hasOwn` does not exist in SSJS (live probe: the call throws). SSJS has no DOM, so the `setAttribute`/`removeAttribute` → `.dataset` fixes also bypass the methods of the user's own object.",
+            "evidence": [
+                "harness: `el.hasAttribute('data-x')` → `Object.hasOwn(el.dataset, 'x')` (76 and 80)",
+                "unicorn probe database audit/unicorn/probes (fix-output samples, live 2026-11-29)",
+                "verification DB .claude/skills/_verification-db/entries/ssjs/object-unsupported.json",
+                "tests/unicorn-protection.test.js 80 witness"
+            ],
+            "alsoIn76": "same autofix in 76; it was classified active."
+        },
+        {
+            "rule": "empty-brace-spaces",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "error-message",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "escape-case",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "expiring-todo-comments",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "explicit-length-check",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "explicit-timer-delay",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "filename-case",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "import-style",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "isolated-functions",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "logical-assignment-operators",
+            "verdict": "off",
+            "change": "unchanged-unsafe",
+            "group": "B",
+            "reason": "Autofix turns `x = x || y` into ES2021 `x ||= y` (also `&&=`), which the ES5 engine cannot parse. The rule does not check ecmaVersion; `eslint --fix` writes the broken file.",
+            "evidence": [
+                "ESLint --fix with the documented composition: `opts = opts || \"none\"` → `options ||= \"none\"` + fatal parse error (76 and 80)",
+                "tests/unicorn-protection.test.js 80 witness",
+                "Engine limitations: https://ssjs.guide/engine-limitations/"
+            ],
+            "alsoIn76": "same autofix in 76; it was classified active, but the output is not ES5."
+        },
+        {
+            "rule": "max-nested-calls",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "name-replacements",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "new-for-builtins",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-abusive-eslint-disable",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-accessor-recursion",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-accidental-bitwise-operator",
+            "verdict": "off",
+            "change": "unchanged-unsafe",
+            "group": "B",
+            "reason": "For `x |= \"\"` its suggestion is the ES2021 `||=` operator, which the ES5 engine cannot parse.",
+            "evidence": [
+                "harness: `opt |= \"\"` → suggestion `opt ||= \"\"` fails ES5 parsing (76 and 80)",
+                "tests/unicorn-protection.test.js 80 witness"
+            ],
+            "alsoIn76": "same suggestion in 76; it was classified active."
+        },
+        {
+            "rule": "no-anonymous-default-export",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-array-callback-reference",
+            "verdict": "off",
+            "change": "unchanged-unsafe",
+            "group": "B",
+            "reason": "Every suggestion wraps the callback in an arrow function (`.map((element) => format(element))`), ES2015 syntax, even under ES5 parsing — same pattern as `require-array-sort-compare`.",
+            "evidence": [
+                "harness: `[1, 2].map(format)` → suggestions with `=>` (76 and 80)",
+                "tests/unicorn-protection.test.js 80 witness"
+            ],
+            "alsoIn76": "same arrow suggestions in 76; it was classified active."
+        },
+        {
+            "rule": "no-array-concat-in-loop",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-array-fill-with-reference-type",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-array-from-fill",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-array-method-this-argument",
+            "verdict": "off",
+            "change": "unchanged-unsafe",
+            "group": "A",
+            "reason": "Its second suggestion rewrites `arr.map(fn, ctx)` to `arr.map(fn.bind(ctx))`. `Function.prototype.bind` is unavailable in SSJS (the prototype is sealed; ssjs-data offers a standalone helper instead).",
+            "evidence": [
+                "harness: suggestion `[1].map((function (x) { return x; }).bind(this))` (76 and 80)",
+                "ssjs-data lookup: Function.prototype.bind unavailable",
+                "tests/unicorn-protection.test.js 80 witness"
+            ],
+            "alsoIn76": "same suggestion in 76; it was classified active."
+        },
+        {
+            "rule": "no-array-reduce",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-array-reverse",
+            "verdict": "off",
+            "change": "carried-over",
+            "group": "A",
+            "reason": "Suggests native `Array#toReversed()`, unavailable in CloudPage probes",
+            "evidence": [
+                "ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/",
+                "tests/unicorn-protection.test.js or tests/unicorn-hazards.test.js 76 witness",
+                "verification DB .claude/skills/_verification-db/entries/ssjs/array.json (CloudPage probes 2026-09-06)"
+            ]
+        },
+        {
+            "rule": "no-array-sort",
+            "verdict": "off",
+            "change": "carried-over",
+            "group": "A",
+            "reason": "Editor suggestion emits native `toSorted()`, unavailable in CloudPage probes; ES5 parsing does not prevent suggestions",
+            "evidence": [
+                "ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/",
+                "tests/unicorn-protection.test.js or tests/unicorn-hazards.test.js 76 witness",
+                "verification DB .claude/skills/_verification-db/entries/ssjs/array.json (CloudPage probes 2026-09-06)"
+            ]
+        },
+        {
+            "rule": "no-array-sort-for-min-max",
+            "verdict": "off",
+            "change": "changed-worse",
+            "group": "B",
+            "reason": "Editor suggestion replaces `arr.sort(...)[0]` with spread `Math.min(...arr)`, ES2015 syntax. 80 also suggests it when comments are present.",
+            "evidence": [
+                "harness: suggestion `Math.min(...[3, 1, 2])` fails ES5 parsing (76 and 80)",
+                "tests/unicorn-protection.test.js 80 witness",
+                "Engine limitations: https://ssjs.guide/engine-limitations/"
+            ],
+            "alsoIn76": "same spread suggestion in 76; it was classified active."
+        },
+        {
+            "rule": "no-array-splice",
+            "verdict": "off",
+            "change": "carried-over",
+            "group": "A",
+            "reason": "Eligible fresh-local-array suggestion reassigns using native `toSpliced()`, unavailable in CloudPage probes; escaping aliases and used return values suppress this suggestion",
+            "evidence": [
+                "ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/",
+                "tests/unicorn-protection.test.js or tests/unicorn-hazards.test.js 76 witness",
+                "verification DB .claude/skills/_verification-db/entries/ssjs/array.json (CloudPage probes 2026-09-06)"
+            ]
+        },
+        {
+            "rule": "no-asterisk-prefix-in-documentation-comments",
+            "verdict": "active",
+            "change": "new",
+            "reason": "New in 80. Autofix removes the ` * ` prefixes of JSDoc blocks: a formatting change, no runtime effect. Projects that keep starred JSDoc can turn it off themselves (this repository does for its own code).",
+            "evidence": [
+                "harness: 74 new reports on JSDoc blocks, fixes parse as ES5",
+                "rule source review 2026-11-29"
+            ]
+        },
+        {
+            "rule": "no-async-iterator-callback",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-await-expression-member",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-await-in-promise-methods",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-blob-to-file",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-boolean-sort-comparator",
+            "verdict": "off",
+            "change": "unchanged-unsafe",
+            "group": "B",
+            "reason": "Its suggestion replaces a boolean-returning comparator with the arrow function `(a, b) => a - b`, ES2015 syntax.",
+            "evidence": [
+                "harness: suggestion `[1, 2].sort((a, b) => a - b)` fails ES5 parsing (76 and 80)",
+                "tests/unicorn-protection.test.js 80 witness"
+            ],
+            "alsoIn76": "same arrow suggestion in 76; it was classified active."
+        },
+        {
+            "rule": "no-break-in-nested-loop",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-canvas-to-image",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-chained-comparison",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-collection-bracket-access",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-computed-property-existence-check",
+            "verdict": "off",
+            "change": "unchanged-unsafe",
+            "group": "A",
+            "reason": "On plain objects (`key in map`, `map[key] !== undefined`) its suggestion is `Object.hasOwn(map, key)`; `Object.hasOwn` does not exist in SSJS (live probe: typeof undefined, calling it throws \"Object expected: hasOwn\"). 80 skips Map/Set receivers but not plain objects.",
+            "evidence": [
+                "harness: suggestion `Object.hasOwn(map, key)` (76 and 80)",
+                "live probe 2026-11-29, MCDEV_Training_QA CloudPage (preCore and Core 1.1.5): typeof Object.hasOwn = undefined, call throws",
+                "verification DB .claude/skills/_verification-db/entries/ssjs/object-unsupported.json",
+                "tests/unicorn-protection.test.js 80 witness"
+            ],
+            "alsoIn76": "same suggestion in 76; it was classified active."
+        },
+        {
+            "rule": "no-conflicting-constraints",
+            "verdict": "active",
+            "change": "new",
+            "reason": "New in 80. Targets CSS/HTML constraint pairs and DOM-side JS; no ES5 SSJS trigger.",
+            "evidence": [
+                "rule source review 2026-11-29",
+                "harness: no ES5-reachable non-ES5 output"
+            ]
+        },
+        {
+            "rule": "no-confusing-array-splice",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-confusing-array-with",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-console-spaces",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-constant-zero-expression",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-declarations-before-early-exit",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-document-cookie",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-double-comparison",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-duplicate-if-branches",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-duplicate-logical-operands",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-duplicate-loops",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-duplicate-set-values",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-empty-file",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-error-property-assignment",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-exports-in-scripts",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-for-each",
+            "verdict": "off",
+            "change": "carried-over",
+            "group": "A",
+            "reason": "Assumes `.forEach` — missing",
+            "evidence": ["ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"]
+        },
+        {
+            "rule": "no-for-loop",
+            "verdict": "off",
+            "change": "carried-over",
+            "group": "B",
+            "reason": "Autofix introduces `for...of` and `const`. The v76 visitor is inert under strict ES5 parsing because it needs block scopes; the same ES5 source becomes reachable with ES2015 parsing",
+            "evidence": [
+                "Engine limitations: https://ssjs.guide/engine-limitations/",
+                "tests/unicorn-protection.test.js or tests/unicorn-hazards.test.js 76 witness"
+            ]
+        },
+        {
+            "rule": "no-global-object-property-assignment",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-immediate-mutation",
+            "verdict": "off",
+            "change": "changed-worse",
+            "group": "B",
+            "reason": "Autofix folds `var o = {}; o[\"a\"] = 1;` into an ES2015 computed key `{ [\"a\"]: 1 }`, which the ES5 engine cannot parse. 80 adds declaration+assignment merging and `checkCollections` (default on), widening the rule.",
+            "evidence": [
+                "harness: `var lookup = {}; lookup[\"a\"] = 1;` → `var lookup = { [\"a\"]: 1,};` fails ES5 parsing (76 and 80)",
+                "tests/unicorn-protection.test.js 80 witness",
+                "Engine limitations: https://ssjs.guide/engine-limitations/"
+            ],
+            "alsoIn76": "same computed-key autofix in 76; it was classified active."
+        },
+        {
+            "rule": "no-impossible-length-comparison",
+            "verdict": "off",
+            "change": "carried-over",
+            "group": "A",
+            "reason": "Diagnostic-only length comparison reasoning assumes the host's positive `Number.MIN_VALUE`, contrary to the recorded negative SSJS value",
+            "evidence": [
+                "ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/",
+                "tests/unicorn-protection.test.js or tests/unicorn-hazards.test.js 76 witness"
+            ]
+        },
+        {
+            "rule": "no-incomplete-accessor-override",
+            "verdict": "active",
+            "change": "new",
+            "reason": "New in 80. Needs `class` syntax, which ES5 parsing rejects; inert.",
+            "evidence": [
+                "rule source review 2026-11-29",
+                "harness: no ES5-reachable non-ES5 output"
+            ]
+        },
+        {
+            "rule": "no-incorrect-query-selector",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-incorrect-template-string-interpolation",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-ineffective-csp-directives",
+            "verdict": "active",
+            "change": "new",
+            "reason": "New in 80. Targets Content-Security-Policy strings in HTML/meta/headers APIs; report only.",
+            "evidence": [
+                "rule source review 2026-11-29",
+                "harness: no ES5-reachable non-ES5 output"
+            ]
+        },
+        {
+            "rule": "no-instanceof-builtins",
+            "verdict": "off",
+            "change": "carried-over",
+            "group": "A",
+            "reason": "Autofixes `instanceof Array` to `Array.isArray` — missing",
+            "evidence": ["ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"]
+        },
+        {
+            "rule": "no-invalid-argument-count",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-invalid-boolean-attribute-value",
+            "verdict": "active",
+            "change": "new",
+            "reason": "New in 80. DOM `setAttribute` only; SSJS has no DOM.",
+            "evidence": [
+                "rule source review 2026-11-29",
+                "harness: no ES5-reachable non-ES5 output"
+            ]
+        },
+        {
+            "rule": "no-invalid-character-comparison",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-invalid-dom-token",
+            "verdict": "active",
+            "change": "new",
+            "reason": "New in 80. DOM `classList` only; SSJS has no DOM.",
+            "evidence": [
+                "rule source review 2026-11-29",
+                "harness: no ES5-reachable non-ES5 output"
+            ]
+        },
+        {
+            "rule": "no-invalid-fetch-options",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-invalid-integrity",
+            "verdict": "active",
+            "change": "new",
+            "reason": "New in 80. Subresource-integrity strings for browser fetch/script tags; report only.",
+            "evidence": [
+                "rule source review 2026-11-29",
+                "harness: no ES5-reachable non-ES5 output"
+            ]
+        },
+        {
+            "rule": "no-invalid-intl-options",
+            "verdict": "active",
+            "change": "new",
+            "reason": "New in 80. Intl constructors only, which SSJS does not provide; suggestions only rename option keys.",
+            "evidence": [
+                "rule source review 2026-11-29",
+                "harness: no ES5-reachable non-ES5 output"
+            ]
+        },
+        {
+            "rule": "no-invalid-property-descriptor",
+            "verdict": "active",
+            "change": "new",
+            "reason": "New in 80. Reports descriptors that mix accessors with `value`/`writable` and suggests the `writable` spelling; ES5 output.",
+            "evidence": ["harness snippet: report only, no fix", "rule source review 2026-11-29"]
+        },
+        {
+            "rule": "no-invalid-remove-event-listener",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-invalid-response-options",
+            "verdict": "active",
+            "change": "new",
+            "reason": "New in 80. Fetch `Response` only; not available in SSJS.",
+            "evidence": [
+                "rule source review 2026-11-29",
+                "harness: no ES5-reachable non-ES5 output"
+            ]
+        },
+        {
+            "rule": "no-invalid-style-set-property",
+            "verdict": "active",
+            "change": "new",
+            "reason": "New in 80. DOM `style.setProperty` only; SSJS has no DOM.",
+            "evidence": [
+                "rule source review 2026-11-29",
+                "harness: no ES5-reachable non-ES5 output"
+            ]
+        },
+        {
+            "rule": "no-invalid-temporal-arithmetic",
+            "verdict": "active",
+            "change": "new",
+            "reason": "New in 80. Temporal API only, unavailable in SSJS.",
+            "evidence": [
+                "rule source review 2026-11-29",
+                "harness: no ES5-reachable non-ES5 output"
+            ]
+        },
+        {
+            "rule": "no-invalid-url-protocol-comparison",
+            "verdict": "active",
+            "change": "new",
+            "reason": "New in 80. Needs a `URL` object, not available in SSJS.",
+            "evidence": [
+                "rule source review 2026-11-29",
+                "harness: no ES5-reachable non-ES5 output"
+            ]
+        },
+        {
+            "rule": "no-invalid-well-known-symbol-methods",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-late-current-target-access",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-late-event-control",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-leading-empty-lines",
+            "verdict": "active",
+            "change": "new",
+            "reason": "New in 80. Fires on physical `.ssjs` files only (not on blocks extracted from HTML) and its fix removes leading blank lines; no runtime effect.",
+            "evidence": [
+                "ESLint run with the sfmc HTML processor: no report on `<script runat=\"server\">` blocks",
+                "harness: fix output parses as ES5"
+            ]
+        },
+        {
+            "rule": "no-lonely-if",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-loop-iterable-mutation",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-magic-array-flat-depth",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-mismatched-map-key",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-misrefactored-assignment",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-multiple-promise-resolver-calls",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-named-default",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-negated-array-predicate",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-negated-comparison",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-negated-condition",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-negation-in-equality-check",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-nested-ternary",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-new-array",
+            "verdict": "off",
+            "change": "carried-over",
+            "group": "A",
+            "reason": "80 no longer autofixes `new Array(\"abc\".indexOf(value))` to `Array.from({length: …})`; it only reports, and the message still points to the unavailable `Array.from()`. Kept off: the 76 autofix still applies to 76 users and the 80 diagnostic pressure is the same.",
+            "evidence": [
+                "ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/",
+                "tests/unicorn-protection.test.js or tests/unicorn-hazards.test.js 76 witness",
+                "harness: 80 reports without fix or suggestion",
+                "tests/unicorn-protection.test.js 80 witness (diagnostic)"
+            ]
+        },
+        {
+            "rule": "no-new-buffer",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-non-function-verb-prefix",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-nonstandard-builtin-properties",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-null",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-object-as-default-parameter",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-object-methods-with-collections",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-optional-chaining-on-undeclared-variable",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-prevent-default-in-passive-listener",
+            "verdict": "active",
+            "change": "new",
+            "reason": "New in 80. DOM event listeners only.",
+            "evidence": [
+                "rule source review 2026-11-29",
+                "harness: no ES5-reachable non-ES5 output"
+            ]
+        },
+        {
+            "rule": "no-process-exit",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-redundant-comparison",
+            "verdict": "off",
+            "change": "carried-over",
+            "group": "A",
+            "reason": "With the numeric equality gate `x === y && x > Number.MIN_VALUE && y > 0`, an editor suggestion removes `y > 0`; recorded negative `MIN_VALUE` invalidates the host-derived implication",
+            "evidence": [
+                "ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/",
+                "tests/unicorn-protection.test.js or tests/unicorn-hazards.test.js 76 witness"
+            ]
+        },
+        {
+            "rule": "no-return-array-push",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-selector-as-dom-name",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-shorthand-property-overrides",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-single-promise-in-promise-methods",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-static-only-class",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-subtraction-comparison",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-thenable",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-this-assignment",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-this-outside-of-class",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-top-level-assignment-in-function",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-top-level-side-effects",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-transition-all",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-typeof-undefined",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-uncalled-method",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-undeclared-class-members",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-unnecessary-array-flat-depth",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-unnecessary-array-flat-map",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-unnecessary-array-splice-count",
+            "verdict": "off",
+            "change": "carried-over",
+            "group": "A",
+            "reason": "Autofix omits `deleteCount`; recorded native one-argument SSJS `splice` throws",
+            "evidence": [
+                "ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/",
+                "tests/unicorn-protection.test.js or tests/unicorn-hazards.test.js 76 witness"
+            ]
+        },
+        {
+            "rule": "no-unnecessary-await",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-unnecessary-boolean-comparison",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "Since 79 it trusts JSDoc `@param {boolean}`/`@type` and autofixes `ok === true` to `ok`. ES5 output; correct as long as the JSDoc is correct (Platform functions often return the strings \"true\"/\"false\" — annotate those as string).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-unnecessary-fetch-options",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-unnecessary-global-this",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-unnecessary-nested-ternary",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-unnecessary-parameters",
+            "verdict": "active",
+            "change": "new",
+            "reason": "New in 80. Removes a parameter that receives the same value at every call and inlines it; output is ES5 (the `let/const` form needs ES2015 input). A generic JS refactor, not an SSJS-specific hazard.",
+            "evidence": [
+                "harness: 3 reports in mcdev-ssjs-validation scripts, outputs parse as ES5",
+                "rule source review 2026-11-29"
+            ]
+        },
+        {
+            "rule": "no-unnecessary-polyfills",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-unnecessary-slice-end",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-unnecessary-splice",
+            "verdict": "off",
+            "change": "carried-over",
+            "group": "A",
+            "reason": "One-argument splice throws, unlike `.length = 0`; replacement branches also change recorded insertion/overwrite semantics. The used-return `shift()` branch is diagnostic-only, not an autofix",
+            "evidence": [
+                "ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/",
+                "tests/unicorn-protection.test.js or tests/unicorn-hazards.test.js 76 witness"
+            ]
+        },
+        {
+            "rule": "no-unnecessary-string-trim",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-unreadable-array-destructuring",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-unreadable-for-of-expression",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-unreadable-iife",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-unreadable-object-destructuring",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-unsafe-buffer-conversion",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-unsafe-json-serialization",
+            "verdict": "active",
+            "change": "new",
+            "reason": "New in 80. Report on `JSON.stringify` of Map/Set/BigInt values; suggestions are only reachable for those receivers (or matching JSDoc types), which SSJS code does not have.",
+            "evidence": [
+                "rule source review 2026-11-29",
+                "harness: no ES5-reachable non-ES5 output"
+            ]
+        },
+        {
+            "rule": "no-unsafe-promise-all-settled-values",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-unsafe-property-key",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-unsafe-sqlite-interpolation",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-unsafe-string-replacement",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-unused-builtin-method-return",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-unused-iterator-helper",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-url-in-search-params",
+            "verdict": "active",
+            "change": "new",
+            "reason": "New in 80. URLSearchParams/URL only, not available in SSJS.",
+            "evidence": [
+                "rule source review 2026-11-29",
+                "harness: no ES5-reachable non-ES5 output"
+            ]
+        },
+        {
+            "rule": "no-useless-boolean-cast",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-useless-coercion",
+            "verdict": "off",
+            "change": "carried-over",
+            "group": "A",
+            "reason": "Autofix removes required coercion from `Number(Number.MIN_VALUE > 0 ? 1 : 'x')`; host evaluation selects a number, while recorded SSJS selects a string",
+            "evidence": [
+                "ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/",
+                "tests/unicorn-protection.test.js or tests/unicorn-hazards.test.js 76 witness"
+            ]
+        },
+        {
+            "rule": "no-useless-collection-argument",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-useless-compound-assignment",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-useless-concat",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-useless-continue",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-useless-delete-check",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-useless-else",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-useless-error-capture-stack-trace",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-useless-fallback-in-spread",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-useless-iterator-to-array",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-useless-length-check",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-useless-logical-operand",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-useless-override",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-useless-promise-resolve-reject",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-useless-re-export",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-useless-recursion",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-useless-set-construction",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-useless-spread",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-useless-switch-case",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-useless-template-literals",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-useless-undefined",
+            "verdict": "off",
+            "change": "unchanged-unsafe",
+            "group": "A",
+            "reason": "Autofix drops trailing `undefined` arguments, e.g. `Platform.Function.Lookup(\"de\", \"v\", \"k\", undefined)` → a 3-argument call. SFMC platform functions and Core methods are bound by argument count (see the arity catalog in ssjs-data), so removing the argument changes which overload runs or makes the call invalid. 80 narrows the variable-initializer branch but keeps the argument branch.",
+            "evidence": [
+                "harness: `Lookup(\"de\", \"v\", \"k\", undefined)` → `Lookup(\"de\", \"v\", \"k\")` (76 and 80)",
+                "ssjs-data validArities / sfmc/ssjs-core-method-arity",
+                "tests/unicorn-protection.test.js 80 witness"
+            ],
+            "alsoIn76": "same argument-removal autofix in 76; it was classified active."
+        },
+        {
+            "rule": "no-using-resource-escape",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "no-xor-as-exponentiation",
+            "verdict": "off",
+            "change": "unchanged-unsafe",
+            "group": "B",
+            "reason": "Its only suggestion replaces `^` with the ES2016 `**` operator, which the ES5 engine cannot parse; the diagnostic pushes toward that syntax.",
+            "evidence": [
+                "harness: `2 ^ 2` → suggestion `2 ** 2` fails ES5 parsing (76 and 80)",
+                "tests/unicorn-protection.test.js 80 witness",
+                "Engine limitations: https://ssjs.guide/engine-limitations/"
+            ],
+            "alsoIn76": "same suggestion in 76; it was classified active, but the output is not ES5."
+        },
+        {
+            "rule": "no-zero-fractions",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "number-literal-case",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "numeric-separators-style",
+            "verdict": "off",
+            "change": "unchanged-unsafe",
+            "group": "B",
+            "reason": "Autofix inserts ES2021 numeric separators (`1133955` → `1_133_955`, `0xFFFFFF` → `0xFF_FF_FF`), which the ES5 engine cannot parse.",
+            "evidence": [
+                "ESLint --fix with the documented composition writes `var big = 1_133_955;` (76 and 80)",
+                "tests/unicorn-protection.test.js 80 witness",
+                "Engine limitations: https://ssjs.guide/engine-limitations/"
+            ],
+            "alsoIn76": "same autofix in 76; it was classified active, but the output is not ES5."
+        },
+        {
+            "rule": "operator-assignment",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "prefer-abort-signal-any",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "prefer-abort-signal-timeout",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "prefer-add-event-listener",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "prefer-add-event-listener-options",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "prefer-aggregate-error",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "prefer-array-find",
+            "verdict": "off",
+            "change": "carried-over",
+            "group": "A",
+            "reason": "Pushes `Array#find/findLast` — missing",
+            "evidence": ["ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"]
+        },
+        {
+            "rule": "prefer-array-flat",
+            "verdict": "off",
+            "change": "carried-over",
+            "group": "A",
+            "reason": "Pushes `Array#flat` — missing",
+            "evidence": ["ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"]
+        },
+        {
+            "rule": "prefer-array-flat-map",
+            "verdict": "off",
+            "change": "carried-over",
+            "group": "A",
+            "reason": "Pushes `Array#flatMap` — missing",
+            "evidence": ["ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"]
+        },
+        {
+            "rule": "prefer-array-from-async",
+            "verdict": "off",
+            "change": "carried-over",
+            "group": "A",
+            "reason": "Pushes `Array.fromAsync` without established target-runtime support; conservative output protection, with async syntax independently unsupported",
+            "evidence": ["Engine limitations: https://ssjs.guide/engine-limitations/"]
+        },
+        {
+            "rule": "prefer-array-from-map",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "prefer-array-from-range",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "Its fix emits an arrow function, but it only fires on `Array.from(Array(n).keys())`; `Array.from` is unavailable in SSJS (ssjs-data), so the input cannot run either. Environment-gated, as in the 76 policy.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)",
+                "ssjs-data lookup",
+                "verification DB .claude/skills/_verification-db/entries/ssjs/array-unsupported.json (Array.from typeof undefined, live 2026-09)"
+            ]
+        },
+        {
+            "rule": "prefer-array-index-of",
+            "verdict": "off",
+            "change": "carried-over",
+            "group": "A",
+            "reason": "Replaces find-index patterns with `indexOf`/`lastIndexOf` (not the reverse); generated branches require supported native methods or an actually supplied polyfill",
+            "evidence": ["ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"]
+        },
+        {
+            "rule": "prefer-array-iterable-methods",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "prefer-array-last-methods",
+            "verdict": "off",
+            "change": "carried-over",
+            "group": "A",
+            "reason": "Pushes `.at()/findLast` — missing",
+            "evidence": [
+                "ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/",
+                "verification DB .claude/skills/_verification-db/entries/ssjs/array.json (CloudPage probes 2026-09-06)"
+            ]
+        },
+        {
+            "rule": "prefer-array-slice",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "prefer-array-some",
+            "verdict": "off",
+            "change": "carried-over",
+            "group": "A",
+            "reason": "Pushes `Array#some` — missing",
+            "evidence": ["ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"]
+        },
+        {
+            "rule": "prefer-at",
+            "verdict": "off",
+            "change": "carried-over",
+            "group": "A",
+            "reason": "Pushes `.at()` — missing",
+            "evidence": ["ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"]
+        },
+        {
+            "rule": "prefer-await",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "prefer-bigint-literals",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "Its fix emits `1n`, but it only fires on `BigInt(...)` calls; BigInt is unavailable in SSJS (ssjs-data), so the input cannot run either. Environment-gated, as in the 76 policy.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)",
+                "ssjs-data lookup",
+                "verification DB .claude/skills/_verification-db/entries/ssjs/bigint.json (BigInt undefined, call throws, 10n is a syntax error)"
+            ]
+        },
+        {
+            "rule": "prefer-blob-reading-methods",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "prefer-block-statement-over-iife",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "prefer-boolean-return",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "prefer-class-fields",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "prefer-classlist-toggle",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "prefer-code-point",
+            "verdict": "off",
+            "change": "carried-over",
+            "group": "A",
+            "reason": "Editor suggestions introduce `codePointAt/fromCodePoint`; not automatic fixes, and method availability is still required",
+            "evidence": ["ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"]
+        },
+        {
+            "rule": "prefer-combined-guards",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "prefer-continue",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "prefer-date-now",
+            "verdict": "off",
+            "change": "carried-over",
+            "group": "A",
+            "reason": "Replaces numeric timestamp expressions with `Date.now()`, which returns a Date object in recorded SSJS rather than the expected number",
+            "evidence": ["ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"]
+        },
+        {
+            "rule": "prefer-default-parameters",
+            "verdict": "off",
+            "change": "carried-over",
+            "group": "B",
+            "reason": "Editor suggestion replaces parameter reassignment with ES6 default-parameter syntax; reachable under ES5 input parsing",
+            "evidence": [
+                "Engine limitations: https://ssjs.guide/engine-limitations/",
+                "tests/unicorn-protection.test.js or tests/unicorn-hazards.test.js 76 witness"
+            ]
+        },
+        {
+            "rule": "prefer-direct-iteration",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "prefer-dom-node-append",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "prefer-dom-node-html-methods",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "prefer-dom-node-remove",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "prefer-dom-node-replace-children",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "prefer-dom-node-text-content",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "prefer-early-return",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "80 adds an editor suggestion that flips a comparison (`<` → `>=`), which the rule itself labels as different for NaN. Suggestion only, ES5 output, and a general JavaScript caveat rather than an SSJS one.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "prefer-else-if",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "prefer-escaped-irregular-whitespace",
+            "verdict": "off",
+            "change": "new",
+            "group": "B",
+            "reason": "New in 80. Autofix always writes ES2015 code-point escapes (`\\u{A0}`, `\\u{FEFF}`) regardless of ecmaVersion; the fixed file no longer parses as ES5.",
+            "evidence": [
+                "harness: `\"a\\u00A0b\"` (literal NBSP) → `\"a\\u{A0}b\"` fails ES5 parsing",
+                "tests/unicorn-protection.test.js 80 witness"
+            ]
+        },
+        {
+            "rule": "prefer-event-target",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "prefer-export-from",
+            "verdict": "off",
+            "change": "carried-over",
+            "group": "B",
+            "reason": "Pushes `export … from` — ES modules",
+            "evidence": ["Engine limitations: https://ssjs.guide/engine-limitations/"]
+        },
+        {
+            "rule": "prefer-flat-math-min-max",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "prefer-get-or-insert-computed",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "prefer-global-number-constants",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "prefer-global-this",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "prefer-group-by",
+            "verdict": "off",
+            "change": "carried-over",
+            "group": "A",
+            "reason": "Pushes `Object.groupBy` without established target-runtime support; conservative output protection, with `Map.groupBy` independently requiring unsupported `Map`",
+            "evidence": [
+                "ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/",
+                "verification DB .claude/skills/_verification-db/entries/ssjs/object.json (CloudPage probes 2026-09-06)"
+            ]
+        },
+        {
+            "rule": "prefer-has-check",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "prefer-hoisting-branch-code",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "prefer-https",
+            "verdict": "off",
+            "change": "unchanged-unsafe",
+            "group": "A",
+            "reason": "Autofix rewrites every `http://` string, including the SOAP namespace `http://exacttarget.com/wsdl/partnerAPI` used in hand-built SFMC SOAP envelopes. The SOAP API rejects the https form (live: OverallStatus Error and no results, while the http form returned OK with results).",
+            "evidence": [
+                "harness: `\"http://exacttarget.com/wsdl/partnerAPI\"` → `\"https://exacttarget.com/wsdl/partnerAPI\"` (76 and 80)",
+                "live SOAP Retrieve DataExtension 2026-11-29 on MCDEV_Training_QA: http namespace OK with 63 results, https namespace Error with 0",
+                "verification DB .claude/skills/_verification-db/entries/mce/mce-soap-partnerapi-namespace.json",
+                "tests/unicorn-protection.test.js 80 witness"
+            ],
+            "alsoIn76": "same autofix in 76; it was classified active."
+        },
+        {
+            "rule": "prefer-identifier-import-export-specifiers",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "prefer-includes",
+            "verdict": "off",
+            "change": "carried-over",
+            "group": "A",
+            "reason": "Pushes `Array/String#includes()` — missing in SSJS",
+            "evidence": ["ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"]
+        },
+        {
+            "rule": "prefer-includes-over-repeated-comparisons",
+            "verdict": "off",
+            "change": "carried-over",
+            "group": "A",
+            "reason": "Diagnostic-only pressure toward unavailable `.includes()`; no fix or editor suggestion",
+            "evidence": [
+                "ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/",
+                "tests/unicorn-protection.test.js or tests/unicorn-hazards.test.js 76 witness"
+            ]
+        },
+        {
+            "rule": "prefer-iterable-in-constructor",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "prefer-iterator-helpers",
+            "verdict": "off",
+            "change": "carried-over",
+            "group": "A",
+            "reason": "Pushes the iterator-helper protocol — unsupported",
+            "evidence": ["Engine limitations: https://ssjs.guide/engine-limitations/"]
+        },
+        {
+            "rule": "prefer-iterator-to-array",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "prefer-iterator-to-array-at-end",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "prefer-iterator-zip",
+            "verdict": "off",
+            "change": "carried-over",
+            "group": "A",
+            "reason": "Suggests `Iterator.zip()` and `for...of` for parallel-array loops; both the Iterator helper and ES6 loop syntax are unavailable",
+            "evidence": [
+                "Engine limitations: https://ssjs.guide/engine-limitations/",
+                "tests/unicorn-protection.test.js or tests/unicorn-hazards.test.js 76 witness"
+            ]
+        },
+        {
+            "rule": "prefer-keyboard-event-key",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "prefer-literal-ascii",
+            "verdict": "off",
+            "change": "new",
+            "group": "A",
+            "reason": "New in 80. Autofix unescapes `\\x3C/script>` to `</script>` and `\\x25%=…=%\\x25` to `%%=…=%%`. SSJS runs inside `<script runat=\"server\">` (CloudPages, and mcdev deploys `.ssjs` into such blocks), so the literal text closes the block early or is evaluated as AMPscript; the escapes are deliberate.",
+            "evidence": [
+                "harness: `\"\\x3C/script>\"` → `\"</script>\"`, `\"\\x25%=v=%\\x25\"` → `\"%%=v=%%\"`",
+                "tests/unicorn-protection.test.js 80 witness"
+            ]
+        },
+        {
+            "rule": "prefer-location-assign",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "prefer-logical-operator-over-ternary",
+            "verdict": "off",
+            "change": "unchanged-unsafe",
+            "group": "B",
+            "reason": "Editor suggestions emit ES2020 `??` (and `?.`) for plain ES5 ternaries such as `value ? value : \"none\"`; 80 adds more cases. Not ES5 syntax.",
+            "evidence": [
+                "harness: `value ? value : \"none\"` → suggestion `value ?? \"none\"` fails ES5 parsing (76 and 80)",
+                "tests/unicorn-protection.test.js 80 witness",
+                "Engine limitations: https://ssjs.guide/engine-limitations/"
+            ],
+            "alsoIn76": "same `??` suggestion in 76; it was classified active, but the output is not ES5."
+        },
+        {
+            "rule": "prefer-map-from-entries",
+            "verdict": "off",
+            "change": "carried-over",
+            "group": "A",
+            "reason": "Pushes unsupported `Map`; native `Object.fromEntries` is also unavailable in CloudPage probes",
+            "evidence": [
+                "Engine limitations: https://ssjs.guide/engine-limitations/",
+                "verification DB .claude/skills/_verification-db/entries/ssjs/object.json (CloudPage probes 2026-09-06)"
+            ]
+        },
+        {
+            "rule": "prefer-math-abs",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "prefer-math-constants",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "prefer-math-min-max",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "prefer-math-trunc",
+            "verdict": "off",
+            "change": "carried-over",
+            "group": "A",
+            "reason": "Pushes `Math.trunc` — missing",
+            "evidence": ["ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"]
+        },
+        {
+            "rule": "prefer-minimal-ternary",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "prefer-modern-dom-apis",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "prefer-modern-math-apis",
+            "verdict": "off",
+            "change": "carried-over",
+            "group": "A",
+            "reason": "Pushes `Math.log10/log2/hypot` — missing; forbids `Math.log(x)/Math.LN10` and `Math.sqrt(a*a+b*b)` workarounds",
+            "evidence": ["ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"]
+        },
+        {
+            "rule": "prefer-module",
+            "verdict": "off",
+            "change": "carried-over",
+            "group": "B",
+            "reason": "Pushes ES modules — unsupported",
+            "evidence": ["Engine limitations: https://ssjs.guide/engine-limitations/"]
+        },
+        {
+            "rule": "prefer-native-coercion-functions",
+            "verdict": "off",
+            "change": "carried-over",
+            "group": "A",
+            "reason": "Replacing a wrapper with native coercion changes zero-argument behavior: recorded SSJS `String()` differs from a wrapper called without its parameter",
+            "evidence": ["ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"]
+        },
+        {
+            "rule": "prefer-negative-index",
+            "verdict": "off",
+            "change": "carried-over",
+            "group": "A",
+            "reason": "Pushes `.at()` — missing; forbids the `.length - i` workaround",
+            "evidence": ["ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"]
+        },
+        {
+            "rule": "prefer-node-protocol",
+            "verdict": "off",
+            "change": "carried-over",
+            "group": "B",
+            "reason": "Pushes `node:` imports — no module system",
+            "evidence": ["Engine limitations: https://ssjs.guide/engine-limitations/"]
+        },
+        {
+            "rule": "prefer-number-coercion",
+            "verdict": "off",
+            "change": "carried-over",
+            "group": "A",
+            "reason": "Number-static patterns unsafe on the ES3 engine",
+            "evidence": ["ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"]
+        },
+        {
+            "rule": "prefer-number-is-safe-integer",
+            "verdict": "off",
+            "change": "carried-over",
+            "group": "A",
+            "reason": "Pushes `Number.isSafeInteger` — missing",
+            "evidence": ["ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"]
+        },
+        {
+            "rule": "prefer-number-properties",
+            "verdict": "off",
+            "change": "carried-over",
+            "group": "A",
+            "reason": "Pushes `Number.parseInt/parseFloat/isNaN/isFinite` statics — missing",
+            "evidence": ["ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"]
+        },
+        {
+            "rule": "prefer-object-define-properties",
+            "verdict": "off",
+            "change": "carried-over",
+            "group": "A",
+            "reason": "Autofix combines singular calls into unavailable plural `Object.defineProperties`; singular support does not establish plural support or descriptor equivalence",
+            "evidence": [
+                "ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/",
+                "tests/unicorn-protection.test.js or tests/unicorn-hazards.test.js 76 witness"
+            ]
+        },
+        {
+            "rule": "prefer-object-destructuring-defaults",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "prefer-object-from-entries",
+            "verdict": "off",
+            "change": "carried-over",
+            "group": "A",
+            "reason": "Reduce/configured-function autofixes emit native `Object.fromEntries`, unavailable in CloudPage probes",
+            "evidence": [
+                "ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/",
+                "tests/unicorn-protection.test.js or tests/unicorn-hazards.test.js 76 witness",
+                "verification DB .claude/skills/_verification-db/entries/ssjs/object.json (CloudPage probes 2026-09-06)"
+            ]
+        },
+        {
+            "rule": "prefer-object-iterable-methods",
+            "verdict": "off",
+            "change": "unchanged-unsafe",
+            "group": "A",
+            "reason": "Autofix rewrites `Object.keys(o).map(function (k) { return o[k]; })` to `Object.values(o)` (and to `Object.entries` with a destructured `[key, value]` parameter when the key is used). Both methods are unavailable in SSJS and destructuring is ES2015.",
+            "evidence": [
+                "harness: `Object.keys(o).map(function (k) { return o[k]; })` → `Object.values(o).map(function (value) { return value; })` (76 and 80)",
+                "ssjs-data lookup: Object.values / Object.entries unavailable, no polyfill",
+                "tests/unicorn-protection.test.js 80 witness"
+            ],
+            "alsoIn76": "same autofix in 76; it was classified active."
+        },
+        {
+            "rule": "prefer-observer-apis",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "prefer-optional-catch-binding",
+            "verdict": "off",
+            "change": "carried-over",
+            "group": "B",
+            "reason": "Pushes `catch {}` (ES2019) — may not parse on ES3",
+            "evidence": ["Engine limitations: https://ssjs.guide/engine-limitations/"]
+        },
+        {
+            "rule": "prefer-options-parameter",
+            "verdict": "active",
+            "change": "new",
+            "reason": "New in 80. Requires default-parameter syntax in the input; inert under ES5 parsing.",
+            "evidence": [
+                "rule source review 2026-11-29",
+                "harness: no ES5-reachable non-ES5 output"
+            ]
+        },
+        {
+            "rule": "prefer-path2d",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "prefer-private-class-fields",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "prefer-promise-static-methods",
+            "verdict": "active",
+            "change": "new",
+            "reason": "New in 80. Fires only on `new Promise(...)`; Promise is not available in SSJS, so the input already cannot run.",
+            "evidence": [
+                "rule source review 2026-11-29",
+                "harness: no ES5-reachable non-ES5 output"
+            ]
+        },
+        {
+            "rule": "prefer-promise-try",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "prefer-promise-with-resolvers",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "prefer-prototype-methods",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "prefer-query-selector",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "prefer-queue-microtask",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "prefer-reflect-apply",
+            "verdict": "off",
+            "change": "carried-over",
+            "group": "A",
+            "reason": "Pushes `Reflect.apply` — `Reflect` missing",
+            "evidence": ["ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"]
+        },
+        {
+            "rule": "prefer-regexp-exec",
+            "verdict": "off",
+            "change": "new",
+            "group": "A",
+            "reason": "New in 80. Autofix rewrites `str.match(re)` to `re.exec(str)`. In SSJS a no-match `match()` returns a truthy `[]` while `exec()` returns `null`, and `exec()` capture groups (`m[1]`…) are undefined — the fix changes behaviour of working code.",
+            "evidence": [
+                "ssjs-data: String.prototype.match caveat (no-match returns []) and RegExp.prototype.exec caveat (capture groups undefined)",
+                "harness: `\"2026-06-18\".match(/(\\d{4})-(\\d{2})/)` → `/(\\d{4})-(\\d{2})/.exec(\"2026-06-18\")`",
+                "tests/unicorn-protection.test.js 80 witness"
+            ]
+        },
+        {
+            "rule": "prefer-regexp-test",
+            "verdict": "off",
+            "change": "carried-over",
+            "group": "A",
+            "reason": "Recorded no-match `match()` returns truthy `[]`, and missed `search()` returns `0`; conversion to `.test()` changes truthiness and affected inequality predicates",
+            "evidence": [
+                "ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/",
+                "tests/unicorn-protection.test.js or tests/unicorn-hazards.test.js 76 witness"
+            ]
+        },
+        {
+            "rule": "prefer-response-static-json",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "prefer-scoped-selector",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "prefer-set-has",
+            "verdict": "off",
+            "change": "carried-over",
+            "group": "A",
+            "reason": "Pushes `Set` — ES6, unsupported",
+            "evidence": ["Engine limitations: https://ssjs.guide/engine-limitations/"]
+        },
+        {
+            "rule": "prefer-set-methods",
+            "verdict": "off",
+            "change": "carried-over",
+            "group": "A",
+            "reason": "Pushes `Set` methods — ES2024, unsupported",
+            "evidence": ["Engine limitations: https://ssjs.guide/engine-limitations/"]
+        },
+        {
+            "rule": "prefer-set-size",
+            "verdict": "off",
+            "change": "carried-over",
+            "group": "A",
+            "reason": "Pushes `Set` — ES6, unsupported",
+            "evidence": ["Engine limitations: https://ssjs.guide/engine-limitations/"]
+        },
+        {
+            "rule": "prefer-short-escape-sequences",
+            "verdict": "active",
+            "change": "new",
+            "reason": "New in 80. Fix rewrites `\n`-style escapes to ES3 short escapes (`\n`, `\t`, `\u0000`…); code-point output is SOML-only.",
+            "evidence": [
+                "rule source review 2026-11-29",
+                "harness: no ES5-reachable non-ES5 output"
+            ]
+        },
+        {
+            "rule": "prefer-simple-condition-first",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "prefer-simple-sort-comparator",
+            "verdict": "off",
+            "change": "unchanged-unsafe",
+            "group": "B",
+            "reason": "Its suggestion replaces an if/return comparator with the arrow function `(a, b) => a - b`, ES2015 syntax.",
+            "evidence": [
+                "harness: suggestion with `=>` fails ES5 parsing (76 and 80)",
+                "tests/unicorn-protection.test.js 80 witness"
+            ],
+            "alsoIn76": "same arrow suggestion in 76; it was classified active."
+        },
+        {
+            "rule": "prefer-simplified-conditions",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "prefer-single-array-predicate",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "prefer-single-call",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "prefer-single-object-destructuring",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "prefer-single-replace",
+            "verdict": "off",
+            "change": "changed-worse",
+            "group": "A",
+            "reason": "Autofix merges chained single-character `.replace()` calls into native `String#replaceAll`, unavailable in CloudPage probes. 80 also fixes chains that contain comments.",
+            "evidence": [
+                "harness: `text.replace(/a/g, \"-\").replace(/b/g, \"-\")` → `text.replaceAll(/[ab]/g, \"-\")` (76 and 80)",
+                "verification DB .claude/skills/_verification-db/entries/ssjs/string.json (replaceAll undefined, call throws)",
+                "ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/",
+                "tests/unicorn-protection.test.js 80 witness"
+            ],
+            "alsoIn76": "same replaceAll autofix in 76; it was classified active."
+        },
+        {
+            "rule": "prefer-smaller-scope",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "prefer-split-limit",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "prefer-spread",
+            "verdict": "off",
+            "change": "carried-over",
+            "group": "A",
+            "reason": "Pushes spread `...` — ES6 syntax, throws on ES3",
+            "evidence": ["Engine limitations: https://ssjs.guide/engine-limitations/"]
+        },
+        {
+            "rule": "prefer-string-match-all",
+            "verdict": "off",
+            "change": "carried-over",
+            "group": "A",
+            "reason": "Pushes native `String#matchAll`, unavailable in CloudPage probes: `typeof` was `undefined` and direct calls threw without Core and with Core 1.1.1 or 1.1.5",
+            "evidence": [
+                "ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/",
+                "verification DB .claude/skills/_verification-db/entries/ssjs/string.json (CloudPage probes 2026-09-06)"
+            ]
+        },
+        {
+            "rule": "prefer-string-pad-start-end",
+            "verdict": "off",
+            "change": "carried-over",
+            "group": "A",
+            "reason": "Pushes `padStart/padEnd` — missing",
+            "evidence": ["ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"]
+        },
+        {
+            "rule": "prefer-string-raw",
+            "verdict": "off",
+            "change": "carried-over",
+            "group": "A",
+            "reason": "Pushes `String.raw` tag — missing",
+            "evidence": ["ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"]
+        },
+        {
+            "rule": "prefer-string-repeat",
+            "verdict": "off",
+            "change": "carried-over",
+            "group": "A",
+            "reason": "Pushes `String#repeat` — missing",
+            "evidence": ["ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"]
+        },
+        {
+            "rule": "prefer-string-replace-all",
+            "verdict": "off",
+            "change": "carried-over",
+            "group": "A",
+            "reason": "Regex-replace and split/join autofixes emit native `replaceAll`, unavailable in CloudPage probes",
+            "evidence": [
+                "ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/",
+                "tests/unicorn-protection.test.js or tests/unicorn-hazards.test.js 76 witness",
+                "verification DB .claude/skills/_verification-db/entries/ssjs/string.json (CloudPage probes 2026-09-06)"
+            ]
+        },
+        {
+            "rule": "prefer-string-slice",
+            "verdict": "off",
+            "change": "carried-over",
+            "group": "A",
+            "reason": "Zero-argument autofix changes working `\"Hello\".substring()` into throwing `\"Hello\".slice()` in CloudPage probes; explicit-index slice remains a separate supported contract",
+            "evidence": [
+                "ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/",
+                "tests/unicorn-protection.test.js or tests/unicorn-hazards.test.js 76 witness",
+                "verification DB .claude/skills/_verification-db/entries/ssjs/string.json (CloudPage probes 2026-09-06)"
+            ]
+        },
+        {
+            "rule": "prefer-string-starts-ends-with",
+            "verdict": "off",
+            "change": "carried-over",
+            "group": "A",
+            "reason": "Pushes `String#startsWith/endsWith` — missing",
+            "evidence": ["ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"]
+        },
+        {
+            "rule": "prefer-string-trim-start-end",
+            "verdict": "off",
+            "change": "carried-over",
+            "group": "A",
+            "reason": "Pushes `trimStart/trimEnd` — missing",
+            "evidence": ["ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"]
+        },
+        {
+            "rule": "prefer-structured-clone",
+            "verdict": "off",
+            "change": "carried-over",
+            "group": "A",
+            "reason": "Pushes native `structuredClone`, unavailable in CloudPage probes: `typeof` was `undefined` and direct calls threw without Core and with Core 1.1.1 or 1.1.5",
+            "evidence": [
+                "ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/",
+                "verification DB .claude/skills/_verification-db/entries/ssjs/global-unsupported.json (CloudPage probes 2026-09-06)"
+            ]
+        },
+        {
+            "rule": "prefer-switch",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "prefer-temporal-conversion",
+            "verdict": "off",
+            "change": "carried-over",
+            "group": "A",
+            "reason": "Rewrites `Temporal` conversions to direct methods, but the Temporal API is unavailable in the SSJS runtime",
+            "evidence": [
+                "Engine limitations: https://ssjs.guide/engine-limitations/",
+                "tests/unicorn-protection.test.js or tests/unicorn-hazards.test.js 76 witness"
+            ]
+        },
+        {
+            "rule": "prefer-ternary",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "prefer-then-catch",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "prefer-toggle-attribute",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "prefer-top-level-await",
+            "verdict": "off",
+            "change": "carried-over",
+            "group": "B",
+            "reason": "Pushes top-level `await` — async unsupported",
+            "evidence": ["Engine limitations: https://ssjs.guide/engine-limitations/"]
+        },
+        {
+            "rule": "prefer-type-error",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "80 also reports unbraced `if (...) throw new Error()` after a type guard; the fix (`Error` → `TypeError`) is ES3.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "prefer-type-literal-last",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "prefer-unary-minus",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "prefer-unicode-code-point-escapes",
+            "verdict": "off",
+            "change": "unchanged-unsafe",
+            "group": "B",
+            "reason": "Autofix rewrites `\\u00e9` to ES2015 code-point escape `\\u{E9}` (and regex escapes with the `u` flag); not ES5 syntax. 80 skips only printable-ASCII and short escapes.",
+            "evidence": [
+                "harness: `\"\\u00e9\"` → `\"\\u{E9}\"` fails ES5 parsing (76 and 80)",
+                "tests/unicorn-protection.test.js 80 witness",
+                "Engine limitations: https://ssjs.guide/engine-limitations/"
+            ],
+            "alsoIn76": "same autofix in 76; it was classified active, but the output is not ES5."
+        },
+        {
+            "rule": "prefer-url-can-parse",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "prefer-url-href",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "prefer-url-search-parameters",
+            "verdict": "off",
+            "change": "changed-worse",
+            "group": "A",
+            "reason": "Fires on ordinary query-string splitting (`query.split(\"&\")…`) and suggests `new URLSearchParams(...)`; `URL` and `URLSearchParams` do not exist in SSJS (live probe: typeof undefined, `new URLSearchParams` throws \"Unknown type: URLSearchParams\"). 80 also reports the comment-containing cases.",
+            "evidence": [
+                "harness: suggestion `new URLSearchParams(query)` for an ES5 split/map parser (80)",
+                "live probe 2026-11-29, MCDEV_Training_QA CloudPage (preCore and Core 1.1.5): typeof URL and URLSearchParams = undefined, constructor throws",
+                "verification DB .claude/skills/_verification-db/entries/ssjs/global-unsupported.json",
+                "tests/unicorn-protection.test.js 80 witness"
+            ],
+            "alsoIn76": "76 already suggested URLSearchParams for the same pattern; it was classified active."
+        },
+        {
+            "rule": "prefer-while-loop-condition",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "relative-url-style",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "require-array-join-separator",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "require-array-sort-compare",
+            "verdict": "off",
+            "change": "carried-over",
+            "group": "B",
+            "reason": "Both numeric and string comparator suggestions introduce arrow functions even under ES5 parsing",
+            "evidence": ["Engine limitations: https://ssjs.guide/engine-limitations/"]
+        },
+        {
+            "rule": "require-css-escape",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "require-module-attributes",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "require-module-specifiers",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "require-number-to-fixed-digits-argument",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "require-passive-events",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "require-proxy-trap-boolean-return",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "require-spread-parentheses",
+            "verdict": "active",
+            "change": "new",
+            "reason": "New in 80. Needs spread syntax in the input; inert under ES5 parsing.",
+            "evidence": [
+                "rule source review 2026-11-29",
+                "harness: no ES5-reachable non-ES5 output"
+            ]
+        },
+        {
+            "rule": "require-text-decoder-streaming",
+            "verdict": "active",
+            "change": "new",
+            "reason": "New in 80. TextDecoder only, not available in SSJS.",
+            "evidence": [
+                "rule source review 2026-11-29",
+                "harness: no ES5-reachable non-ES5 output"
+            ]
+        },
+        {
+            "rule": "single-line-block-comment-style",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "switch-case-braces",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "switch-case-break-position",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "template-indent",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "No JavaScript behaviour change from 76 reachable with ES5 input (refactor, non-JS languages, TypeScript or ES2015+-gated paths only).",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "text-encoding-identifier-case",
+            "verdict": "active",
+            "change": "unchanged",
+            "reason": "Suggestion only: `\"UTF-8\"` → `\"utf8\"`, also for charset arguments such as `Platform.Function.Base64Encode(s, \"UTF-8\")`. Do not accept that suggestion for SFMC charset arguments; diagnostic and output are otherwise harmless.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "throw-new-error",
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "evidence": [
+                "76→80 rule-source review (2026-11-29)",
+                "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        }
+    ]
+}

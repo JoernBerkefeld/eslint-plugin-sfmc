@@ -394,11 +394,13 @@ function standaloneHandlebarsConfigs(configName) {
 // ── Optional eslint-plugin-unicorn override for SSJS ──────────────────────────
 
 /**
- * The 60 `eslint-plugin-unicorn` recommended rules (analysed against
- * unicorn v76.0.0) that are incompatible with the SFMC SSJS (JINT / ES3-ES5)
- * engine — they either fix/suggest code using a missing built-in or forbid a required
- * SFMC workaround, or enforce ES-module / async / ES6-only syntax that the
- * engine cannot run. Each is mapped to `'off'`.
+ * The 83 `eslint-plugin-unicorn` recommended rules (audited against unicorn
+ * v76.0.0 and v80.0.0; the list is the union of both audits) that are
+ * incompatible with the SFMC SSJS (JINT / ES3-ES5) engine — they either
+ * fix/suggest code using a missing built-in, change recorded runtime semantics,
+ * forbid a required SFMC workaround, or emit ES2015+ syntax that the engine
+ * cannot run. Each is mapped to `'off'`. Per-rule verdicts: audit/unicorn/ in
+ * the repository (not published).
  *
  * This is exposed via the optional `unicorn-ssjs` / `unicorn-ssjs-embedded`
  * configs. eslint-plugin-sfmc does NOT depend on or load unicorn; these configs
@@ -470,6 +472,27 @@ const unicornSsjsOffRules = {
     'unicorn/prefer-object-define-properties': 'off',
     'unicorn/no-new-array': 'off',
     'unicorn/no-unnecessary-array-splice-count': 'off',
+    // Unicorn 80 audit — unavailable built-ins or changed SSJS semantics.
+    // New in 80: match() → exec() differs in SSJS (no-match [] vs null, broken groups).
+    'unicorn/prefer-regexp-exec': 'off',
+    // New in 80: unescapes \x3C/script> and %%= inside server-side script blocks.
+    'unicorn/prefer-literal-ascii': 'off',
+    // Everything below in this group already behaved this way in 76 (missed by the
+    // 76 audit); prefer-single-replace and prefer-url-search-parameters reach more
+    // code in 80. replaceAll, Object.values/entries, URLSearchParams, Object.hasOwn
+    // and Function#bind are unavailable in SSJS.
+    'unicorn/prefer-single-replace': 'off',
+    'unicorn/prefer-object-iterable-methods': 'off',
+    'unicorn/prefer-url-search-parameters': 'off',
+    'unicorn/no-computed-property-existence-check': 'off',
+    'unicorn/dom-node-dataset': 'off',
+    'unicorn/no-array-method-this-argument': 'off',
+    // Rewrites the SOAP namespace URI (exacttarget.com/wsdl/partnerAPI) to https.
+    'unicorn/prefer-https': 'off',
+    // Drops trailing undefined arguments of arity-bound Platform functions.
+    'unicorn/no-useless-undefined': 'off',
+    // new Date(d) drops the milliseconds in SSJS (verified live); new Date(d.getTime()) keeps them.
+    'unicorn/consistent-date-clone': 'off',
     // Group B — forbid ES6+ syntax / ES-module / async constructs
     // Inert with strict ES5 parsing, but introduces for-of when block scopes are enabled.
     'unicorn/no-for-loop': 'off',
@@ -481,6 +504,24 @@ const unicornSsjsOffRules = {
     'unicorn/prefer-node-protocol': 'off',
     'unicorn/prefer-top-level-await': 'off',
     'unicorn/prefer-export-from': 'off',
+    // Unicorn 80 audit — fixes/suggestions that emit ES2015+ syntax from ES5 input.
+    // New in 80: always writes \u{A0}-style code-point escapes.
+    'unicorn/prefer-escaped-irregular-whitespace': 'off',
+    // Everything below already behaved this way in 76 (missed by the 76 audit);
+    // no-array-sort-for-min-max and no-immediate-mutation reach more code in 80:
+    // ||= / &&=, 1_000 separators, \u{…} escapes, **, ??, spread, computed keys
+    // and arrow functions.
+    'unicorn/logical-assignment-operators': 'off',
+    'unicorn/numeric-separators-style': 'off',
+    'unicorn/prefer-unicode-code-point-escapes': 'off',
+    'unicorn/no-xor-as-exponentiation': 'off',
+    'unicorn/prefer-logical-operator-over-ternary': 'off',
+    'unicorn/no-accidental-bitwise-operator': 'off',
+    'unicorn/no-array-sort-for-min-max': 'off',
+    'unicorn/no-immediate-mutation': 'off',
+    'unicorn/no-array-callback-reference': 'off',
+    'unicorn/no-boolean-sort-comparator': 'off',
+    'unicorn/prefer-simple-sort-comparator': 'off',
 };
 
 // ── MSO / Outlook email rule configs (auto-included, no separate plugin load) ──

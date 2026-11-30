@@ -48,7 +48,7 @@
         "eslint": ">=10.0.0"
     },
     "scripts": {
-        "test": "node --test tests/release-safeguards.test.js tests/metadata.test.js && node --test tests/rules.test.js && node --test tests/deprecated-catalog.test.js && node --test tests/fixtures.test.mjs && node --test tests/autofix-manual.test.mjs && node --test tests/unicorn-protection.test.js tests/unicorn-hazards.test.js tests/unicorn-configs.test.js && node --test tests/unicorn-minimum.test.js",
+        "test": "node --test tests/release-safeguards.test.js tests/metadata.test.js && node --test tests/rules.test.js && node --test tests/deprecated-catalog.test.js && node --test tests/fixtures.test.mjs && node --test tests/autofix-manual.test.mjs && node --test tests/unicorn-protection.test.js tests/unicorn-hazards.test.js tests/unicorn-configs.test.js tests/unicorn-audit-database.test.js && node --test tests/unicorn-minimum.test.js",
         "verify:own-dependencies-latest": "node scripts/verify-own-dependencies-latest.mjs",
         "preversion": "npm run verify:own-dependencies-latest",
         "test:release": "node --test tests/release-safeguards.test.js",
@@ -73,7 +73,7 @@
         "eslint-minimum": "npm:eslint@10.0.0",
         "eslint-plugin-jsdoc": "^64.5.4",
         "eslint-plugin-prettier": "^5.5.6",
-        "eslint-plugin-unicorn": "^76.0.0",
+        "eslint-plugin-unicorn": "^80.0.0",
         "globals": "^17.12.0",
         "husky": "^9.1.7",
         "lint-staged": "^17.5.1",

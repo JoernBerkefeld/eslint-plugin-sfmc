@@ -907,19 +907,19 @@
     {
       "ruleId": "sfmc/ssjs-no-unavailable-method",
       "severity": 1,
-      "line": 18,
+      "line": 23,
       "messageId": "unavailable"
     },
     {
       "ruleId": "sfmc/ssjs-no-unavailable-method",
       "severity": 1,
-      "line": 21,
+      "line": 26,
       "messageId": "unavailable"
     },
     {
       "ruleId": "sfmc/ssjs-no-unavailable-method",
       "severity": 1,
-      "line": 24,
+      "line": 29,
       "messageId": "unavailable"
     }
   ],

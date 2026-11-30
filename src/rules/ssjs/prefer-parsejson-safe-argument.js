@@ -54,36 +54,30 @@ export default {
 function isParseJSONCall(node) {
     const callee = node.callee;
 
-    // ParseJSON(...)
-    if (callee.type === 'Identifier' && callee.name === 'ParseJSON') {
-        return true;
-    }
-
-    // Platform.Function.ParseJSON(...)
     return (
-        callee.type === 'MemberExpression' &&
-        callee.property.type === 'Identifier' &&
-        callee.property.name === 'ParseJSON' &&
-        callee.object.type === 'MemberExpression' &&
-        callee.object.property.type === 'Identifier' &&
-        callee.object.property.name === 'Function' &&
-        callee.object.object.type === 'Identifier' &&
-        callee.object.object.name === 'Platform'
+        // ParseJSON(...)
+        (callee.type === 'Identifier' && callee.name === 'ParseJSON') ||
+        // Platform.Function.ParseJSON(...)
+        (callee.type === 'MemberExpression' &&
+            callee.property.type === 'Identifier' &&
+            callee.property.name === 'ParseJSON' &&
+            callee.object.type === 'MemberExpression' &&
+            callee.object.property.type === 'Identifier' &&
+            callee.object.property.name === 'Function' &&
+            callee.object.object.type === 'Identifier' &&
+            callee.object.object.name === 'Platform')
     );
 }
 
 function isAlreadySafe(argument) {
-    // arg + ''  or  '' + arg
-    if (
-        argument.type === 'BinaryExpression' &&
-        argument.operator === '+' &&
-        (isEmptyString(argument.left) || isEmptyString(argument.right))
-    ) {
-        return true;
-    }
-
-    // String literal passed directly — already a string
-    return argument.type === 'Literal' && typeof argument.value === 'string';
+    return (
+        // arg + ''  or  '' + arg
+        (argument.type === 'BinaryExpression' &&
+            argument.operator === '+' &&
+            (isEmptyString(argument.left) || isEmptyString(argument.right))) ||
+        // String literal passed directly — already a string
+        (argument.type === 'Literal' && typeof argument.value === 'string')
+    );
 }
 
 function isEmptyString(node) {

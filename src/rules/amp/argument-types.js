@@ -49,7 +49,7 @@ function staticLiteralValue(argument) {
  * @param {string | number | boolean} actual - Static AMPscript literal value.
  * @returns {boolean} Whether the values match with type-sensitive semantics.
  */
-function enumValueMatches(allowed, actual) {
+function isEnumValueMatch(allowed, actual) {
     if (typeof allowed !== typeof actual) {
         return false;
     }
@@ -108,7 +108,7 @@ export default {
                         continue;
                     }
                     const isAllowed = parameter.enum.some((value) =>
-                        enumValueMatches(value, actual),
+                        isEnumValueMatch(value, actual),
                     );
                     if (!isAllowed) {
                         context.report({

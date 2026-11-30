@@ -6,10 +6,10 @@ import test from 'node:test';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import unicorn from 'eslint-plugin-unicorn';
 import sfmc from '../src/index.js';
-import { ESLint as RepoESLint } from 'eslint';
+import { ESLint as RepositoryESLint } from 'eslint';
 
 test('repository autofix preserves starred multiline JSDoc', async () => {
-    const eslint = new RepoESLint({
+    const eslint = new RepositoryESLint({
         cwd: fileURLToPath(new URL('..', import.meta.url)),
         fix: true,
     });
@@ -83,7 +83,7 @@ test('base and optional Unicorn ESLint floors stay distinct', () => {
     );
     assert.equal(manifest.peerDependencies.eslint, '>=10.0.0');
     assert.equal(manifest.devDependencies['eslint-minimum'], 'npm:eslint@10.0.0');
-    assert.equal(unicornManifest.version, '76.0.0');
+    assert.equal(unicornManifest.version, '80.0.0');
     assert.equal(unicornManifest.peerDependencies.eslint, '>=10.4');
     if (expectedVersion) {
         assert.equal(ESLint.version, expectedVersion);

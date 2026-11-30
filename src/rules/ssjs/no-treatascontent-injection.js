@@ -44,21 +44,18 @@ export default {
 function isTreatAsContentCall(node) {
     const callee = node.callee;
 
-    // TreatAsContent(...)
-    if (callee.type === 'Identifier' && callee.name === 'TreatAsContent') {
-        return true;
-    }
-
-    // Platform.Function.TreatAsContent(...)
     return (
-        callee.type === 'MemberExpression' &&
-        callee.property.type === 'Identifier' &&
-        callee.property.name === 'TreatAsContent' &&
-        callee.object.type === 'MemberExpression' &&
-        callee.object.property.type === 'Identifier' &&
-        callee.object.property.name === 'Function' &&
-        callee.object.object.type === 'Identifier' &&
-        callee.object.object.name === 'Platform'
+        // TreatAsContent(...)
+        (callee.type === 'Identifier' && callee.name === 'TreatAsContent') ||
+        // Platform.Function.TreatAsContent(...)
+        (callee.type === 'MemberExpression' &&
+            callee.property.type === 'Identifier' &&
+            callee.property.name === 'TreatAsContent' &&
+            callee.object.type === 'MemberExpression' &&
+            callee.object.property.type === 'Identifier' &&
+            callee.object.property.name === 'Function' &&
+            callee.object.object.type === 'Identifier' &&
+            callee.object.object.name === 'Platform')
     );
 }
 

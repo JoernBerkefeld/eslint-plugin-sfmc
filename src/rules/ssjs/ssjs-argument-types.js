@@ -327,11 +327,11 @@ function isTypeCompatible(actual, expected) {
         return true;
     }
     const allowed = expected.split('|').map((t) => t.trim());
-    if (allowed.includes(actual)) {
-        return true;
-    }
-    // 'array' is compatible with typed array variants
-    return Boolean(allowed.includes('array') && (actual === 'string[]' || actual === 'number[]'));
+    return (
+        allowed.includes(actual) ||
+        // 'array' is compatible with typed array variants
+        (allowed.includes('array') && (actual === 'string[]' || actual === 'number[]'))
+    );
 }
 
 function isWSProxyConstructor(node) {

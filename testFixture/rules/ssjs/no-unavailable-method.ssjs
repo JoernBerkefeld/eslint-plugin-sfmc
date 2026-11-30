@@ -14,6 +14,11 @@ var joined = arr.join(", ");
 /* ✅ ACCEPTED — push() exists in ES3 */
 arr.push(4);
 
+/* ✅ ACCEPTED — a user method named like a missing global (Set, URL) is not that global */
+var store = { set: function (v) { return v; }, url: function () { return ""; } };
+store.set(1);
+store.url();
+
 /* ❌ FAIL — Array.prototype.map does not exist in SFMC SSJS (ES3) */
 var doubled = arr.map(function(x) { return x * 2; });
 

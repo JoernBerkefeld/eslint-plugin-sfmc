@@ -1,0 +1,437 @@
+{
+    "001699963b5fa9c9a289d2af8551ae1f9e53b296f91cf8968092b106cff58392": {
+        "skip": "uses Temporal, which Node lacks"
+    },
+    "018b09709ab0ee28f83eeb1f3567d4843f50263bfecdd6cb91678794bf7ef44d": {
+        "fixtures": "function foo() { return arguments.length; }"
+    },
+    "01d4dd0790883dc5d53b2cf8225997ffd5ddfe336d8016cecd3929464a864b3e": {
+        "fixtures": "var array = [{ name: 'a', unicorn: true }, { name: 'b', unicorn: false }, { name: 'c', unicorn: true }]; function isUnicorn(item) { return item.unicorn; }"
+    },
+    "037309cb580c799dbbf9981b72087477df384689bd89040b4f55f848f650aa3b": {
+        "fixtures": "var logged = []; var console = { log: function (a, b) { logged.push(a + b); }, info: function (a, b) { logged.push(a + b); }, debug: function (a, b) { logged.push(a + b); } };"
+    },
+    "08dddb62cead2571f6385389d6447f32d0dd1a22cec152565d7d0d4c242a8559": {
+        "fixtures": "var timers = []; function setTimeout(fn, delay) { timers.push(delay); return timers.length; } this.bar = function () { return 'bar'; };"
+    },
+    "09eda31a0ab236f5a2ced9b28895e6da341438c9b19ad1b4e437bc4c22a49e85": {
+        "fixtures": "var bytes = new Uint8Array([1, 2, 3, 4]);"
+    },
+    "0aefcc6a0b65c7748ef2eed5cc89829ee21edf3b9005a987f7a4e16ff2bbc255": {
+        "fixtures": "function foo() { return arguments.length; }"
+    },
+    "0be158df6a80c51a27e6a9d483f5e3bda03f75661914ae4f90f73cda541b1412": {
+        "fixtures": "var removed = []; var document = { querySelector: function (selector) { return { remove: function () { removed.push(selector); } }; } };"
+    },
+    "0ec223a83652695eaa8d34c0bd60861f3a2aef0f02815b95002821db732f0b9f": {
+        "fixtures": "var logged = []; var console = { log: function (a, b) { logged.push(a + b); }, info: function (a, b) { logged.push(a + b); }, debug: function (a, b) { logged.push(a + b); } };"
+    },
+    "0ef2a40969cb90007ddce5fc802f9d586f38ac9244f7a659141e89fae09ce855": {
+        "fixtures": "var map = new Map([['a', 1], ['b', 2]]);"
+    },
+    "102a1b2f5a84f7a65ec5ff1e9353a427b28a5ab2f72d903f0ad35df38efd3355": {
+        "skip": "uses Temporal, which Node lacks"
+    },
+    "11392f5ecdb7acb3c9d8cb4b3157046d55f11478716926383f1e4bcc0421b010": {
+        "fixtures": "var url = 'https://example.com/api/items';"
+    },
+    "1153c8ed734f906d46c3d398312f210e57158065bf5cf781b12d8e18ec7cd1cc": {
+        "fixtures": "var logged = []; var console = { log: function (a, b) { logged.push(a + b); }, info: function (a, b) { logged.push(a + b); }, debug: function (a, b) { logged.push(a + b); } };"
+    },
+    "11a75053c6aeb5913c2e5c551ca602c46907c78636a153e8759ebcc78e959a71": {
+        "fixtures": "var test = true; var value = 5; function a(v) { return 'a:' + v; } function b(v) { return 'b:' + v; }"
+    },
+    "136b3ecd2f3fc12fd5ff0b21198e21112273bba04b4604bc141a92bf647ee1ad": {
+        "fixtures": "var pairs = [['a', 1], ['b', 2], ['c', 3]];"
+    },
+    "14ed6ba4b149412626614bdc4e26119872f2973c013895bc1421ae192de2e7ee": {
+        "fixtures": "var element = { style: { props: {}, setProperty: function (name, value, priority) { this.props[name] = value + (priority ? ' ' + priority : ''); } } };"
+    },
+    "18a36515c303e8faead1cc6692d4a9fc0b40602c831e27ace4b9079d1d61ca6d": {
+        "fixtures": "var element = { className: '', classList: { add: function () { for (var i = 0; i < arguments.length; i++) { element.className += (element.className ? ' ' : '') + arguments[i]; } }, remove: function (c) { element.className = element.className.replace(c, ''); } } };"
+    },
+    "1989e4d4902496e71642514ca6626f82b7187f0479519363e1b6c8b44d50c674": {
+        "fixtures": "var timers = []; function setInterval(fn, delay) { timers.push(delay); return timers.length; } function callback() { return 'tick'; }"
+    },
+    "19bcc159294e9aa8b68713144d7e2c69660362dcf490b8bab60cde9a61ac1a52": {
+        "fixtures": "var node = {}; function makeChild(next) { return { remove: function () { node.firstChild = next; } }; } node.firstChild = makeChild(makeChild(makeChild(null)));"
+    },
+    "1ab9785b7362bb5fec9368674b66ea4b70c856fc1f5b8ec9c6ef370c72ab897d": {
+        "skip": "uses Temporal, which Node lacks"
+    },
+    "1bc36b9e4eec6a4d95c248610901b40f08b84a2aa8bda06e165394370e8ca654": {
+        "fixtures": "var element = { className: '', classList: { add: function () { for (var i = 0; i < arguments.length; i++) { element.className += (element.className ? ' ' : '') + arguments[i]; } }, remove: function (c) { element.className = element.className.replace(c, ''); } } };"
+    },
+    "1c05b4242e824b6f44a49b5abdd290fcbb8bf208201fdac34b5b4e827da58052": {
+        "fixtures": "var element = { className: '', classList: { add: function () { for (var i = 0; i < arguments.length; i++) { element.className += (element.className ? ' ' : '') + arguments[i]; } }, remove: function (c) { element.className = element.className.replace(c, ''); } } };"
+    },
+    "1c7bd76e1629b80c877c97e9355efcfcd4da82588134a8e1e44e94f2d8f7f4d4": {
+        "fixtures": "var removed = []; var document = { getElementById: function (id) { return { remove: function () { removed.push(id); } }; } };"
+    },
+    "1d455e4b31743991d8633e5030faa3f1955f645106d56c2ca57ec3919e390eb4": {
+        "fixtures": "var document = { cookie: 'theme=dark; lang=en; session=abc123' };"
+    },
+    "1df9bc3ef362adcae4fea65d541011e98986a4278e2d8dc0b18de03ed0584859": {
+        "skip": "tests the Node-only global object, which the probe context lacks"
+    },
+    "204270d44476e7acb167825b373a1e59cdb706e1146b799c5db4769d000ec0c1": {
+        "fixtures": "var array = [1, 2, 3, 4]; function reducer(total, item) { return total + item; }"
+    },
+    "25e2f7df2b88ec99bd33a786cab4d84b7e865d21f3a9e245c463ab49862b8c67": {
+        "fixtures": "var array = [1, 2, 3, 4]; var initialValue = ''; function reducer(text, item) { return text + item; }"
+    },
+    "28c218986b359f4c24349e00ac0cc4e33d09660423daee4ca458be2d662ed56b": {
+        "fixtures": "var pairs = [['a', 1], ['b', 2], ['c', 3]];"
+    },
+    "2a150a91ef0cc472e0b05608a83adcd4faa8a862a0f89b57185fed3d4fffbc77": {
+        "fixtures": "var value = '  foo bar  ';"
+    },
+    "2b7d25bf88f7316f4eae5cd7b65d11641acc22b5eed2204a52ec9e35d7462b3d": {
+        "fixtures": "var array = [{ name: 'a', unicorn: true }, { name: 'b', unicorn: false }, { name: 'c', unicorn: true }]; function isUnicorn(item) { return item.unicorn; }"
+    },
+    "2ca41d60a4779d6f11c410b69a247a4b5714ba28ac54966de1cad8046dde1a1b": {
+        "skip": "dateTime is a Temporal.PlainDateTime; Node lacks Temporal"
+    },
+    "2dbf50dc2fcab7930d63c1d245d592e99ca1f0c6faeb5e3d5b7e74224c74be15": {
+        "fixtures": "var element = { style: { props: {}, setProperty: function (name, value, priority) { this.props[name] = value + (priority ? ' ' + priority : ''); } } };"
+    },
+    "3416d62ebb87676c661b44a2bc590ebc93f7991c12d76a7c4bf99e95b4400763": {
+        "fixtures": "function foo(n) { return n + 1; }"
+    },
+    "34e5af6360f6d3a8e2b86bdf8d77e9e170ffe61fc4352141e62d048bb6d8897a": {
+        "fixtures": "var condition = true; var element = { className: '', classList: { add: function () { for (var i = 0; i < arguments.length; i++) { element.className += (element.className ? ' ' : '') + arguments[i]; } }, remove: function (c) { element.className = element.className.replace(c, ''); } } };"
+    },
+    "354c44cf576606bb4b985a4c12c32b856b716bd27a06756c4f53f7de7494f08b": {
+        "fixtures": "var width = 2; var height = 2; var context = { painted: null, getImageData: function (x, y, w, h) { return { width: w, height: h, data: [255, 255, 255, 255] }; }, putImageData: function (imageData, x, y) { this.painted = imageData.data[0]; } };"
+    },
+    "36cb9285d1004e94fa3da95e1915216e76581834047d476392f8ea4a212128b2": {
+        "skip": "every statement is an invalid Response option that throws by design"
+    },
+    "3713f8d792b38b411399174a8ecdc47a8251b8fda14baea857c0a77bba128179": {
+        "fixtures": "var base = 'https://example.com/docs/';"
+    },
+    "3752ef1c22496e0102e6209f89ea4624af454875a4af95ec31cb50e9f1c718ce": {
+        "fixtures": "var baz = 'barbaz';"
+    },
+    "3c0f28cce33ffb36007c8f17062b1a265cf4c6dd06bb657e991cf4f19cf1be69": {
+        "fixtures": "var iterator = 'abcdefghijklmnopqrstuvwxyz0123456789'.split('').values();"
+    },
+    "3cf69b6597b195b664c77b4f976fe0d42713fb08c6d9334377ef846209cfeba4": {
+        "skip": "tests the Node-only global `global`, which the probe sandbox does not provide"
+    },
+    "3d6252102dbd54b6ffdc77e88c8a3fa90271ed18dc687a393eaac76a2bd59bef": {
+        "fixtures": "var blob = new Blob(['hello'], { type: 'text/plain' });"
+    },
+    "40081fc063a5dba1d792d065ef80cac5f2d751cef519bab86e6d0f06db4a9fc3": {
+        "fixtures": "var classList = { names: ['hidden', 'old'], indexOf: function (n) { for (var i = 0; i < this.names.length; i++) { if (this.names[i] === n) { return i; } } return -1; }, add: function () { for (var i = 0; i < arguments.length; i++) { if (this.indexOf(arguments[i]) < 0) { this.names.push(arguments[i]); } } }, remove: function () { for (var i = 0; i < arguments.length; i++) { var p = this.indexOf(arguments[i]); if (p >= 0) { this.names.splice(p, 1); } } }, contains: function (n) { return this.indexOf(n) >= 0; }, toggle: function (n) { if (this.contains(n)) { this.remove(n); return false; } this.add(n); return true; }, replace: function (a, b) { if (!this.contains(a)) { return false; } this.remove(a); this.add(b); return true; } };\nvar element = { classList: classList };"
+    },
+    "4040364e81dd3114ca1947a3d991ce8bf13f1244661f67897c710ce61482183e": {
+        "fixtures": "var process = { argv: ['node', 'cli.js', 'input.txt', '--verbose'] };"
+    },
+    "40bbb9ad8f3bbe5953a3632115724425abcd981bb4671370c0b2a6412a9bf43d": {
+        "fixtures": "var array = ['pony', 'unicorn', 'horse', 'unicorn'];\nfunction isUnicorn(x) { return x === 'unicorn'; }"
+    },
+    "422f7a8fb100ea9ec5944125215e75992b3626a7a543f043e2cbee58ea4c5965": {
+        "fixtures": "function onClick() { return 'clicked'; }\nvar foo = { handlers: [], addEventListener: function (type, fn) { this.handlers.push(type); }, removeEventListener: function (type, fn) { this.handlers.pop(); }, onclick: null };\nfoo.addEventListener('click', onClick);"
+    },
+    "42b3f6544fbbd1d22a5bcc01d78b21d98502e28cf1dad0679c28dbe9a809ed61": {
+        "fixtures": "var baz = 'barbaz';"
+    },
+    "4321261d8c4013d45b7a1c5cc8f73ff9cd88f8903a93420dc03956b72de97a00": {
+        "fixtures": "function foo(n) { return n * 2; }"
+    },
+    "4469796019c22b32c63088104968d8dead702557758945ad26f273a8f86a108c": {
+        "fixtures": "var test = true;\nvar value = 3;\nvar a = { method: function (v) { return 'a' + v; } };\nvar b = { method: function (v) { return 'b' + v; } };"
+    },
+    "462ef402227c140d2b2843e939754dfad5910bfd3c4b11373152d3cc784f278d": {
+        "fixtures": "function onClick() { return 'clicked'; }\nvar foo = { bar: { handlers: [], addEventListener: function (type, fn) { this.handlers.push(type); }, removeEventListener: function (type, fn) { this.handlers.pop(); }, onclick: null } };"
+    },
+    "480b295f51286a9722cf21375ea0c0d6e23640a4f3ee0274e36c5e239a942211": {
+        "skip": "Map.prototype.getOrInsertComputed is not available in Node 24"
+    },
+    "497ed68d58d638c1ccb020968a42395fe2f3f873f6ae1bb5db2da5c55a4cf806": {
+        "fixtures": "var document = { querySelector: function (sel) { return { selector: sel, removed: false, remove: function () { this.removed = true; } }; } };"
+    },
+    "49a37d70221ba3850ccc5bd60bd1616028fc48a434a9e84299d26fe65474599c": {
+        "fixtures": "function onClick() { return 'clicked'; }\nvar foo = { bar: { handlers: [], addEventListener: function (type, fn) { this.handlers.push(type); }, removeEventListener: function (type, fn) { this.handlers.pop(); }, onclick: null } };"
+    },
+    "4acaac9c78f21d7e10c7030b0eaf4f891ebfb9bf2532917968252e80c521fd7c": {
+        "fixtures": "var classList = { names: ['hidden', 'old'], indexOf: function (n) { for (var i = 0; i < this.names.length; i++) { if (this.names[i] === n) { return i; } } return -1; }, add: function () { for (var i = 0; i < arguments.length; i++) { if (this.indexOf(arguments[i]) < 0) { this.names.push(arguments[i]); } } }, remove: function () { for (var i = 0; i < arguments.length; i++) { var p = this.indexOf(arguments[i]); if (p >= 0) { this.names.splice(p, 1); } } }, contains: function (n) { return this.indexOf(n) >= 0; }, toggle: function (n) { if (this.contains(n)) { this.remove(n); return false; } this.add(n); return true; }, replace: function (a, b) { if (!this.contains(a)) { return false; } this.remove(a); this.add(b); return true; } };\nvar element = { classList: classList };\nvar document = { getElementsByClassName: function (n) { return [{ className: n }]; }, getElementById: function (id) { return { id: id }; } };"
+    },
+    "4d1233e96e42a68afcfd1c37bd7807720f9acb859df332bafd6c4dddde090e94": {
+        "fixtures": "var iterable = ['a', 'b', 'a', 'c'];"
+    },
+    "4eed0be4622a4c81260ce5b9f6ce7ee657b52ecd31ba7cb35833480e9ce87b65": {
+        "fixtures": "var classList = { names: ['hidden', 'old'], indexOf: function (n) { for (var i = 0; i < this.names.length; i++) { if (this.names[i] === n) { return i; } } return -1; }, add: function () { for (var i = 0; i < arguments.length; i++) { if (this.indexOf(arguments[i]) < 0) { this.names.push(arguments[i]); } } }, remove: function () { for (var i = 0; i < arguments.length; i++) { var p = this.indexOf(arguments[i]); if (p >= 0) { this.names.splice(p, 1); } } }, contains: function (n) { return this.indexOf(n) >= 0; }, toggle: function (n) { if (this.contains(n)) { this.remove(n); return false; } this.add(n); return true; }, replace: function (a, b) { if (!this.contains(a)) { return false; } this.remove(a); this.add(b); return true; } };\nvar element = { classList: classList };"
+    },
+    "520d045edfbc31435d7738cd941492819b4369c24f8fb9459045a836933517ca": {
+        "fixtures": "var classList = { names: ['hidden', 'old'], indexOf: function (n) { for (var i = 0; i < this.names.length; i++) { if (this.names[i] === n) { return i; } } return -1; }, add: function () { for (var i = 0; i < arguments.length; i++) { if (this.indexOf(arguments[i]) < 0) { this.names.push(arguments[i]); } } }, remove: function () { for (var i = 0; i < arguments.length; i++) { var p = this.indexOf(arguments[i]); if (p >= 0) { this.names.splice(p, 1); } } }, contains: function (n) { return this.indexOf(n) >= 0; }, toggle: function (n) { if (this.contains(n)) { this.remove(n); return false; } this.add(n); return true; }, replace: function (a, b) { if (!this.contains(a)) { return false; } this.remove(a); this.add(b); return true; } };\nvar element = { classList: classList };\nvar condition = true;"
+    },
+    "54b459256c7d748b5e3236d0236773d6cf44cf0ac43310680a7a0ca30f815317": {
+        "fixtures": "var bytes = new Uint8Array([1, 2, 3, 4, 5, 6, 7, 8]).subarray(2, 6);"
+    },
+    "55bc0b41d241989250b95cb51d87112ae597205802e8d134f3880ee360bffa82": {
+        "fixtures": "var classList = { names: ['hidden', 'old'], indexOf: function (n) { for (var i = 0; i < this.names.length; i++) { if (this.names[i] === n) { return i; } } return -1; }, add: function () { for (var i = 0; i < arguments.length; i++) { if (this.indexOf(arguments[i]) < 0) { this.names.push(arguments[i]); } } }, remove: function () { for (var i = 0; i < arguments.length; i++) { var p = this.indexOf(arguments[i]); if (p >= 0) { this.names.splice(p, 1); } } }, contains: function (n) { return this.indexOf(n) >= 0; }, toggle: function (n) { if (this.contains(n)) { this.remove(n); return false; } this.add(n); return true; }, replace: function (a, b) { if (!this.contains(a)) { return false; } this.remove(a); this.add(b); return true; } };\nvar element = { classList: classList };\nvar condition = false;"
+    },
+    "5a23ae551ddb5824c723b4d540fb8afdfc4d192374f14df3e8013639bab1065c": {
+        "fixtures": "var classList = { names: ['hidden', 'old'], indexOf: function (n) { for (var i = 0; i < this.names.length; i++) { if (this.names[i] === n) { return i; } } return -1; }, add: function () { for (var i = 0; i < arguments.length; i++) { if (this.indexOf(arguments[i]) < 0) { this.names.push(arguments[i]); } } }, remove: function () { for (var i = 0; i < arguments.length; i++) { var p = this.indexOf(arguments[i]); if (p >= 0) { this.names.splice(p, 1); } } }, contains: function (n) { return this.indexOf(n) >= 0; }, toggle: function (n) { if (this.contains(n)) { this.remove(n); return false; } this.add(n); return true; }, replace: function (a, b) { if (!this.contains(a)) { return false; } this.remove(a); this.add(b); return true; } };\nvar element = { classList: classList };\nvar suffix = 'large';"
+    },
+    "5cdf4d7bf66571a45532fe986ca6520a45a96f9b37039de67d1fe6d0e44b6ddd": {
+        "fixtures": "var classList = { names: ['hidden', 'old'], indexOf: function (n) { for (var i = 0; i < this.names.length; i++) { if (this.names[i] === n) { return i; } } return -1; }, add: function () { for (var i = 0; i < arguments.length; i++) { if (this.indexOf(arguments[i]) < 0) { this.names.push(arguments[i]); } } }, remove: function () { for (var i = 0; i < arguments.length; i++) { var p = this.indexOf(arguments[i]); if (p >= 0) { this.names.splice(p, 1); } } }, contains: function (n) { return this.indexOf(n) >= 0; }, toggle: function (n) { if (this.contains(n)) { this.remove(n); return false; } this.add(n); return true; }, replace: function (a, b) { if (!this.contains(a)) { return false; } this.remove(a); this.add(b); return true; } };\nvar element = { classList: classList };"
+    },
+    "5de000352586909f88252b244c20475d87dbe18910f9f118196bef3a8ffef57d": {
+        "skip": "tests process.getBuiltinModule, a Node runtime API absent from the sandbox"
+    },
+    "60b1a543ff53040d7e3cd1bdbb62c0eca9d9ac279903af3b59b88c9137d1ea8a": {
+        "fixtures": "var filenames = ['a.txt', 'b.txt'];\nvar fs = { readFile: function (name, enc) { return name + ':' + enc; } };\nvar Promise = { map: function (list, fn) { var out = []; for (var i = 0; i < list.length; i++) { out.push(fn(list[i])); } return out; } };"
+    },
+    "6406e0106e0d644ba24ab6098b95a97a38945d2f203e5241792892ef843339e6": {
+        "skip": "relative Request URL needs a browser document base; Node cannot parse it"
+    },
+    "66cbfbd99b17a9239b5a5ba4efc6dde0a62b8d376f300f112750bc0f9b4ec105": {
+        "fixtures": "var calls = [];\nvar process = { nextTick: function (fn) { fn(); } };\nfunction callback() { calls.push('tick'); }"
+    },
+    "66cd0ccef14cfe5c1417660a41308c720ed4a3460539e8b9dd52b4e62606ea52": {
+        "fixtures": "function query() { var chain = { steps: [], filter: function () { this.steps.push('filter'); return this; }, map: function () { this.steps.push('map'); return this; }, toArray: function () { return this.steps; } }; return chain; }"
+    },
+    "680110261fb4b225061dab1ad7c190e6cd9065081e9ab2521b27e203553c2f4c": {
+        "fixtures": "var array = [1, 2, 3, 4];\nvar initialValue = '';\nfunction reducer(acc, x) { return acc + x; }"
+    },
+    "682adff7091ec8b6bca3a84b1b05a8e2c22c22910e199de79da858278dfac737": {
+        "fixtures": "function makeNode(name) { return { name: name, querySelector: function (sel) { return makeNode(name + ' ' + sel); } }; }\nvar element = makeNode('div');"
+    },
+    "6a3919a1067e882214a5015dfa42cafe122ce3ae624e44838781f0d11ca25311": {
+        "skip": "relative Request URL needs a browser document base; Node cannot parse it"
+    },
+    "702d6bb5772bb277f79f35a0d0d37a5c31edf126adbc20eda39df970779311ab": {
+        "fixtures": "var baz = 'foobar';"
+    },
+    "77ea2e4db7d5d861fb215020a37c0e3e3402b8ea53ee575fc359cd1f54d9110e": {
+        "fixtures": "var iterator = ['a', 'b', 'a', 'c'].values();"
+    },
+    "77fe8e88b46c8a364731f13e7a56b02000f15ae4a2b4c63c576f2e054a430d37": {
+        "fixtures": "var element = { style: { props: {}, setProperty: function (name, value, priority) { this.props[name] = value + (priority ? ' !' + priority : ''); } } };"
+    },
+    "79b1a3b26b9cda89cc304aab684a27328131a2a038e430273a0d0202d991f399": {
+        "fixtures": "function foo() { return arguments.length; }"
+    },
+    "7c043463ccad42b539700f95bbf6249ab2df4150af36c48b5690ea8a8d228e7e": {
+        "fixtures": "var bytes = new Uint8Array([1, 2, 3, 4, 5, 6, 7, 8]).subarray(2, 6);"
+    },
+    "803a071cdc0e5f065d4dd9ea7267621b9ee5cbb3437709b81a37af6413d069c2": {
+        "fixtures": "function foo(n) { return n * 2; }"
+    },
+    "86db1befbc437ba4efc36728e98abcc2b9c56b4bc62c7e1b182d711cf5d0269b": {
+        "skip": "uses Temporal, which Node lacks"
+    },
+    "87c086eb792067cb232049e73e4d22d8520ab1f6b0a16f4877701c3931373811": {
+        "fixtures": "var iterator = ['a', 'b', 'a'];"
+    },
+    "8a4bde262bb3710664f8b1201ae89bce197caf451c3eb1ffd6dcfa5ad816f3fa": {
+        "fixtures": "var bar = [1, 2, 3];\nvar baz = { unicorn: function (x) { return x * 2; } };"
+    },
+    "8a7a7fc3200636515ff3dff63f151e865dcd1a0cfd436dc4c33166701342a537": {
+        "fixtures": "var base = 'https://example.com/path/';"
+    },
+    "8b3aff1b950979882745e94a8577e9708189f4e2448bb1c399d399e522e6870a": {
+        "fixtures": "function foo() { return arguments.length; }"
+    },
+    "8b935dd31a1de03e375ad192f8e54a68d4ba4b788e658d697dd28424d7139f58": {
+        "fixtures": "var entries = [['a', 1], ['b', 2]];\nfunction foo(o) { return o; }"
+    },
+    "90bc90acde95080499acf9742e52261a8fec496c8a13116a881f28c1369d9bef": {
+        "fixtures": "var base = 'https://example.com/path/';"
+    },
+    "90e3cb504a79482e7e6f81d572e4cb2be0d413b8c09e4c222712fdc66acaa101": {
+        "fixtures": "var string = 'a unicorn and a horse';"
+    },
+    "9299038d25b37a93392675e76e26bade4440b7a03a639c3963f2ee656a5b1d69": {
+        "skip": "tests Map.prototype.getOrInsert, which Node lacks"
+    },
+    "92b41f1d4085811a519946e1e017d778d652996962906b2c3b954ce0efae10f2": {
+        "fixtures": "var context = { drawImage: function () { return undefined; } };\nvar canvas = { width: 100, height: 50 };"
+    },
+    "93a5766a41c8310c57b44488cdafdd4fbfdd31cd57b81e29192f4029dac13883": {
+        "skip": "uses Temporal, which Node lacks"
+    },
+    "96310b54788f4ff8506e74b9ce8fc5f67e0f08534795ab92e066d55355b79e1d": {
+        "fixtures": "function foo(x) { return x + 1; }"
+    },
+    "96ebd007518a559c3c94ca60b81403c72c53b07f6a176dc36c02be4d05bc5cfc": {
+        "fixtures": "var context = { drawImage: function () { return undefined; } };\nvar image = { width: 100, height: 50 };\nvar dx = 10;\nvar dy = 20;"
+    },
+    "986bffbbfcedab6184866886f121e8ac48760e8a641ab55162f10fcc1ed95304": {
+        "skip": "incorrect-example list of invalid Response status codes; throws by design"
+    },
+    "98b70d0422e0659eda5f42e446b04249647aa1fb310a11cb25b530f5c67cec40": {
+        "fixtures": "var element = { style: { setProperty: function (name, value) { this[name] = value; } } };"
+    },
+    "9a0f6daeeee59d0aab4e8155591937fe30560e57e87c789956b33335ef258998": {
+        "skip": "process.getBuiltinModule is a Node-only API, the thing being tested"
+    },
+    "9b8aae58b8b979e143fc619f4814e241cca0de6cfdbf71e4b02d28fceda1dabe": {
+        "fixtures": "var data = { name: 'unicorn' };\nvar url = 'https://example.com/next';"
+    },
+    "a176856cf75c90d3c89ec299b0019bfe5a9193f5d87d2bea1b572c9b75d00009": {
+        "fixtures": "var button = { id: 'close-btn' };\nbutton.parentNode = { removeChild: function (child) { return child; } };\nvar document = { getElementById: function (id) { return button; } };"
+    },
+    "a71069680f8ad8c0180ba689eeac811eac844e6a3fd627ca1dec9975f1f56893": {
+        "fixtures": "var iterable = ['a', 'b', 'a'];"
+    },
+    "a8061b2483fa8d87e041a854b2401e150d78b5bde97810f63007d677c9c944ea": {
+        "skip": "uses Temporal, which Node lacks"
+    },
+    "a9e242c8030b8f54c7f440e57f6b9ed23c7ef9035309a91b8c452336e358bc98": {
+        "fixtures": "var callback = function () { return 1; };\nfunction setInterval(fn, ms) { return 1; }"
+    },
+    "ab6789274fc59c2a7cdb1cb95051c0b9a44c0297f9d490cc87ca314e5543a461": {
+        "fixtures": "var callback = function () { return 1; };\nglobalThis.setInterval = function (fn, ms) { return 1; };"
+    },
+    "af6d9e87d9c566233d149866553d0eeaa03f520875ad77adcfdc0383d38a0c68": {
+        "skip": "tests Math.sumPrecise, which Node lacks"
+    },
+    "b063f973be930a18473f2fed6aaac3cf97bd2cfbba957f0a13954d75c880afa0": {
+        "fixtures": "function foo(x) { return x + 1; }"
+    },
+    "b15f462bfb514a2b5d4cf4ebe84a61489c897df659431620047db64305135b29": {
+        "fixtures": "var bytes = new Uint8Array([104, 105]);"
+    },
+    "b1c13e87a9ce78201a2a1dd2e928eccc2858758d70b46bf651a30ec6bab5e32d": {
+        "fixtures": "var element = { classList: { replace: function (a, b) { return true; } } };"
+    },
+    "b2bced1a9b01b41407221fad8f5bf3518b0023b167a914dd8dc315e7e48c6d72": {
+        "fixtures": "function Path2D() {}\nPath2D.prototype.moveTo = function () { return undefined; };\nPath2D.prototype.arc = function () { return undefined; };\nvar context = { stroke: function () { return undefined; } };\nfunction requestAnimationFrame(fn) { return 1; }"
+    },
+    "b2bcf71db561664d7dd3e2b7b00a4d6f43878f18dcf985db85ba28246ff61dbf": {
+        "fixtures": "function getSomeNumber() { return 42; }"
+    },
+    "b51dbd81f60295f3523d82beed22e45f3588a4734ddfc4068eae894b2163db06": {
+        "fixtures": "var bar = [1, 2, 3];\nvar baz = { unicorn: function (x) { return x * 2; } };"
+    },
+    "b605734f4af36eb06132db748a8fb75c6142bf588cc54a34f33e91617fc9ded5": {
+        "fixtures": "function foo() { return arguments.length; }"
+    },
+    "b81ad248f77ab5e5a152b2ecc0d46e2219a2af3a6099a92a309525311ce46844": {
+        "fixtures": "function ok() { return true; }\nvar element = { classList: { add: ok, remove: ok, contains: ok, toggle: ok, replace: ok } };\nvar document = { getElementsByClassName: function () { return []; }, getElementById: function () { return null; } };"
+    },
+    "ba8d2bf1413fb6e2c1d51c345b0601e7b007ad099574b8c9c536525b402b6de3": {
+        "fixtures": "var bar = [1, 2, 3];\nvar baz = { unicorn: function (x) { return x * 2; } };"
+    },
+    "bc3417be08ac34223cef6d8f7412997460f532593c284b61f7e960a85aa3fa97": {
+        "fixtures": "var console = { info: function () { return undefined; } };"
+    },
+    "c3650bda51f55e397f7c180e44c0fae709f3987ec37aff7abf19ca51a6e9eb25": {
+        "fixtures": "var value = '  -42';"
+    },
+    "c3ab1f0cb35ee55ecc425cc647b9608a09e213d650f6d9bd44f9a1e3ababeff4": {
+        "fixtures": "var document = { getElementById: function (id) { return { id: id, remove: function () { return undefined; } }; } };"
+    },
+    "c4329736c0e8489e6128a56902e5fd2311001fcd3229de68b1b71a4b9ed9480d": {
+        "fixtures": "var value = '42-  ';"
+    },
+    "c4d5483662f557982e8322a1ae7347116d1e86380029e26ca0d01f0589503160": {
+        "fixtures": "var element = { shadowRoot: { querySelectorAll: function (sel) { return []; } } };"
+    },
+    "c5b77f89c170a2565fa9675c11cbf61e8462413cb47500c15db7d65232fa41f6": {
+        "fixtures": "var value = '  -abc-  ';"
+    },
+    "c6f787131abc79193f865556379fb48b95af4b0dfdcc563a2242f916226a9669": {
+        "skip": "uses Temporal (date.add), which Node lacks"
+    },
+    "c6fd25134e9ded09ce973a95d1701c87bf57dd44236b2f9dd365dd498ffd4f00": {
+        "skip": "process.getBuiltinModule is a Node-only API being tested"
+    },
+    "c959cbe84d5586a3461e5c65c53c58cd711d65b3905abc420435c211d4ebe4bd": {
+        "skip": "Map.prototype.getOrInsertComputed missing in Node (method under test)"
+    },
+    "ca69bd8d1738a487d1ee83b8b30f7d9a1ef724e09f1379d1dc7f73154f83587e": {
+        "skip": "Map.prototype.getOrInsert missing in Node (method under test)"
+    },
+    "d0e3eb654963ee67087d94fd42323198421c66cf14b2a85c4efb5ba226a169f7": {
+        "fixtures": "var baz = 'foobar';"
+    },
+    "d2e8903b1c1b35e75756c3747052cb6c5ad7163f4f890526e0f020d19aba8934": {
+        "fixtures": "var entries = [['a', 1], ['b', 2]];"
+    },
+    "d868999ee574f772c5be67fe5a5dc2c446147228c28cc9cd8f701f6ccfd06815": {
+        "fixtures": "var element = { classes: ['className'], classList: { contains: function (c) { for (var i = 0; i < element.classes.length; i++) { if (element.classes[i] === c) { return true; } } return false; }, add: function (c) { element.classes.push(c); }, remove: function (c) { var k = []; for (var i = 0; i < element.classes.length; i++) { if (element.classes[i] !== c) { k.push(element.classes[i]); } } element.classes = k; }, toggle: function (c, f) { if (f) { this.add(c); } else { this.remove(c); } return !!f; } } }; var isActive = true;"
+    },
+    "d935dab5b381d9c24b54584385b3db3bfa6f76cbcff8bdde4f8f53b3bf2a24c1": {
+        "skip": "setInterval is a host timer absent from the engine; a stub would be meaningless"
+    },
+    "d95d7e2f7267f5c31f198ef55438a5b78df31300b556e5f4bf36b3a9b28521bc": {
+        "skip": "Map.prototype.getOrInsert missing in Node (method under test)"
+    },
+    "d98716fc48d1c17385a8d2a03fdeded258c506535a86b4f1187e885ac9f7617a": {
+        "fixtures": "function foo(n) { return n + 1; }"
+    },
+    "dacdae59a372fda792558d42b89aeaa29e7b7461e24c67ca57487545822cda9d": {
+        "fixtures": "var process = { argv: ['node', 'script.js', 'input.txt'] };"
+    },
+    "daeea2cba4ed67d9ba332e6ff611c6dfee7f50d322349281899eee695fbc674f": {
+        "fixtures": "var array = [1, 2, 3]; function someFunction(options) { return function (item) { return options.foo + item; }; }"
+    },
+    "dbd812d9b887f01fc4314464234892fd8c905f7a9ade23ed5b4e7f1ea6025428": {
+        "fixtures": "var element = { classes: ['className'], classList: { contains: function (c) { for (var i = 0; i < element.classes.length; i++) { if (element.classes[i] === c) { return true; } } return false; }, add: function (c) { element.classes.push(c); }, remove: function (c) { var k = []; for (var i = 0; i < element.classes.length; i++) { if (element.classes[i] !== c) { k.push(element.classes[i]); } } element.classes = k; }, toggle: function (c, f) { if (f) { this.add(c); } else { this.remove(c); } return !!f; } } };"
+    },
+    "de29269cdea1e0f65f080bd02a515449da5ba7a8cb8580020ddd3cb708c3f945": {
+        "fixtures": "var test = true; function a() { return 'a'; } function b() { return 'b'; }"
+    },
+    "e3de85a6adebed44a23e43c8c9673361c9a70bd3b3eb214d53ac0dc27d1ae0ff": {
+        "fixtures": "var base = 'https://example.com/dir/';"
+    },
+    "e6dd61f266d2d1aee3bad1603e0eb5d2eed311dcbc144db993f7e22822df92a5": {
+        "fixtures": "var parent = { children: 1, removeChild: function (c) { this.children--; return c; } }; var document = { querySelector: function (s) { return { selector: s, parentNode: parent }; } };"
+    },
+    "e8471f6f9b41498ef1ea459ea88d31b43d3638131b3381dc67b5349d8ad7fd67": {
+        "fixtures": "var element = { style: { props: {}, setProperty: function (n, v, p) { this.props[n] = v + (p ? ' !' + p : ''); } } };"
+    },
+    "e8a8f5d8a2945c7f79f8d37edd4ce3948ef7e550057bb46c0eca27384020939e": {
+        "fixtures": "var value = '  -abc-  ';"
+    },
+    "e96a744367b118759364cbceb3cba8c43ec32f35305e5c391991bf034847da58": {
+        "fixtures": "var array = [1, 2, 3]; var initialValue = ''; function reducer(acc, item) { return acc + item; }"
+    },
+    "e996cbdd46fa63fe895da38d021bd62023a04d6649ff164bfd119c6f46de7881": {
+        "fixtures": "var url = 'https://example.com/api';"
+    },
+    "ea116879f7414cb8cb3e4bde90db35066ca14379b164ad1c39abc620c7e0bc98": {
+        "fixtures": "var element = { classes: ['className'], classList: { contains: function (c) { for (var i = 0; i < element.classes.length; i++) { if (element.classes[i] === c) { return true; } } return false; }, add: function (c) { element.classes.push(c); }, remove: function (c) { var k = []; for (var i = 0; i < element.classes.length; i++) { if (element.classes[i] !== c) { k.push(element.classes[i]); } } element.classes = k; }, toggle: function (c, f) { if (f) { this.add(c); } else { this.remove(c); } return !!f; } } };"
+    },
+    "eac50fbb8893d6c0d784a3213b3a6cd5280978d4a5a4b44500177c2d6bf8f602": {
+        "skip": "queueMicrotask (under test) is absent from the probe context"
+    },
+    "eb51cbc5f2fe49fbf003dba585a774905ca4b63ee869f9e0207ef6a779bd3c06": {
+        "fixtures": "var element = { style: { props: {}, setProperty: function (n, v, p) { this.props[n] = v + (p ? ' !' + p : ''); } } };"
+    },
+    "ec4ad6ed121da04766b64485f7ea86a00827497d53882dc4edee962919643ff3": {
+        "fixtures": "var bar = [1, 2, 3]; this.unicorn = function (element) { return element * 2; };"
+    },
+    "ee0f33a9ac61f6292752a7369cbfbfe2b2983e1017e90cc021197a97e168cdf9": {
+        "fixtures": "function foo() { return arguments.length; }"
+    },
+    "f22e7c50c31343fb85023650bdf0d2da1e46264e2e5e27bb4ff388f44f121c85": {
+        "fixtures": "var value = '  -abc-  ';"
+    },
+    "f2d02b98ab61a417f1dd9943932d5510aa64d89c5ef2b5ce2c785df0af114628": {
+        "fixtures": "var value = '  -abc-  ';"
+    },
+    "f5b916a7b38807a5e5781ada62f4f5d586eb5fd0ad4af31dc694aff2c1b1587d": {
+        "fixtures": "var element = { style: { props: {}, setProperty: function (n, v, p) { this.props[n] = v + (p ? ' !' + p : ''); } } };"
+    },
+    "f60940c0dfac40796bf02f6dd2512c9753332f64290bf58936daece7b83ccd54": {
+        "fixtures": "var element = { classes: ['className'], classList: { contains: function (c) { for (var i = 0; i < element.classes.length; i++) { if (element.classes[i] === c) { return true; } } return false; }, add: function (c) { element.classes.push(c); }, remove: function (c) { var k = []; for (var i = 0; i < element.classes.length; i++) { if (element.classes[i] !== c) { k.push(element.classes[i]); } } element.classes = k; }, toggle: function (c, f) { if (f) { this.add(c); } else { this.remove(c); } return !!f; } } }; var condition = false;"
+    },
+    "f8defd48b34d90007f8dd5231e6497b6f5163a8af8eedc5566c1637a7b933d62": {
+        "fixtures": "var sourceCanvas = { width: 10, height: 10 }; var targetContext = { calls: 0, drawImage: function (img, x, y) { this.calls++; } };"
+    },
+    "f9dbfa1664694dae8c97686cc5ec987b5e3379bc2ef62ec5c5d07e38e17e2445": {
+        "fixtures": "var value = '  a-bc  ';"
+    },
+    "fd305629fe4e034272ff639984e41b5f4b57511cb0f0f709cf67816263e7f633": {
+        "fixtures": "var process = { argv: ['node', 'script.js', 'input.txt'] };"
+    },
+    "fd513ee163f28b129f290efd9825883253584cccd0d5b174370c6817e68f5950": {
+        "fixtures": "var element = { classes: ['className'], classList: { contains: function (c) { for (var i = 0; i < element.classes.length; i++) { if (element.classes[i] === c) { return true; } } return false; }, add: function (c) { element.classes.push(c); }, remove: function (c) { var k = []; for (var i = 0; i < element.classes.length; i++) { if (element.classes[i] !== c) { k.push(element.classes[i]); } } element.classes = k; }, toggle: function (c, f) { if (f) { this.add(c); } else { this.remove(c); } return !!f; } } };"
+    }
+}

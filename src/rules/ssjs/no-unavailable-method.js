@@ -229,10 +229,7 @@ export default {
                 }
 
                 // ── Prototype methods with NO polyfill: .trimStart(), .flat(), … ─
-                if (!knownUnsupportedByPrototypeName.has(lowerMethod)) {
-                    return;
-                }
-                if (ignored.has(methodName)) {
+                if (!knownUnsupportedByPrototypeName.has(lowerMethod) || ignored.has(methodName)) {
                     return;
                 }
                 // Skip known SFMC top-level objects to avoid false positives.
@@ -240,6 +237,11 @@ export default {
                     return;
                 }
                 const entry = knownUnsupportedByPrototypeName.get(lowerMethod);
+                // Missing globals (Set, URL, Promise, …) are not methods: obj.set() or
+                // obj.url() is a call on the user's own object, not on the global.
+                if (entry.owner === 'Global' || entry.owner === 'GlobalValues') {
+                    return;
+                }
                 pendingReports.push({ node: property, entry, noPolyfill: true });
             },
 

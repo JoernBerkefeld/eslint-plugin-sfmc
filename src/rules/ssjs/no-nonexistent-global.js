@@ -27,7 +27,7 @@ import { notDefinedAtRuntimeGlobalLookup } from 'ssjs-data';
  */
 function replacementFor(entry) {
     const source = `${entry.officialDocsNote ?? ''} ${entry.description ?? ''}`;
-    const match = source.match(/Platform\.[A-Za-z.]+\([^)]*\)/);
+    const match = /Platform\.[A-Za-z.]+\([^)]*\)/.exec(source);
     return match ? match[0] : 'a supported alternative';
 }
 

@@ -46,10 +46,11 @@ function isHttpConstructorMember(node) {
  * @returns {boolean} Whether the expression yields an HTTP request instance
  */
 function isHttpRequestInit(node) {
-    return node
-        ? (node.type === 'NewExpression' || node.type === 'CallExpression') &&
-              isHttpConstructorMember(node.callee)
-        : false;
+    return (
+        Boolean(node) &&
+        (node.type === 'NewExpression' || node.type === 'CallExpression') &&
+        isHttpConstructorMember(node.callee)
+    );
 }
 
 /**

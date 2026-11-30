@@ -58,11 +58,12 @@ export default {
 };
 
 function hasMemberLength(node) {
-    return node
-        ? node.type === 'MemberExpression' &&
-              node.property.type === 'Identifier' &&
-              node.property.name === 'length'
-        : false;
+    return (
+        Boolean(node) &&
+        node.type === 'MemberExpression' &&
+        node.property.type === 'Identifier' &&
+        node.property.name === 'length'
+    );
 }
 
 function buildCacheFix(forNode, lengthExpression, context) {

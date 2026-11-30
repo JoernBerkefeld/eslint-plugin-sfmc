@@ -1637,6 +1637,10 @@ ssjsTester.run('ssjs-no-unavailable-method', ssjsNoUnavailableMethod, {
         { code: 'var a = [1,2,3]; a.join(",");' },
         { code: 'var a = [1,2,3]; a.slice(0,2);' },
 
+        // A user method named like a missing global is not the global
+        { code: 'var o = { set: function () {}, url: function () {} }; o.set(1); o.url();' },
+        { code: 'Platform.Load("core", "1.1.5"); var u = Request.URL();' },
+
         // Polyfill already defined inline — suppressed
         {
             code: 'Array.prototype.map = function (cb) { var r=[]; for(var i=0;i<this.length;i++){r.push(cb(this[i]));} return r; };\nvar a = [1,2,3];\na.map(function(x){return x;});',
@@ -3574,7 +3578,11 @@ describe('unicorn-ssjs override configs', () => {
     it('turns every override rule OFF and only touches unicorn/* rules', () => {
         const rules = sfmcPlugin.configs['unicorn-ssjs'].rules;
         const ruleNames = Object.keys(rules);
-        assert.equal(ruleNames.length, 60, 'Unicorn 76 has 60 SSJS policy exclusions');
+        assert.equal(
+            ruleNames.length,
+            83,
+            'Unicorn 76 + 80 audits: 83 SSJS policy exclusions (union)',
+        );
         assert.equal(Array.isArray(sfmcPlugin.configs['unicorn-ssjs']), false);
         assert.equal(Array.isArray(sfmcPlugin.configs['unicorn-ssjs-embedded']), false);
         for (const name of ruleNames) {
@@ -3622,8 +3630,8 @@ describe('unicorn-ssjs override configs', () => {
         );
         const disabledSection = document.split('## Section 2', 2)[1].split('## Section 3', 1)[0];
         const activeSection = document
-            .split('<!-- BEGIN 255-OK-LIST -->', 2)[1]
-            .split('<!-- END 255-OK-LIST -->', 1)[0];
+            .split('<!-- BEGIN ACTIVE-LIST -->', 2)[1]
+            .split('<!-- END ACTIVE-LIST -->', 1)[0];
         const documentedDisabled = Array.from(
             disabledSection.matchAll(/^\| \[`([^`]+)`\]/gm),
             (match) => `unicorn/${match[1]}`,
@@ -3649,7 +3657,7 @@ describe('unicorn-ssjs override configs', () => {
                 .toSorted((a, b) => a.localeCompare(b)),
         );
         assert.equal(documentedActive.length, recommended.length - overridden.length);
-        assert.equal(recommended.length, 315);
+        assert.equal(recommended.length, 340);
         const unclassified = recommended.filter(
             (name) => !documentedDisabled.includes(name) && !documentedActive.includes(name),
         );
@@ -3690,7 +3698,7 @@ describe('Unicorn array mutation compatibility integration', () => {
                 assert.equal(
                     diagnostic.fix,
                     undefined,
-                    'Unicorn 76 uses suggestions, not automatic fixes',
+                    'Unicorn uses suggestions, not automatic fixes',
                 );
                 const replacement = ruleId.endsWith('compare')
                     ? '=>'

@@ -81,10 +81,10 @@ const witnesses = [
  * Create isolated upstream execution with optional public scoped protections.
  *
  * @param {string} rule - Upstream rule name.
- * @param {boolean} protectedMode - Append both public override objects.
+ * @param {boolean} isProtected - Append both public override objects.
  * @returns {ESLint} Configured linter.
  */
-function createLinter(rule, protectedMode) {
+function createLinter(rule, isProtected) {
     return new ESLint({
         overrideConfigFile: true,
         overrideConfig: [
@@ -95,7 +95,7 @@ function createLinter(rule, protectedMode) {
                 languageOptions: { ecmaVersion: 5, sourceType: 'script' },
                 rules: { [`unicorn/${rule}`]: 'error' },
             },
-            ...(protectedMode
+            ...(isProtected
                 ? [sfmcPlugin.configs['unicorn-ssjs'], sfmcPlugin.configs['unicorn-ssjs-embedded']]
                 : []),
         ],
@@ -107,16 +107,16 @@ function createLinter(rule, protectedMode) {
  *
  * @param {object} witness - Expected diagnostic and optional edited source.
  * @param {object} result - Upstream ESLint result.
- * @param {boolean} embedded - Whether HTML processor mapping was used.
+ * @param {boolean} isEmbedded - Whether HTML processor mapping was used.
  * @returns {void}
  */
-function assertReport(witness, result, embedded) {
+function assertReport(witness, result, isEmbedded) {
     assert.equal(result.fatalErrorCount, 0, JSON.stringify(result.messages));
     assert.equal(result.messages.length, 1, JSON.stringify(result.messages));
     const [message] = result.messages;
     assert.equal(message.ruleId, `unicorn/${witness.rule}`);
     assert.equal(message.messageId, witness.id);
-    if (embedded || witness.kind === 'diagnostic') {
+    if (isEmbedded || witness.kind === 'diagnostic') {
         assert.equal(message.fix, undefined);
         assert.equal(message.suggestions, undefined);
         return;
@@ -137,9 +137,9 @@ function assertReport(witness, result, embedded) {
     );
 }
 
-describe('Unicorn 76 focused semantic hazards', () => {
-    it('loads upstream Unicorn 76', () => {
-        assert.match(unicorn.meta.version, /^76\./);
+describe('Unicorn 80 focused semantic hazards', () => {
+    it('loads upstream Unicorn 80', () => {
+        assert.match(unicorn.meta.version, /^80\./);
     });
 
     for (const witness of witnesses) {
