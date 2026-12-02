@@ -42,7 +42,7 @@
         "handlebars-data": "^0.8.2",
         "mso-conditional-parser": "^2.0.1",
         "sfmc-handlebars-parser": "^0.2.1",
-        "ssjs-data": "^2.2.0"
+        "ssjs-data": "^2.2.1"
     },
     "peerDependencies": {
         "eslint": ">=10.0.0",
