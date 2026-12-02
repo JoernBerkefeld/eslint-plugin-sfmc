@@ -27,6 +27,7 @@ import {
     downlevel,
     idOf,
     normalize,
+    probeLevel,
     readJson,
     sha,
     writeJson,
@@ -87,7 +88,7 @@ const configFor = (rule) => [
         files: ['**/*.js'],
         plugins: { unicorn },
         languageOptions: sfmc.configs.ssjs.languageOptions,
-        rules: { [`unicorn/${rule}`]: recommended[`unicorn/${rule}`] ?? 'error' },
+        rules: { [`unicorn/${rule}`]: probeLevel(recommended[`unicorn/${rule}`]) },
     },
 ];
 const applyFix = (code, fix) => code.slice(0, fix.range[0]) + fix.text + code.slice(fix.range[1]);

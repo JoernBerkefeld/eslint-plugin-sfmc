@@ -3585,8 +3585,8 @@ describe('unicorn-ssjs override configs', () => {
         const ruleNames = Object.keys(rules);
         assert.equal(
             ruleNames.length,
-            83,
-            'Unicorn 76 + 80 audits: 83 SSJS policy exclusions (union)',
+            88,
+            'Unicorn 76 + 80 audits: 88 SSJS policy exclusions (union)',
         );
         assert.equal(Array.isArray(sfmcPlugin.configs['unicorn-ssjs']), false);
         assert.equal(Array.isArray(sfmcPlugin.configs['unicorn-ssjs-embedded']), false);

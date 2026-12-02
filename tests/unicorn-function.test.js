@@ -18,7 +18,7 @@ const offInAnyAudit = new Set(
     ),
 );
 // Only the newest audit counts: a rule only an older audit covered was not checked in the
-// newest version (e.g. no-async-promise-finally, recommended in 76 but not in 80).
+// newest version (e.g. require-frontmatter-fields, which supports JavaScript only in 76).
 const newestAudit = audits
     .toSorted((a, b) =>
         a.unicornVersion.localeCompare(b.unicornVersion, undefined, { numeric: true }),
@@ -37,6 +37,7 @@ const sample = [
     'var el = {};',
     "var has = el.hasAttribute('data-x');",
     'var x = null;',
+    String.raw`var text = "a" + "b\x1b";`,
 ].join('\n');
 
 async function lint(config) {
@@ -67,10 +68,23 @@ describe('sfmc.unicornSsjs(unicorn)', () => {
     });
 
     it('keeps the source allowlist equal to the newest audit', () => {
-        assert.equal(auditedActive.size, 257, 'unicorn 80 audit: 257 active rules');
+        assert.equal(auditedActive.size, 276, 'unicorn 80: 252 recommended + 24 other rules');
         assert.ok(auditedActive.has('no-null'));
         assert.ok(!auditedActive.has('dom-node-dataset'));
-        assert.ok(!auditedActive.has('no-async-promise-finally'));
+        for (const rule of [
+            'no-useless-concat',
+            'better-dom-traversing',
+            'no-invalid-dom-token',
+            'no-invalid-style-set-property',
+            'prefer-keyboard-event-key',
+        ]) {
+            assert.ok(!auditedActive.has(rule), rule);
+        }
+        assert.ok(auditedActive.has('no-async-promise-finally'));
+        assert.ok(auditedActive.has('try-complexity'));
+        assert.ok(!auditedActive.has('prefer-temporal'));
+        assert.ok(!auditedActive.has('string-content'));
+        assert.ok(!auditedActive.has('require-frontmatter-fields'));
         // A stub plugin that has every audited rule: only the audited-active ones may stay out.
         const names = [...auditedActive, ...offInAnyAudit, 'not-yet-audited'];
         const stub = { rules: Object.fromEntries(names.map((name) => [name, {}])) };
@@ -91,7 +105,77 @@ describe('sfmc.unicornSsjs(unicorn)', () => {
         assert.ok(output.includes('new Date(d.getTime())'), 'consistent-date-clone stays off');
         assert.ok(output.includes("hasAttribute('data-x')"), 'dom-node-dataset stays off');
         assert.ok(!output.includes('Object.hasOwn'));
+        assert.ok(!output.includes(String.raw`\u{`), 'no-useless-concat stays off');
         assert.ok(result.messages.some((message) => message.ruleId === 'unicorn/no-null'));
+    });
+
+    it('handles rules outside the recommended set by their audit verdict', async () => {
+        const code = [
+            'var now = new Date();',
+            'var isError = now instanceof Error;',
+            'items.forEach(function (item) { use(item); });',
+            'worker.postMessage(now);',
+            String.raw`var color = "foo\x1b[0m";`,
+            'try { if (isError) { use(now); } } catch (ex) { use(ex); }',
+        ].join('\n');
+        const unsafe = {
+            'unicorn/consistent-function-style': ['error', { callbacks: 'arrow-function' }],
+            'unicorn/prefer-error-is-error': 'error',
+            'unicorn/prefer-temporal': 'error',
+            'unicorn/require-post-message-target-origin': 'error',
+            'unicorn/string-content': ['error', { patterns: { foo: 'bar' } }],
+        };
+        const user = {
+            files: ['**/*.ssjs'],
+            plugins: { unicorn },
+            rules: { ...unsafe, 'unicorn/try-complexity': 'error' },
+        };
+        const run = async (config) => {
+            const eslint = new ESLint({ overrideConfigFile: true, overrideConfig: config });
+            const [result] = await eslint.lintText(code, { filePath: 'x.ssjs' });
+            assert.equal(result.fatalErrorCount, 0);
+            return new Set(result.messages.map((message) => message.ruleId));
+        };
+        assert.deepEqual(
+            await run([user]),
+            new Set([...Object.keys(unsafe), 'unicorn/try-complexity']),
+        );
+        // ESLint rejects unicorn/indent on JavaScript files unless it is turned off again.
+        const invalid = { files: ['**/*.ssjs'], rules: { 'unicorn/indent': 'error' } };
+        await assert.rejects(run([user, invalid]), /unicorn\/indent/);
+        assert.deepEqual(
+            await run([user, invalid, ...sfmc.unicornSsjs(unicorn)]),
+            new Set(['unicorn/try-complexity']),
+        );
+    });
+
+    it('documents every audited rule outside the recommended set', () => {
+        const document = readFileSync(
+            new URL('../docs/unicorn-compatibility.md', import.meta.url),
+            'utf8',
+        );
+        const section = document
+            .split('<!-- BEGIN NON-RECOMMENDED -->', 2)[1]
+            .split('<!-- END NON-RECOMMENDED -->', 1)[0];
+        const documented = Array.from(
+            section.matchAll(/^\| \[`([^`]+)`\]\([^)]+\) \| ([a-z-]+) \| ([a-z-]+) \|/gm),
+            (match) => match.slice(1),
+        );
+        const verdictIn = (version, rule) =>
+            audits
+                .find((audit) => audit.unicornVersion === version)
+                .rules.find((row) => row.rule === rule)?.verdict ?? 'absent';
+        const names = new Set(
+            audits.flatMap((audit) =>
+                audit.rules.filter((row) => row.recommended === false).map((row) => row.rule),
+            ),
+        );
+        assert.equal(documented.length, names.size);
+        assert.deepEqual(new Set(documented.map(([rule]) => rule)), names);
+        for (const [rule, in80, in76] of documented) {
+            assert.equal(in80, verdictIn('80.0.0', rule), `${rule} in 80`);
+            assert.equal(in76, verdictIn('76.0.0', rule), `${rule} in 76`);
+        }
     });
 
     it('does not turn an audited rule back on that the user turned off', async () => {

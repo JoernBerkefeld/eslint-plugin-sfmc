@@ -4,18 +4,27 @@
     "supported": true,
     "source": "Rule-by-rule 76→80 source and meta diff, upstream release notes 77.0.0–80.0.0, a differential lint harness over ES5 SSJS (fixtures, ssjs.guide examples, mcdev-ssjs-validation scripts, targeted snippets) that re-parses every fix and suggestion as ES5, and ssjs-data built-in lookups.",
     "recommendedCount": 340,
-    "offCount": 83,
-    "dropped": ["no-async-promise-finally"],
+    "offCount": 87,
+    "notRecommendedCount": 39,
+    "notRecommendedAuditedAt": "2026-12-01",
+    "dropped": [
+        "no-async-promise-finally"
+    ],
     "rules": [
         {
             "rule": "better-dom-traversing",
-            "verdict": "active",
+            "verdict": "off",
             "change": "changed-safe",
-            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "reason": "Its suggestion merges chained `querySelector` calls into one selector string and writes control characters (other than short escapes such as `\\n`), DEL and U+2028/U+2029 as ES2015 `\\u{…}` escapes, e.g. `el.querySelector(\"a\\x1b\").querySelector(\"b\\x1b\")` → `el.querySelector(\":scope a\\u{1b} b\\u{1b}\")`. The engine cannot parse them.",
             "evidence": [
-                "76→80 rule-source review (2026-11-29)",
-                "ES5 fix-output harness sweep (2026-11-29)"
-            ]
+                "harness: `el.querySelector(\"a\\x1b\").querySelector(\"b\\x1b\")` → `el.querySelector(\":scope a\\u{1b} b\\u{1b}\")` fails ES5 parsing (76 and 80)",
+                "Engine limitations: https://ssjs.guide/engine-limitations/",
+                "76→80 rule-source review (2026-11-29) (basis of the original active verdict, superseded by laterFinding)",
+                "ES5 fix-output harness sweep (2026-11-29) (basis of the original active verdict, superseded by laterFinding)"
+            ],
+            "group": "B",
+            "laterFinding": "2026-12-02: its fix or suggestion writes ES2015 `\\u{…}` escapes, which the engine cannot parse; it was classified active.",
+            "originalVerdict": "active"
         },
         {
             "rule": "catch-error-name",
@@ -766,7 +775,9 @@
             "change": "carried-over",
             "group": "A",
             "reason": "Assumes `.forEach` — missing",
-            "evidence": ["ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"]
+            "evidence": [
+                "ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"
+            ]
         },
         {
             "rule": "no-for-loop",
@@ -859,7 +870,9 @@
             "change": "carried-over",
             "group": "A",
             "reason": "Autofixes `instanceof Array` to `Array.isArray` — missing",
-            "evidence": ["ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"]
+            "evidence": [
+                "ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"
+            ]
         },
         {
             "rule": "no-invalid-argument-count",
@@ -893,13 +906,18 @@
         },
         {
             "rule": "no-invalid-dom-token",
-            "verdict": "active",
+            "verdict": "off",
             "change": "new",
-            "reason": "New in 80. DOM `classList` only; SSJS has no DOM.",
+            "reason": "Its suggestion splits a `classList` token string into separate string arguments and writes control characters (other than short escapes such as `\\n`), DEL and U+2028/U+2029 as ES2015 `\\u{…}` escapes, e.g. `el.classList.add(\"a\\x1b b\")` → `el.classList.add('a\\u{1b}', 'b')`. The engine cannot parse them.",
             "evidence": [
-                "rule source review 2026-11-29",
-                "harness: no ES5-reachable non-ES5 output"
-            ]
+                "harness: `el.classList.add(\"a\\x1b b\")` → `el.classList.add('a\\u{1b}', 'b')` fails ES5 parsing (80; absent in 76)",
+                "Engine limitations: https://ssjs.guide/engine-limitations/",
+                "rule source review 2026-11-29 (basis of the original active verdict, superseded by laterFinding)",
+                "harness: no ES5-reachable non-ES5 output (basis of the original active verdict, superseded by laterFinding)"
+            ],
+            "group": "B",
+            "laterFinding": "2026-12-02: its fix or suggestion writes ES2015 `\\u{…}` escapes, which the engine cannot parse; it was classified active.",
+            "originalVerdict": "active"
         },
         {
             "rule": "no-invalid-fetch-options",
@@ -936,7 +954,10 @@
             "verdict": "active",
             "change": "new",
             "reason": "New in 80. Reports descriptors that mix accessors with `value`/`writable` and suggests the `writable` spelling; ES5 output.",
-            "evidence": ["harness snippet: report only, no fix", "rule source review 2026-11-29"]
+            "evidence": [
+                "harness snippet: report only, no fix",
+                "rule source review 2026-11-29"
+            ]
         },
         {
             "rule": "no-invalid-remove-event-listener",
@@ -960,13 +981,18 @@
         },
         {
             "rule": "no-invalid-style-set-property",
-            "verdict": "active",
+            "verdict": "off",
             "change": "new",
-            "reason": "New in 80. DOM `style.setProperty` only; SSJS has no DOM.",
+            "reason": "Its suggestion moves `!important` out of a `style.setProperty` value into a third argument and writes control characters (other than short escapes such as `\\n`), DEL and U+2028/U+2029 as ES2015 `\\u{…}` escapes, e.g. `\"red\\x1b !important\"` → `'red\\u{1b}', 'important'`. The engine cannot parse them.",
             "evidence": [
-                "rule source review 2026-11-29",
-                "harness: no ES5-reachable non-ES5 output"
-            ]
+                "harness: `el.style.setProperty(\"color\", \"red\\x1b !important\")` → `el.style.setProperty(\"color\", 'red\\u{1b}', 'important')` fails ES5 parsing (80; absent in 76)",
+                "Engine limitations: https://ssjs.guide/engine-limitations/",
+                "rule source review 2026-11-29 (basis of the original active verdict, superseded by laterFinding)",
+                "harness: no ES5-reachable non-ES5 output (basis of the original active verdict, superseded by laterFinding)"
+            ],
+            "group": "B",
+            "laterFinding": "2026-12-02: its fix or suggestion writes ES2015 `\\u{…}` escapes, which the engine cannot parse; it was classified active.",
+            "originalVerdict": "active"
         },
         {
             "rule": "no-invalid-temporal-arithmetic",
@@ -1717,13 +1743,18 @@
         },
         {
             "rule": "no-useless-concat",
-            "verdict": "active",
+            "verdict": "off",
             "change": "changed-safe",
-            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "reason": "Autofix joins string literals and writes control characters (other than short escapes such as `\\n`), DEL and U+2028/U+2029 in the result as ES2015 `\\u{…}` escapes, e.g. `\"a\" + \"b\\x1b\"` → `'ab\\u{1b}'`. The engine cannot parse them.",
             "evidence": [
-                "76→80 rule-source review (2026-11-29)",
-                "ES5 fix-output harness sweep (2026-11-29)"
-            ]
+                "harness: `\"a\" + \"b\\x1b\"` → `'ab\\u{1b}'` fails ES5 parsing, also for `\\x00`, `\\x7f` and `\\u2028` (76 and 80)",
+                "Engine limitations: https://ssjs.guide/engine-limitations/",
+                "76→80 rule-source review (2026-11-29) (basis of the original active verdict, superseded by laterFinding)",
+                "ES5 fix-output harness sweep (2026-11-29) (basis of the original active verdict, superseded by laterFinding)"
+            ],
+            "group": "B",
+            "laterFinding": "2026-12-02: its fix or suggestion writes ES2015 `\\u{…}` escapes, which the engine cannot parse; it was classified active.",
+            "originalVerdict": "active"
         },
         {
             "rule": "no-useless-continue",
@@ -2020,7 +2051,9 @@
             "change": "carried-over",
             "group": "A",
             "reason": "Pushes `Array#find/findLast` — missing",
-            "evidence": ["ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"]
+            "evidence": [
+                "ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"
+            ]
         },
         {
             "rule": "prefer-array-flat",
@@ -2028,7 +2061,9 @@
             "change": "carried-over",
             "group": "A",
             "reason": "Pushes `Array#flat` — missing",
-            "evidence": ["ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"]
+            "evidence": [
+                "ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"
+            ]
         },
         {
             "rule": "prefer-array-flat-map",
@@ -2036,7 +2071,9 @@
             "change": "carried-over",
             "group": "A",
             "reason": "Pushes `Array#flatMap` — missing",
-            "evidence": ["ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"]
+            "evidence": [
+                "ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"
+            ]
         },
         {
             "rule": "prefer-array-from-async",
@@ -2044,7 +2081,9 @@
             "change": "carried-over",
             "group": "A",
             "reason": "Pushes `Array.fromAsync` without established target-runtime support; conservative output protection, with async syntax independently unsupported",
-            "evidence": ["Engine limitations: https://ssjs.guide/engine-limitations/"]
+            "evidence": [
+                "Engine limitations: https://ssjs.guide/engine-limitations/"
+            ]
         },
         {
             "rule": "prefer-array-from-map",
@@ -2074,7 +2113,9 @@
             "change": "carried-over",
             "group": "A",
             "reason": "Replaces find-index patterns with `indexOf`/`lastIndexOf` (not the reverse); generated branches require supported native methods or an actually supplied polyfill",
-            "evidence": ["ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"]
+            "evidence": [
+                "ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"
+            ]
         },
         {
             "rule": "prefer-array-iterable-methods",
@@ -2113,7 +2154,9 @@
             "change": "carried-over",
             "group": "A",
             "reason": "Pushes `Array#some` — missing",
-            "evidence": ["ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"]
+            "evidence": [
+                "ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"
+            ]
         },
         {
             "rule": "prefer-at",
@@ -2121,7 +2164,9 @@
             "change": "carried-over",
             "group": "A",
             "reason": "Pushes `.at()` — missing",
-            "evidence": ["ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"]
+            "evidence": [
+                "ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"
+            ]
         },
         {
             "rule": "prefer-await",
@@ -2201,7 +2246,9 @@
             "change": "carried-over",
             "group": "A",
             "reason": "Editor suggestions introduce `codePointAt/fromCodePoint`; not automatic fixes, and method availability is still required",
-            "evidence": ["ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"]
+            "evidence": [
+                "ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"
+            ]
         },
         {
             "rule": "prefer-combined-guards",
@@ -2229,7 +2276,9 @@
             "change": "carried-over",
             "group": "A",
             "reason": "Replaces numeric timestamp expressions with `Date.now()`, which returns a Date object in recorded SSJS rather than the expected number",
-            "evidence": ["ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"]
+            "evidence": [
+                "ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"
+            ]
         },
         {
             "rule": "prefer-default-parameters",
@@ -2349,7 +2398,9 @@
             "change": "carried-over",
             "group": "B",
             "reason": "Pushes `export … from` — ES modules",
-            "evidence": ["Engine limitations: https://ssjs.guide/engine-limitations/"]
+            "evidence": [
+                "Engine limitations: https://ssjs.guide/engine-limitations/"
+            ]
         },
         {
             "rule": "prefer-flat-math-min-max",
@@ -2452,7 +2503,9 @@
             "change": "carried-over",
             "group": "A",
             "reason": "Pushes `Array/String#includes()` — missing in SSJS",
-            "evidence": ["ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"]
+            "evidence": [
+                "ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"
+            ]
         },
         {
             "rule": "prefer-includes-over-repeated-comparisons",
@@ -2481,7 +2534,9 @@
             "change": "carried-over",
             "group": "A",
             "reason": "Pushes the iterator-helper protocol — unsupported",
-            "evidence": ["Engine limitations: https://ssjs.guide/engine-limitations/"]
+            "evidence": [
+                "Engine limitations: https://ssjs.guide/engine-limitations/"
+            ]
         },
         {
             "rule": "prefer-iterator-to-array",
@@ -2518,7 +2573,7 @@
             "rule": "prefer-keyboard-event-key",
             "verdict": "active",
             "change": "changed-safe",
-            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins.",
+            "reason": "JavaScript behaviour changed, but every ES5-reachable fix and suggestion still emits ES5 without new built-ins. Off in the override lists anyway, because the same rule writes `\\u{…}` escapes in 76 (see the 76.0.0 row); 80 wrote none for key codes 0–255.",
             "evidence": [
                 "76→80 rule-source review (2026-11-29)",
                 "ES5 fix-output harness sweep (2026-11-29)"
@@ -2605,7 +2660,9 @@
             "change": "carried-over",
             "group": "A",
             "reason": "Pushes `Math.trunc` — missing",
-            "evidence": ["ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"]
+            "evidence": [
+                "ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"
+            ]
         },
         {
             "rule": "prefer-minimal-ternary",
@@ -2633,7 +2690,9 @@
             "change": "carried-over",
             "group": "A",
             "reason": "Pushes `Math.log10/log2/hypot` — missing; forbids `Math.log(x)/Math.LN10` and `Math.sqrt(a*a+b*b)` workarounds",
-            "evidence": ["ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"]
+            "evidence": [
+                "ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"
+            ]
         },
         {
             "rule": "prefer-module",
@@ -2641,7 +2700,9 @@
             "change": "carried-over",
             "group": "B",
             "reason": "Pushes ES modules — unsupported",
-            "evidence": ["Engine limitations: https://ssjs.guide/engine-limitations/"]
+            "evidence": [
+                "Engine limitations: https://ssjs.guide/engine-limitations/"
+            ]
         },
         {
             "rule": "prefer-native-coercion-functions",
@@ -2649,7 +2710,9 @@
             "change": "carried-over",
             "group": "A",
             "reason": "Replacing a wrapper with native coercion changes zero-argument behavior: recorded SSJS `String()` differs from a wrapper called without its parameter",
-            "evidence": ["ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"]
+            "evidence": [
+                "ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"
+            ]
         },
         {
             "rule": "prefer-negative-index",
@@ -2657,7 +2720,9 @@
             "change": "carried-over",
             "group": "A",
             "reason": "Pushes `.at()` — missing; forbids the `.length - i` workaround",
-            "evidence": ["ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"]
+            "evidence": [
+                "ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"
+            ]
         },
         {
             "rule": "prefer-node-protocol",
@@ -2665,7 +2730,9 @@
             "change": "carried-over",
             "group": "B",
             "reason": "Pushes `node:` imports — no module system",
-            "evidence": ["Engine limitations: https://ssjs.guide/engine-limitations/"]
+            "evidence": [
+                "Engine limitations: https://ssjs.guide/engine-limitations/"
+            ]
         },
         {
             "rule": "prefer-number-coercion",
@@ -2673,7 +2740,9 @@
             "change": "carried-over",
             "group": "A",
             "reason": "Number-static patterns unsafe on the ES3 engine",
-            "evidence": ["ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"]
+            "evidence": [
+                "ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"
+            ]
         },
         {
             "rule": "prefer-number-is-safe-integer",
@@ -2681,7 +2750,9 @@
             "change": "carried-over",
             "group": "A",
             "reason": "Pushes `Number.isSafeInteger` — missing",
-            "evidence": ["ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"]
+            "evidence": [
+                "ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"
+            ]
         },
         {
             "rule": "prefer-number-properties",
@@ -2689,7 +2760,9 @@
             "change": "carried-over",
             "group": "A",
             "reason": "Pushes `Number.parseInt/parseFloat/isNaN/isFinite` statics — missing",
-            "evidence": ["ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"]
+            "evidence": [
+                "ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"
+            ]
         },
         {
             "rule": "prefer-object-define-properties",
@@ -2753,7 +2826,9 @@
             "change": "carried-over",
             "group": "B",
             "reason": "Pushes `catch {}` (ES2019) — may not parse on ES3",
-            "evidence": ["Engine limitations: https://ssjs.guide/engine-limitations/"]
+            "evidence": [
+                "Engine limitations: https://ssjs.guide/engine-limitations/"
+            ]
         },
         {
             "rule": "prefer-options-parameter",
@@ -2851,7 +2926,9 @@
             "change": "carried-over",
             "group": "A",
             "reason": "Pushes `Reflect.apply` — `Reflect` missing",
-            "evidence": ["ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"]
+            "evidence": [
+                "ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"
+            ]
         },
         {
             "rule": "prefer-regexp-exec",
@@ -2902,7 +2979,9 @@
             "change": "carried-over",
             "group": "A",
             "reason": "Pushes `Set` — ES6, unsupported",
-            "evidence": ["Engine limitations: https://ssjs.guide/engine-limitations/"]
+            "evidence": [
+                "Engine limitations: https://ssjs.guide/engine-limitations/"
+            ]
         },
         {
             "rule": "prefer-set-methods",
@@ -2910,7 +2989,9 @@
             "change": "carried-over",
             "group": "A",
             "reason": "Pushes `Set` methods — ES2024, unsupported",
-            "evidence": ["Engine limitations: https://ssjs.guide/engine-limitations/"]
+            "evidence": [
+                "Engine limitations: https://ssjs.guide/engine-limitations/"
+            ]
         },
         {
             "rule": "prefer-set-size",
@@ -2918,7 +2999,9 @@
             "change": "carried-over",
             "group": "A",
             "reason": "Pushes `Set` — ES6, unsupported",
-            "evidence": ["Engine limitations: https://ssjs.guide/engine-limitations/"]
+            "evidence": [
+                "Engine limitations: https://ssjs.guide/engine-limitations/"
+            ]
         },
         {
             "rule": "prefer-short-escape-sequences",
@@ -3032,7 +3115,9 @@
             "change": "carried-over",
             "group": "A",
             "reason": "Pushes spread `...` — ES6 syntax, throws on ES3",
-            "evidence": ["Engine limitations: https://ssjs.guide/engine-limitations/"]
+            "evidence": [
+                "Engine limitations: https://ssjs.guide/engine-limitations/"
+            ]
         },
         {
             "rule": "prefer-string-match-all",
@@ -3051,7 +3136,9 @@
             "change": "carried-over",
             "group": "A",
             "reason": "Pushes `padStart/padEnd` — missing",
-            "evidence": ["ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"]
+            "evidence": [
+                "ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"
+            ]
         },
         {
             "rule": "prefer-string-raw",
@@ -3059,7 +3146,9 @@
             "change": "carried-over",
             "group": "A",
             "reason": "Pushes `String.raw` tag — missing",
-            "evidence": ["ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"]
+            "evidence": [
+                "ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"
+            ]
         },
         {
             "rule": "prefer-string-repeat",
@@ -3067,7 +3156,9 @@
             "change": "carried-over",
             "group": "A",
             "reason": "Pushes `String#repeat` — missing",
-            "evidence": ["ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"]
+            "evidence": [
+                "ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"
+            ]
         },
         {
             "rule": "prefer-string-replace-all",
@@ -3099,7 +3190,9 @@
             "change": "carried-over",
             "group": "A",
             "reason": "Pushes `String#startsWith/endsWith` — missing",
-            "evidence": ["ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"]
+            "evidence": [
+                "ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"
+            ]
         },
         {
             "rule": "prefer-string-trim-start-end",
@@ -3107,7 +3200,9 @@
             "change": "carried-over",
             "group": "A",
             "reason": "Pushes `trimStart/trimEnd` — missing",
-            "evidence": ["ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"]
+            "evidence": [
+                "ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"
+            ]
         },
         {
             "rule": "prefer-structured-clone",
@@ -3177,7 +3272,9 @@
             "change": "carried-over",
             "group": "B",
             "reason": "Pushes top-level `await` — async unsupported",
-            "evidence": ["Engine limitations: https://ssjs.guide/engine-limitations/"]
+            "evidence": [
+                "Engine limitations: https://ssjs.guide/engine-limitations/"
+            ]
         },
         {
             "rule": "prefer-type-error",
@@ -3292,7 +3389,9 @@
             "change": "carried-over",
             "group": "B",
             "reason": "Both numeric and string comparator suggestions introduce arrow functions even under ES5 parsing",
-            "evidence": ["Engine limitations: https://ssjs.guide/engine-limitations/"]
+            "evidence": [
+                "Engine limitations: https://ssjs.guide/engine-limitations/"
+            ]
         },
         {
             "rule": "require-css-escape",
@@ -3432,6 +3531,471 @@
             "evidence": [
                 "76→80 rule-source review (2026-11-29)",
                 "ES5 fix-output harness sweep (2026-11-29)"
+            ]
+        },
+        {
+            "rule": "comma-spacing",
+            "recommended": false,
+            "verdict": "not-applicable",
+            "change": "baseline",
+            "reason": "Does not support JavaScript in 80.0.0 (languages: json/json, json/jsonc, json/json5, soml/soml). ESLint rejects a config that enables it for a JavaScript file.",
+            "evidence": [
+                "meta.languages of the installed rule (80.0.0)"
+            ]
+        },
+        {
+            "rule": "comment-content",
+            "recommended": false,
+            "verdict": "active",
+            "change": "baseline",
+            "reason": "Only rewrites comment text. The replacement text comes from its defaults or your own options.",
+            "evidence": [
+                "rule source review of 80.0.0, options included (2026-12-01)",
+                "targeted ES5 snippets run against 76 and 80 (2026-12-01)",
+                "unicorn probe database audit/unicorn/probes (samples of this rule, evidence unicorn-probes-20261201)"
+            ]
+        },
+        {
+            "rule": "consistent-arrow-return-style",
+            "recommended": false,
+            "verdict": "active",
+            "change": "baseline",
+            "reason": "Inert on ES5 code: it only checks arrow functions.",
+            "evidence": [
+                "rule source review of 80.0.0, options included (2026-12-01)",
+                "targeted ES5 snippets run against 76 and 80 (2026-12-01)",
+                "unicorn probe database audit/unicorn/probes (samples of this rule, evidence unicorn-probes-20261201)"
+            ]
+        },
+        {
+            "rule": "consistent-destructuring",
+            "recommended": false,
+            "verdict": "active",
+            "change": "baseline",
+            "reason": "Inert on ES5 code: it only acts when the object was already destructured.",
+            "evidence": [
+                "rule source review of 80.0.0, options included (2026-12-01)",
+                "targeted ES5 snippets run against 76 and 80 (2026-12-01)",
+                "unicorn probe database audit/unicorn/probes (samples of this rule, evidence unicorn-probes-20261201)"
+            ]
+        },
+        {
+            "rule": "consistent-function-style",
+            "recommended": false,
+            "verdict": "off",
+            "change": "baseline",
+            "group": "B",
+            "reason": "Reports nothing by default. With an option such as `{callbacks: \"arrow-function\"}` it suggests `(x) => {…}` for an ES5 callback, and the `arrow-function` and `method` styles ask for syntax the engine cannot parse.",
+            "evidence": [
+                "harness: `items.forEach(function (x) { use(x); })` → suggestion `items.forEach((x) => { use(x); })` fails ES5 parsing (76 and 80)",
+                "Engine limitations: https://ssjs.guide/engine-limitations/",
+                "rule source review of 80.0.0, options included (2026-12-01)"
+            ]
+        },
+        {
+            "rule": "custom-error-definition",
+            "recommended": false,
+            "verdict": "active",
+            "change": "baseline",
+            "reason": "Inert on ES5 code: it only checks classes.",
+            "evidence": [
+                "rule source review of 80.0.0, options included (2026-12-01)",
+                "targeted ES5 snippets run against 76 and 80 (2026-12-01)",
+                "unicorn probe database audit/unicorn/probes (samples of this rule, evidence unicorn-probes-20261201)"
+            ]
+        },
+        {
+            "rule": "id-match",
+            "recommended": false,
+            "verdict": "active",
+            "change": "baseline",
+            "reason": "Report-only check of identifier names against your own pattern.",
+            "evidence": [
+                "rule source review of 80.0.0, options included (2026-12-01)",
+                "targeted ES5 snippets run against 76 and 80 (2026-12-01)",
+                "unicorn probe database audit/unicorn/probes (samples of this rule, evidence unicorn-probes-20261201)"
+            ]
+        },
+        {
+            "rule": "indent",
+            "recommended": false,
+            "verdict": "not-applicable",
+            "change": "baseline",
+            "reason": "Does not support JavaScript in 80.0.0 (languages: css/css, json/json, json/jsonc, json/json5). ESLint rejects a config that enables it for a JavaScript file.",
+            "evidence": [
+                "meta.languages of the installed rule (80.0.0)"
+            ]
+        },
+        {
+            "rule": "iteration-fallback-style",
+            "recommended": false,
+            "verdict": "active",
+            "change": "baseline",
+            "reason": "On ES5 code it only reports `for…in` loops. Both styles, an `if` guard and an `|| {}` fallback, are ES3. Its documentation pairs truthiness guards with `||` and `source != null` guards with `??`; `??` is ES2020, so use `||` or an `if` guard. Its autofix is limited to `for…of`, which ES5 code cannot contain.",
+            "evidence": [
+                "rule source review of 80.0.0, options included (2026-12-01)",
+                "targeted ES5 snippets run against 76 and 80 (2026-12-01)",
+                "unicorn probe database audit/unicorn/probes (samples of this rule, evidence unicorn-probes-20261201)"
+            ]
+        },
+        {
+            "rule": "key-name-casing",
+            "recommended": false,
+            "verdict": "not-applicable",
+            "change": "baseline",
+            "reason": "Does not support JavaScript in 80.0.0 (languages: json/json, json/jsonc, json/json5, soml/soml, yml/yaml, toml/toml). ESLint rejects a config that enables it for a JavaScript file.",
+            "evidence": [
+                "meta.languages of the installed rule (80.0.0)"
+            ]
+        },
+        {
+            "rule": "no-array-front-mutation",
+            "recommended": false,
+            "verdict": "active",
+            "change": "baseline",
+            "reason": "Report-only. `shift()` and `unshift()` work in SSJS, and an index cursor, one of the documented alternatives, is ES3. The documentation also shows `for…of` and an imported queue, which SSJS cannot run; the rule never writes them.",
+            "evidence": [
+                "rule source review of 80.0.0, options included (2026-12-01)",
+                "targeted ES5 snippets run against 76 and 80 (2026-12-01)",
+                "unicorn probe database audit/unicorn/probes (samples of this rule, evidence unicorn-probes-20261201)"
+            ]
+        },
+        {
+            "rule": "no-async-promise-finally",
+            "recommended": false,
+            "verdict": "active",
+            "change": "changed-safe",
+            "reason": "Inert on ES5 code: it only reports async callbacks. The `promise.finally(…)` line in its documentation is a syntax error in SSJS, but the rule never writes it.",
+            "evidence": [
+                "rule source review of 80.0.0, options included (2026-12-01)",
+                "targeted ES5 snippets run against 76 and 80 (2026-12-01)",
+                "unicorn probe database audit/unicorn/probes (samples of this rule, evidence unicorn-probes-20261201)"
+            ]
+        },
+        {
+            "rule": "no-barrel-files",
+            "recommended": false,
+            "verdict": "active",
+            "change": "baseline",
+            "reason": "Inert on ES5 code: it only checks ES module exports.",
+            "evidence": [
+                "rule source review of 80.0.0, options included (2026-12-01)",
+                "targeted ES5 snippets run against 76 and 80 (2026-12-01)"
+            ]
+        },
+        {
+            "rule": "no-empty-link-text",
+            "recommended": false,
+            "verdict": "not-applicable",
+            "change": "baseline",
+            "reason": "Does not support JavaScript in 80.0.0 (languages: markdown/commonmark, markdown/gfm). ESLint rejects a config that enables it for a JavaScript file.",
+            "evidence": [
+                "meta.languages of the installed rule (80.0.0)"
+            ]
+        },
+        {
+            "rule": "no-invalid-file-input-accept",
+            "recommended": false,
+            "verdict": "active",
+            "change": "baseline",
+            "reason": "Inert on ES5 code: in JavaScript it only checks JSX.",
+            "evidence": [
+                "rule source review of 80.0.0, options included (2026-12-01)",
+                "targeted ES5 snippets run against 76 and 80 (2026-12-01)"
+            ]
+        },
+        {
+            "rule": "no-javascript-url",
+            "recommended": false,
+            "verdict": "not-applicable",
+            "change": "baseline",
+            "reason": "Does not support JavaScript in 80.0.0 (languages: markdown/commonmark, markdown/gfm). ESLint rejects a config that enables it for a JavaScript file.",
+            "evidence": [
+                "meta.languages of the installed rule (80.0.0)"
+            ]
+        },
+        {
+            "rule": "no-keyword-prefix",
+            "recommended": false,
+            "verdict": "active",
+            "change": "baseline",
+            "reason": "Report-only naming check; renaming an identifier is ES3.",
+            "evidence": [
+                "rule source review of 80.0.0, options included (2026-12-01)",
+                "targeted ES5 snippets run against 76 and 80 (2026-12-01)",
+                "unicorn probe database audit/unicorn/probes (samples of this rule, evidence unicorn-probes-20261201)"
+            ]
+        },
+        {
+            "rule": "no-loss-of-precision",
+            "recommended": false,
+            "verdict": "not-applicable",
+            "change": "baseline",
+            "reason": "Does not support JavaScript in 80.0.0 (languages: css/css, json/json, json/jsonc, json/json5, toml/toml, soml/soml). ESLint rejects a config that enables it for a JavaScript file.",
+            "evidence": [
+                "meta.languages of the installed rule (80.0.0)"
+            ]
+        },
+        {
+            "rule": "no-manually-wrapped-comments",
+            "recommended": false,
+            "verdict": "active",
+            "change": "baseline",
+            "reason": "Only joins lines of comments.",
+            "evidence": [
+                "rule source review of 80.0.0, options included (2026-12-01)",
+                "targeted ES5 snippets run against 76 and 80 (2026-12-01)",
+                "unicorn probe database audit/unicorn/probes (samples of this rule, evidence unicorn-probes-20261201)"
+            ]
+        },
+        {
+            "rule": "no-missing-local-resource",
+            "recommended": false,
+            "verdict": "active",
+            "change": "baseline",
+            "reason": "Inert on ES5 code: in JavaScript it only checks `new URL(…, import.meta.url)`.",
+            "evidence": [
+                "rule source review of 80.0.0, options included (2026-12-01)",
+                "targeted ES5 snippets run against 76 and 80 (2026-12-01)",
+                "unicorn probe database audit/unicorn/probes (samples of this rule, evidence unicorn-probes-20261201)"
+            ]
+        },
+        {
+            "rule": "no-repeated-call-wrappers",
+            "recommended": false,
+            "verdict": "active",
+            "change": "baseline",
+            "reason": "Report-only. Moving the wrapper into the function adds no new syntax or built-in.",
+            "evidence": [
+                "rule source review of 80.0.0, options included (2026-12-01)",
+                "targeted ES5 snippets run against 76 and 80 (2026-12-01)",
+                "unicorn probe database audit/unicorn/probes (samples of this rule, evidence unicorn-probes-20261201)"
+            ]
+        },
+        {
+            "rule": "no-unnecessary-default-arguments",
+            "recommended": false,
+            "verdict": "active",
+            "change": "baseline",
+            "reason": "Inert on ES5 code: it needs parameter or destructuring defaults.",
+            "evidence": [
+                "rule source review of 80.0.0, options included (2026-12-01)",
+                "targeted ES5 snippets run against 76 and 80 (2026-12-01)",
+                "unicorn probe database audit/unicorn/probes (samples of this rule, evidence unicorn-probes-20261201)"
+            ]
+        },
+        {
+            "rule": "no-unreadable-new-expression",
+            "recommended": false,
+            "verdict": "active",
+            "change": "baseline",
+            "reason": "Report-only. Splitting the expression into separate statements is ES3.",
+            "evidence": [
+                "rule source review of 80.0.0, options included (2026-12-01)",
+                "targeted ES5 snippets run against 76 and 80 (2026-12-01)",
+                "unicorn probe database audit/unicorn/probes (samples of this rule, evidence unicorn-probes-20261201)"
+            ]
+        },
+        {
+            "rule": "no-unsafe-dom-html",
+            "recommended": false,
+            "verdict": "active",
+            "change": "baseline",
+            "reason": "Report-only check of browser DOM calls such as `innerHTML` and never writes code. As with the other DOM rules, it has nothing useful to check in SSJS; its advice, such as `setHTML()`, is for browsers.",
+            "evidence": [
+                "rule source review of 80.0.0, options included (2026-12-01)",
+                "targeted ES5 snippets run against 76 and 80 (2026-12-01)",
+                "unicorn probe database audit/unicorn/probes (samples of this rule, evidence unicorn-probes-20261201)"
+            ]
+        },
+        {
+            "rule": "no-unused-properties",
+            "recommended": false,
+            "verdict": "active",
+            "change": "baseline",
+            "reason": "Report-only. Removing an unused property adds no new syntax or built-in.",
+            "evidence": [
+                "rule source review of 80.0.0, options included (2026-12-01)",
+                "targeted ES5 snippets run against 76 and 80 (2026-12-01)",
+                "unicorn probe database audit/unicorn/probes (samples of this rule, evidence unicorn-probes-20261201)"
+            ]
+        },
+        {
+            "rule": "prefer-dispose",
+            "recommended": false,
+            "verdict": "active",
+            "change": "baseline",
+            "reason": "Inert on ES5 code: it only acts on resources declared with `const` or `let`.",
+            "evidence": [
+                "rule source review of 80.0.0, options included (2026-12-01)",
+                "targeted ES5 snippets run against 76 and 80 (2026-12-01)",
+                "unicorn probe database audit/unicorn/probes (samples of this rule, evidence unicorn-probes-20261201)"
+            ]
+        },
+        {
+            "rule": "prefer-error-is-error",
+            "recommended": false,
+            "verdict": "off",
+            "change": "baseline",
+            "group": "A",
+            "reason": "Autofix turns `x instanceof Error` and the `Object.prototype.toString` check into `Error.isError(x)`, which does not exist in SSJS.",
+            "evidence": [
+                "live probe 2026-12-01, MCDEV_Training_QA CloudPage (before Core loading and Core 1.1.5): `Error.isError(error)` throws \"Object expected: isError\"; the replaced check runs",
+                "unicorn probe database audit/unicorn/probes (samples of this rule, evidence unicorn-probes-20261201)",
+                "rule source review of 80.0.0, options included (2026-12-01)",
+                "targeted ES5 snippets run against 76 and 80 (2026-12-01)"
+            ]
+        },
+        {
+            "rule": "prefer-import-meta-properties",
+            "recommended": false,
+            "verdict": "active",
+            "change": "baseline",
+            "reason": "Inert on ES5 code: it only checks code that uses `import.meta`.",
+            "evidence": [
+                "rule source review of 80.0.0, options included (2026-12-01)",
+                "targeted ES5 snippets run against 76 and 80 (2026-12-01)",
+                "unicorn probe database audit/unicorn/probes (samples of this rule, evidence unicorn-probes-20261201)"
+            ]
+        },
+        {
+            "rule": "prefer-iterator-concat",
+            "recommended": false,
+            "verdict": "active",
+            "change": "baseline",
+            "reason": "Inert on ES5 code: it only checks arrays built from spread elements.",
+            "evidence": [
+                "rule source review of 80.0.0, options included (2026-12-01)",
+                "targeted ES5 snippets run against 76 and 80 (2026-12-01)",
+                "unicorn probe database audit/unicorn/probes (samples of this rule, evidence unicorn-probes-20261201)"
+            ]
+        },
+        {
+            "rule": "prefer-json-import",
+            "recommended": false,
+            "verdict": "active",
+            "change": "baseline",
+            "reason": "Inert on ES5 code: it only runs on ES modules, and SSJS is linted as a script.",
+            "evidence": [
+                "rule source review of 80.0.0, options included (2026-12-01)",
+                "targeted ES5 snippets run against 76 and 80 (2026-12-01)",
+                "unicorn probe database audit/unicorn/probes (samples of this rule, evidence unicorn-probes-20261201)"
+            ]
+        },
+        {
+            "rule": "prefer-regexp-escape",
+            "recommended": false,
+            "verdict": "off",
+            "change": "baseline",
+            "group": "A",
+            "reason": "Replaces a hand-written regular expression escape with `RegExp.escape(string)`, which does not exist in SSJS.",
+            "evidence": [
+                "live probe 2026-12-01, MCDEV_Training_QA CloudPage (before Core loading and Core 1.1.5): `RegExp.escape(string)` throws \"Object expected: escape\"; the replaced code runs",
+                "unicorn probe database audit/unicorn/probes (samples of this rule, evidence unicorn-probes-20261201)",
+                "rule source review of 80.0.0, options included (2026-12-01)",
+                "targeted ES5 snippets run against 76 and 80 (2026-12-01)"
+            ]
+        },
+        {
+            "rule": "prefer-short-arrow-method",
+            "recommended": false,
+            "verdict": "active",
+            "change": "baseline",
+            "reason": "Inert on ES5 code: it only checks shorthand methods.",
+            "evidence": [
+                "rule source review of 80.0.0, options included (2026-12-01)",
+                "targeted ES5 snippets run against 76 and 80 (2026-12-01)",
+                "unicorn probe database audit/unicorn/probes (samples of this rule, evidence unicorn-probes-20261201)"
+            ]
+        },
+        {
+            "rule": "prefer-temporal",
+            "recommended": false,
+            "verdict": "off",
+            "change": "baseline",
+            "group": "A",
+            "reason": "Suggests `Temporal.Now.*` for `new Date()`, autofixes `Date.now()` when `checkDateNow` is set, and asks for Temporal in place of other `Date` calls. `Temporal` does not exist in SSJS.",
+            "evidence": [
+                "live probe 2026-12-01, MCDEV_Training_QA CloudPage (before Core loading and Core 1.1.5): `Temporal.Now.instant()`, `.zonedDateTimeISO()` and `.plainDateTimeISO()` all throw; `new Date()` runs",
+                "unicorn probe database audit/unicorn/probes (samples of this rule, evidence unicorn-probes-20261201)",
+                "rule source review of 80.0.0, options included (2026-12-01)",
+                "targeted ES5 snippets run against 76 and 80 (2026-12-01)"
+            ]
+        },
+        {
+            "rule": "prefer-uint8array-base64",
+            "recommended": false,
+            "verdict": "off",
+            "change": "baseline",
+            "group": "A",
+            "reason": "Fixes and suggestions use `Uint8Array.fromBase64()` and `toBase64()`, which do not exist in SSJS.",
+            "evidence": [
+                "live probe 2026-12-01, MCDEV_Training_QA CloudPage (before Core loading and Core 1.1.5): `Uint8Array.fromBase64(base64)` throws \"Object expected: fromBase64\"",
+                "unicorn probe database audit/unicorn/probes (samples of this rule, evidence unicorn-probes-20261201)",
+                "rule source review of 80.0.0, options included (2026-12-01)",
+                "targeted ES5 snippets run against 76 and 80 (2026-12-01)"
+            ]
+        },
+        {
+            "rule": "prefer-uint8array-hex",
+            "recommended": false,
+            "verdict": "off",
+            "change": "baseline",
+            "group": "A",
+            "reason": "Fixes and suggestions use `Uint8Array.fromHex()` and `toHex()`, which do not exist in SSJS. The probe of `buffer.toHex()` ran only because its generated fixture supplies `toHex`.",
+            "evidence": [
+                "live probe 2026-12-01, MCDEV_Training_QA CloudPage (before Core loading and Core 1.1.5): `Uint8Array.fromHex(text)` throws \"Object expected: fromHex\"",
+                "unicorn probe database audit/unicorn/probes (samples of this rule, evidence unicorn-probes-20261201)",
+                "rule source review of 80.0.0, options included (2026-12-01)",
+                "targeted ES5 snippets run against 76 and 80 (2026-12-01)"
+            ]
+        },
+        {
+            "rule": "require-frontmatter-fields",
+            "recommended": false,
+            "verdict": "not-applicable",
+            "change": "baseline",
+            "reason": "Does not support JavaScript in 80.0.0 (languages: markdown/commonmark, markdown/gfm). ESLint rejects a config that enables it for a JavaScript file.",
+            "evidence": [
+                "meta.languages of the installed rule (80.0.0)"
+            ]
+        },
+        {
+            "rule": "require-post-message-target-origin",
+            "recommended": false,
+            "verdict": "off",
+            "change": "baseline",
+            "group": "A",
+            "reason": "For any one-argument `x.postMessage(data)` call it suggests adding `self.location.origin`, `x.location.origin` or `\"*\"`. SSJS has no browser `self` or `window`, and the method is not the browser one, so the extra argument changes its call. The probe samples ran only because their fixtures supply those objects.",
+            "evidence": [
+                "harness: `w.postMessage(1)` → suggestions `w.postMessage(1, w.location.origin)` and `w.postMessage(1, self.location.origin)` (76 and 80)",
+                "unicorn probe database audit/unicorn/probes (samples of this rule, evidence unicorn-probes-20261201)",
+                "rule source review of 80.0.0, options included (2026-12-01)"
+            ]
+        },
+        {
+            "rule": "string-content",
+            "recommended": false,
+            "verdict": "off",
+            "change": "baseline",
+            "group": "B",
+            "reason": "Reports nothing without options. With `patterns`, its fix or suggestion rewrites the whole string literal and writes control characters (other than short escapes such as `\\n`), DEL, U+2028/U+2029 and lone surrogates as ES2015 `\\u{…}` escapes, even when the replacement text is plain. The engine cannot parse them.",
+            "evidence": [
+                "harness with `{patterns: {foo: \"bar\"}}`: `\"foo\\x1b[0m\"` → `\"bar\\u{1b}[0m\"` and `\"foo\\u2028\"` → `\"bar\\u{2028}\"` fail ES5 parsing; so does the `fix: false` suggestion `\"foo\\u0000\"` → `\"bar\\u{0}\"` (76 and 80)",
+                "Engine limitations: https://ssjs.guide/engine-limitations/",
+                "rule source review of 80.0.0, options included (2026-12-01)"
+            ]
+        },
+        {
+            "rule": "try-complexity",
+            "recommended": false,
+            "verdict": "active",
+            "change": "baseline",
+            "reason": "Report-only limit on decisions inside a `try` block. Moving code out of the block adds no new syntax or built-in.",
+            "evidence": [
+                "rule source review of 80.0.0, options included (2026-12-01)",
+                "targeted ES5 snippets run against 76 and 80 (2026-12-01)",
+                "unicorn probe database audit/unicorn/probes (samples of this rule, evidence unicorn-probes-20261201)"
             ]
         }
     ]

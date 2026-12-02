@@ -2,6 +2,9 @@
     "001699963b5fa9c9a289d2af8551ae1f9e53b296f91cf8968092b106cff58392": {
         "skip": "uses Temporal, which Node lacks"
     },
+    "00b6a6f8324cd15142272390efd176175fd0c427af438eb928b6f0b339aa1eeb": {
+        "skip": "uses the Uint8Array base64/hex methods, which Node lacks"
+    },
     "018b09709ab0ee28f83eeb1f3567d4843f50263bfecdd6cb91678794bf7ef44d": {
         "fixtures": "function foo() { return arguments.length; }"
     },
@@ -10,6 +13,9 @@
     },
     "037309cb580c799dbbf9981b72087477df384689bd89040b4f55f848f650aa3b": {
         "fixtures": "var logged = []; var console = { log: function (a, b) { logged.push(a + b); }, info: function (a, b) { logged.push(a + b); }, debug: function (a, b) { logged.push(a + b); } };"
+    },
+    "03def71e051e33d0707e97c0e679c16ac3532f999f8ade1a909e9d7147e89140": {
+        "skip": "uses the Uint8Array base64/hex methods, which Node lacks"
     },
     "08dddb62cead2571f6385389d6447f32d0dd1a22cec152565d7d0d4c242a8559": {
         "fixtures": "var timers = []; function setTimeout(fn, delay) { timers.push(delay); return timers.length; } this.bar = function () { return 'bar'; };"
@@ -32,6 +38,9 @@
     "102a1b2f5a84f7a65ec5ff1e9353a427b28a5ab2f72d903f0ad35df38efd3355": {
         "skip": "uses Temporal, which Node lacks"
     },
+    "1118f0814802c38d17d90692b37c9f81de97d83ead4473d55836e08de94045a4": {
+        "skip": "uses Temporal, which Node lacks"
+    },
     "11392f5ecdb7acb3c9d8cb4b3157046d55f11478716926383f1e4bcc0421b010": {
         "fixtures": "var url = 'https://example.com/api/items';"
     },
@@ -41,8 +50,17 @@
     "11a75053c6aeb5913c2e5c551ca602c46907c78636a153e8759ebcc78e959a71": {
         "fixtures": "var test = true; var value = 5; function a(v) { return 'a:' + v; } function b(v) { return 'b:' + v; }"
     },
+    "11e1222a876a4904031be60a1cb6e01d8c76ed51b882456d566f959d299b00dc": {
+        "skip": "uses the Uint8Array base64/hex methods, which Node lacks"
+    },
+    "12288bb7be49259ba20698415338bd5e21ca2aa21f7d09c98f47294c2ac1df33": {
+        "fixtures": "function Foo() { this.getBar = function () { return 'bar'; }; }"
+    },
     "136b3ecd2f3fc12fd5ff0b21198e21112273bba04b4604bc141a92bf647ee1ad": {
         "fixtures": "var pairs = [['a', 1], ['b', 2], ['c', 3]];"
+    },
+    "13eba176e632c3014cac166920d9b77577321555be26579e7de3fe8989da9126": {
+        "skip": "uses the Uint8Array base64/hex methods, which Node lacks"
     },
     "14ed6ba4b149412626614bdc4e26119872f2973c013895bc1421ae192de2e7ee": {
         "fixtures": "var element = { style: { props: {}, setProperty: function (name, value, priority) { this.props[name] = value + (priority ? ' ' + priority : ''); } } };"
@@ -95,6 +113,9 @@
     "2dbf50dc2fcab7930d63c1d245d592e99ca1f0c6faeb5e3d5b7e74224c74be15": {
         "fixtures": "var element = { style: { props: {}, setProperty: function (name, value, priority) { this.props[name] = value + (priority ? ' ' + priority : ''); } } };"
     },
+    "2e7290026d3ea3331273e7cea7598681de5d38093a7991b7b99bb53e07ace848": {
+        "fixtures": "var filename = 'data.json'; var fs = { readFileSync: function () { return '{\"a\":1}'; } };"
+    },
     "3416d62ebb87676c661b44a2bc590ebc93f7991c12d76a7c4bf99e95b4400763": {
         "fixtures": "function foo(n) { return n + 1; }"
     },
@@ -146,11 +167,17 @@
     "462ef402227c140d2b2843e939754dfad5910bfd3c4b11373152d3cc784f278d": {
         "fixtures": "function onClick() { return 'clicked'; }\nvar foo = { bar: { handlers: [], addEventListener: function (type, fn) { this.handlers.push(type); }, removeEventListener: function (type, fn) { this.handlers.pop(); }, onclick: null } };"
     },
+    "47b4cb48affd36420f0da38748300364895e66585d6cf0a4f5d6b1aeffebd82c": {
+        "fixtures": "var posted = []; function postMessage(m, o) { posted.push([m, o]); } var data = 'hi'; var self = { location: { origin: 'https://example.com' } }; var iframe = { contentWindow: { postMessage: postMessage } }; var document = { querySelector: function () { return iframe; } };"
+    },
     "480b295f51286a9722cf21375ea0c0d6e23640a4f3ee0274e36c5e239a942211": {
         "skip": "Map.prototype.getOrInsertComputed is not available in Node 24"
     },
     "497ed68d58d638c1ccb020968a42395fe2f3f873f6ae1bb5db2da5c55a4cf806": {
         "fixtures": "var document = { querySelector: function (sel) { return { selector: sel, removed: false, remove: function () { this.removed = true; } }; } };"
+    },
+    "49836a27b229e63ffc5b80b68595c1ff4f1566d3bd6bef9c1fb36c249e4f4ca0": {
+        "skip": "uses the Uint8Array base64/hex methods, which Node lacks"
     },
     "49a37d70221ba3850ccc5bd60bd1616028fc48a434a9e84299d26fe65474599c": {
         "fixtures": "function onClick() { return 'clicked'; }\nvar foo = { bar: { handlers: [], addEventListener: function (type, fn) { this.handlers.push(type); }, removeEventListener: function (type, fn) { this.handlers.pop(); }, onclick: null } };"
@@ -188,6 +215,9 @@
     "6406e0106e0d644ba24ab6098b95a97a38945d2f203e5241792892ef843339e6": {
         "skip": "relative Request URL needs a browser document base; Node cannot parse it"
     },
+    "64a11677249be4e0d99ad1a4f03d9c85cb6e39438bd74677019949b5d6cef648": {
+        "skip": "uses the Uint8Array base64/hex methods, which Node lacks"
+    },
     "66cbfbd99b17a9239b5a5ba4efc6dde0a62b8d376f300f112750bc0f9b4ec105": {
         "fixtures": "var calls = [];\nvar process = { nextTick: function (fn) { fn(); } };\nfunction callback() { calls.push('tick'); }"
     },
@@ -203,8 +233,23 @@
     "6a3919a1067e882214a5015dfa42cafe122ce3ae624e44838781f0d11ca25311": {
         "skip": "relative Request URL needs a browser document base; Node cannot parse it"
     },
+    "6aecd14b4e9c27ba1df372d8cb3eb2bce3e72ae03af958e9ece61c93754ac8fc": {
+        "skip": "uses Temporal, which Node lacks"
+    },
+    "6b3189cd06f841e92a935346befad87f9e17671e454cc54b63366cbd04e30ef7": {
+        "skip": "uses the Uint8Array base64/hex methods, which Node lacks"
+    },
+    "701925f29378f9efa66356bdd557179e9d49e32d9fd846ece3e8a762f1efe253": {
+        "skip": "uses Temporal, which Node lacks"
+    },
     "702d6bb5772bb277f79f35a0d0d37a5c31edf126adbc20eda39df970779311ab": {
         "fixtures": "var baz = 'foobar';"
+    },
+    "7353956a9c8023635a21631dfd4ad34be5851e2138a9cdb52b5639e174efb0cc": {
+        "fixtures": "var base64url = 'SGk';"
+    },
+    "760fd36b625a23fc7f00ef05942b2f5ef86a9ef822601ccf5bb3147a0188e3d4": {
+        "skip": "uses the Uint8Array base64/hex methods, which Node lacks"
     },
     "77ea2e4db7d5d861fb215020a37c0e3e3402b8ea53ee575fc359cd1f54d9110e": {
         "fixtures": "var iterator = ['a', 'b', 'a', 'c'].values();"
@@ -221,8 +266,17 @@
     "803a071cdc0e5f065d4dd9ea7267621b9ee5cbb3437709b81a37af6413d069c2": {
         "fixtures": "function foo(n) { return n * 2; }"
     },
+    "811bafd8f4f1dce8e1321664b7c20b79617abf045208ea2fb5506d64d2442055": {
+        "fixtures": "var base64 = 'SGk=';"
+    },
+    "821daf4d4fa8fecf3b50dc81e7890acc88332e4a51f799fa587ea40967bd4f1c": {
+        "skip": "uses the Uint8Array base64/hex methods, which Node lacks"
+    },
     "86db1befbc437ba4efc36728e98abcc2b9c56b4bc62c7e1b182d711cf5d0269b": {
         "skip": "uses Temporal, which Node lacks"
+    },
+    "86fdccf4c9dc2788ff024af448a9d69642bedaa5448aafacf25795d0bc1b62e8": {
+        "skip": "uses Buffer.fromBase64/fromHex, which Node lacks"
     },
     "87c086eb792067cb232049e73e4d22d8520ab1f6b0a16f4877701c3931373811": {
         "fixtures": "var iterator = ['a', 'b', 'a'];"
@@ -239,6 +293,9 @@
     "8b935dd31a1de03e375ad192f8e54a68d4ba4b788e658d697dd28424d7139f58": {
         "fixtures": "var entries = [['a', 1], ['b', 2]];\nfunction foo(o) { return o; }"
     },
+    "8c4bd3e2ca4d0385e1ccd771eabb5e3d495f7ee79f0c17f1eda961cc329001db": {
+        "skip": "uses the Uint8Array base64/hex methods, which Node lacks"
+    },
     "90bc90acde95080499acf9742e52261a8fec496c8a13116a881f28c1369d9bef": {
         "fixtures": "var base = 'https://example.com/path/';"
     },
@@ -254,6 +311,9 @@
     "93a5766a41c8310c57b44488cdafdd4fbfdd31cd57b81e29192f4029dac13883": {
         "skip": "uses Temporal, which Node lacks"
     },
+    "94f62f6cf169a2d6b2554e01749a02a402cdf9564e4d85455d275fcf4f304525": {
+        "skip": "uses the Uint8Array base64/hex methods, which Node lacks"
+    },
     "96310b54788f4ff8506e74b9ce8fc5f67e0f08534795ab92e066d55355b79e1d": {
         "fixtures": "function foo(x) { return x + 1; }"
     },
@@ -263,14 +323,29 @@
     "986bffbbfcedab6184866886f121e8ac48760e8a641ab55162f10fcc1ed95304": {
         "skip": "incorrect-example list of invalid Response status codes; throws by design"
     },
+    "986de1acea0ac001f98d1d1dc49b6665de27b76bdf8b34e3b4ba8930ec72f6e0": {
+        "skip": "uses Temporal, which Node lacks"
+    },
     "98b70d0422e0659eda5f42e446b04249647aa1fb310a11cb25b530f5c67cec40": {
         "fixtures": "var element = { style: { setProperty: function (name, value) { this[name] = value; } } };"
+    },
+    "98bc8e5ac7128a03295f235332050e76d2868402432fcd095833a0b29ef60929": {
+        "skip": "uses Temporal, which Node lacks"
     },
     "9a0f6daeeee59d0aab4e8155591937fe30560e57e87c789956b33335ef258998": {
         "skip": "process.getBuiltinModule is a Node-only API, the thing being tested"
     },
     "9b8aae58b8b979e143fc619f4814e241cca0de6cfdbf71e4b02d28fceda1dabe": {
         "fixtures": "var data = { name: 'unicorn' };\nvar url = 'https://example.com/next';"
+    },
+    "9ce549241d59431c1cf4795781a7a6f164ee040898dd3457b3900837cc396bd2": {
+        "skip": "uses the Uint8Array base64/hex methods, which Node lacks"
+    },
+    "9e7a13e339b7d0a4b2671a035955ea230e2ea45d20308c012958ea0f3cd2ff3e": {
+        "fixtures": "var posted = []; function postMessage(m, o) { posted.push([m, o]); } var data = 'hi'; var self = { location: { origin: 'https://example.com' } }; var iframe = { contentWindow: { postMessage: postMessage } }; var document = { querySelector: function () { return iframe; } };"
+    },
+    "a0429761a5b80dad34e1b85d003bc0b88b3e8e3503ef0cefdf5eb03c35dce5e5": {
+        "skip": "uses the Uint8Array base64/hex methods, which Node lacks"
     },
     "a176856cf75c90d3c89ec299b0019bfe5a9193f5d87d2bea1b572c9b75d00009": {
         "fixtures": "var button = { id: 'close-btn' };\nbutton.parentNode = { removeChild: function (child) { return child; } };\nvar document = { getElementById: function (id) { return button; } };"
@@ -284,6 +359,9 @@
     "a9e242c8030b8f54c7f440e57f6b9ed23c7ef9035309a91b8c452336e358bc98": {
         "fixtures": "var callback = function () { return 1; };\nfunction setInterval(fn, ms) { return 1; }"
     },
+    "aa2b688201a2e5bcf2527e86056bf281f34f74a059d1c6697bc0530aa6c78402": {
+        "fixtures": "var foo = { undefined: function () { this.value = 1; } };"
+    },
     "ab6789274fc59c2a7cdb1cb95051c0b9a44c0297f9d490cc87ca314e5543a461": {
         "fixtures": "var callback = function () { return 1; };\nglobalThis.setInterval = function (fn, ms) { return 1; };"
     },
@@ -295,6 +373,9 @@
     },
     "b15f462bfb514a2b5d4cf4ebe84a61489c897df659431620047db64305135b29": {
         "fixtures": "var bytes = new Uint8Array([104, 105]);"
+    },
+    "b1b7e860e8a1597e1d9b4e69c82c73c8bc75be9f7e7ef0cd1a1865badef6081f": {
+        "skip": "uses Iterator.concat, which Node lacks"
     },
     "b1c13e87a9ce78201a2a1dd2e928eccc2858758d70b46bf651a30ec6bab5e32d": {
         "fixtures": "var element = { classList: { replace: function (a, b) { return true; } } };"
@@ -313,6 +394,9 @@
     },
     "b81ad248f77ab5e5a152b2ecc0d46e2219a2af3a6099a92a309525311ce46844": {
         "fixtures": "function ok() { return true; }\nvar element = { classList: { add: ok, remove: ok, contains: ok, toggle: ok, replace: ok } };\nvar document = { getElementsByClassName: function () { return []; }, getElementById: function () { return null; } };"
+    },
+    "b8a5a560431bea8c08a90df57078b449c5cd8674933fb6a239b0d6368220aadc": {
+        "fixtures": "var buffer = new ArrayBuffer(4); var offset = 1; var length = 2;"
     },
     "ba8d2bf1413fb6e2c1d51c345b0601e7b007ad099574b8c9c536525b402b6de3": {
         "fixtures": "var bar = [1, 2, 3];\nvar baz = { unicorn: function (x) { return x * 2; } };"
@@ -353,6 +437,9 @@
     "d2e8903b1c1b35e75756c3747052cb6c5ad7163f4f890526e0f020d19aba8934": {
         "fixtures": "var entries = [['a', 1], ['b', 2]];"
     },
+    "d74fcddce00f11d382773818d89ee359e268636c9a83915b39b970924e87dc17": {
+        "skip": "uses Buffer.fromBase64/fromHex, which Node lacks"
+    },
     "d868999ee574f772c5be67fe5a5dc2c446147228c28cc9cd8f701f6ccfd06815": {
         "fixtures": "var element = { classes: ['className'], classList: { contains: function (c) { for (var i = 0; i < element.classes.length; i++) { if (element.classes[i] === c) { return true; } } return false; }, add: function (c) { element.classes.push(c); }, remove: function (c) { var k = []; for (var i = 0; i < element.classes.length; i++) { if (element.classes[i] !== c) { k.push(element.classes[i]); } } element.classes = k; }, toggle: function (c, f) { if (f) { this.add(c); } else { this.remove(c); } return !!f; } } }; var isActive = true;"
     },
@@ -365,6 +452,12 @@
     "d98716fc48d1c17385a8d2a03fdeded258c506535a86b4f1187e885ac9f7617a": {
         "fixtures": "function foo(n) { return n + 1; }"
     },
+    "d9ed9810d8c4271e5df6f573239f1263e6ff7990616bec1ac7081a099ca9461f": {
+        "skip": "uses the Uint8Array base64/hex methods, which Node lacks"
+    },
+    "da3dd78cdebadc3ddc73eaab4d83843debaecfbce400cd1d45b18875301e07b5": {
+        "skip": "uses the Uint8Array base64/hex methods, which Node lacks"
+    },
     "dacdae59a372fda792558d42b89aeaa29e7b7461e24c67ca57487545822cda9d": {
         "fixtures": "var process = { argv: ['node', 'script.js', 'input.txt'] };"
     },
@@ -374,8 +467,14 @@
     "dbd812d9b887f01fc4314464234892fd8c905f7a9ade23ed5b4e7f1ea6025428": {
         "fixtures": "var element = { classes: ['className'], classList: { contains: function (c) { for (var i = 0; i < element.classes.length; i++) { if (element.classes[i] === c) { return true; } } return false; }, add: function (c) { element.classes.push(c); }, remove: function (c) { var k = []; for (var i = 0; i < element.classes.length; i++) { if (element.classes[i] !== c) { k.push(element.classes[i]); } } element.classes = k; }, toggle: function (c, f) { if (f) { this.add(c); } else { this.remove(c); } return !!f; } } };"
     },
+    "de2321a22e82f402378fdac646c2140b67652b3ccdd815d0cb386e937e1c9e3d": {
+        "skip": "uses Temporal, which Node lacks"
+    },
     "de29269cdea1e0f65f080bd02a515449da5ba7a8cb8580020ddd3cb708c3f945": {
         "fixtures": "var test = true; function a() { return 'a'; } function b() { return 'b'; }"
+    },
+    "df9858d9de7b8c501adc0138df4062fa8cae769f008157b09a1aba6d663b3045": {
+        "skip": "uses Temporal, which Node lacks"
     },
     "e3de85a6adebed44a23e43c8c9673361c9a70bd3b3eb214d53ac0dc27d1ae0ff": {
         "fixtures": "var base = 'https://example.com/dir/';"
@@ -410,14 +509,26 @@
     "ee0f33a9ac61f6292752a7369cbfbfe2b2983e1017e90cc021197a97e168cdf9": {
         "fixtures": "function foo() { return arguments.length; }"
     },
+    "eeef54d97a687a0d6e77cbc9647ad3e04fe6e6e9a73e93cb09885e99dfc638a7": {
+        "fixtures": "var posted = []; function postMessage(m, o) { posted.push([m, o]); } var data = 'hi'; var self = { location: { origin: 'https://example.com' } }; var iframe = { contentWindow: { postMessage: postMessage } }; var document = { querySelector: function () { return iframe; } };"
+    },
+    "f0c3a3771b337126080ca2eee746f14279469eae47e5f33fb2bfacf380256adb": {
+        "skip": "uses the Uint8Array base64/hex methods, which Node lacks"
+    },
     "f22e7c50c31343fb85023650bdf0d2da1e46264e2e5e27bb4ff388f44f121c85": {
         "fixtures": "var value = '  -abc-  ';"
     },
     "f2d02b98ab61a417f1dd9943932d5510aa64d89c5ef2b5ce2c785df0af114628": {
         "fixtures": "var value = '  -abc-  ';"
     },
+    "f4e06d2f6667718a60d10f2a8f42f736d93a0ba57b0b9960312cdb5e3b9a4c9e": {
+        "fixtures": "var posted = []; function postMessage(m, o) { posted.push([m, o]); } var data = 'hi'; var self = { location: { origin: 'https://example.com' } }; var iframe = { contentWindow: { postMessage: postMessage } }; var document = { querySelector: function () { return iframe; } };"
+    },
     "f5b916a7b38807a5e5781ada62f4f5d586eb5fd0ad4af31dc694aff2c1b1587d": {
         "fixtures": "var element = { style: { props: {}, setProperty: function (n, v, p) { this.props[n] = v + (p ? ' !' + p : ''); } } };"
+    },
+    "f5bbba7d1d91999b8f0ecf4b728c0823a5ab4ecc6c93d55c88054e3bd1b59be8": {
+        "skip": "uses the Uint8Array base64/hex methods, which Node lacks"
     },
     "f60940c0dfac40796bf02f6dd2512c9753332f64290bf58936daece7b83ccd54": {
         "fixtures": "var element = { classes: ['className'], classList: { contains: function (c) { for (var i = 0; i < element.classes.length; i++) { if (element.classes[i] === c) { return true; } } return false; }, add: function (c) { element.classes.push(c); }, remove: function (c) { var k = []; for (var i = 0; i < element.classes.length; i++) { if (element.classes[i] !== c) { k.push(element.classes[i]); } } element.classes = k; }, toggle: function (c, f) { if (f) { this.add(c); } else { this.remove(c); } return !!f; } } }; var condition = false;"
@@ -427,6 +538,9 @@
     },
     "f9dbfa1664694dae8c97686cc5ec987b5e3379bc2ef62ec5c5d07e38e17e2445": {
         "fixtures": "var value = '  a-bc  ';"
+    },
+    "fc076cbd2204e0919e5a5f1964479620218dc138d5a2ad35394a90c19aadaec5": {
+        "skip": "uses the Uint8Array base64/hex methods, which Node lacks"
     },
     "fd305629fe4e034272ff639984e41b5f4b57511cb0f0f709cf67816263e7f633": {
         "fixtures": "var process = { argv: ['node', 'script.js', 'input.txt'] };"

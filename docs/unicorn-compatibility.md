@@ -2,14 +2,14 @@
 
 > **Compatibility analysis for [`eslint-plugin-unicorn@80.0.0`](https://github.com/sindresorhus/eslint-plugin-unicorn), re-audited from the v76.0.0 baseline. Both 76 and 80 are supported.**
 >
-> ⚠️ **Version warning:** This classification covers `eslint-plugin-unicorn` **v76.0.0** (315 enabled recommended rules) and **v80.0.0** (340). `eslint-plugin-sfmc` declares the optional peer range `>=57.0.0 <=80.0.0`: the ceiling is exactly the newest audited version, because any unicorn release, patches included, can change what an autofix writes. `sfmc.unicornSsjs()` turns off every rule that is not audited, so a renamed or new rule cannot slip through; changed behaviour of an audited rule still needs a re-audit. Unicorn 77–79 are covered by the 76 → 80 comparison, and 57–75 were not audited (their rule names match the 76 audit, but their fixes were not checked). The per-version verdicts live in `audit/unicorn/<version>.json` in the repository, and the test suite fails until an installed unicorn version has its own audit file.
+> ⚠️ **Version warning:** This classification covers `eslint-plugin-unicorn` **v76.0.0** (315 enabled recommended rules and 42 others) and **v80.0.0** (340 and 39 others). Deprecated rules are not audited, and `unicornSsjs()` turns them off. `eslint-plugin-sfmc` declares the optional peer range `>=57.0.0 <=80.0.0`: the ceiling is exactly the newest audited version, because any unicorn release, patches included, can change what an autofix writes. `sfmc.unicornSsjs()` turns off every rule that is not audited, so a renamed or new rule cannot slip through; changed behaviour of an audited rule still needs a re-audit. Unicorn 77–79 are covered by the 76 → 80 comparison, and 57–75 were not audited (their rule names match the 76 audit, but their fixes were not checked). The per-version verdicts live in `audit/unicorn/<version>.json` in the repository, and the test suite fails until an installed unicorn version has its own audit file.
 
 `eslint-plugin-unicorn` is an excellent, actively maintained plugin that we **strongly recommend** — but it targets modern JavaScript engines, not the Salesforce Marketing Cloud **SSJS** runtime. SFMC SSJS runs on a JINT-based ES3/ES5-era engine that is missing many built-ins (`Array#includes`, `String#startsWith`, `Set`, `Map`, `Math.trunc`, spread `...`, ES modules, `async`/`await`, …). CloudPage probes also found native `Object.fromEntries`, `matchAll` and `structuredClone` unavailable, both without Core and with Core 1.1.1 or 1.1.5. See the SFMC evidence pages:
 
 - **ECMAScript built-ins support** — <https://ssjs.guide/ecmascript-builtins/>
 - **Engine limitations** — <https://ssjs.guide/engine-limitations/>
 
-Of unicorn's **340** enabled recommended rules (v80.0.0), **257** remain active (including conditional and inert cases; not a blanket runtime-safety guarantee) and **83** must be turned off. `sfmc.unicornSsjs(unicorn)` keeps only the audited rules for SSJS files and turns every other unicorn rule off; the older override configs (`unicorn-ssjs` / `unicorn-ssjs-embedded`) turn off exactly those 83. `eslint-plugin-sfmc` does **not** depend on or load unicorn — you pass in the unicorn plugin you already use. See [Section 1](#section-1--how-to-apply).
+Of unicorn's **340** enabled recommended rules (v80.0.0), **253** remain active (including conditional and inert cases; not a blanket runtime-safety guarantee) and **87** must be turned off. `prefer-keyboard-event-key` is also turned off, because its unicorn 76 autofix is unsafe, so **252** stay on for SSJS and **88** are turned off. Of its **39** other current rules, which run only if you turn them on, **24** are active, **8** must stay off and **7** do not support JavaScript ([Section 4](#section-4--rules-outside-the-recommended-set)). `sfmc.unicornSsjs(unicorn)` keeps only the audited rules for SSJS files and turns every other unicorn rule off; the older override configs (`unicorn-ssjs` / `unicorn-ssjs-embedded`) turn off exactly those 88. `eslint-plugin-sfmc` does **not** depend on or load unicorn — you pass in the unicorn plugin you already use. See [Section 1](#section-1--how-to-apply).
 
 ---
 
@@ -35,13 +35,13 @@ export default [
 ];
 ```
 
-What `sfmc.unicornSsjs(unicorn)` returns: one config for `**/*.ssjs` and `**/*.html/*.js` (SSJS extracted from `<script runat="server">`) that registers the unicorn object you pass and sets every unicorn rule to `off` except the 257 audited as safe (Section 3). Those keep whatever your own unicorn config sets, including rules you turned off or configured. Rules outside the audits are off on SSJS even when you enabled them yourself; that is deliberate, so a new or renamed rule cannot reach SSJS before it is audited. Because it only ever writes `off`, it never fails on a unicorn version that lacks a rule.
+What `sfmc.unicornSsjs(unicorn)` returns: one config for `**/*.ssjs` and `**/*.html/*.js` (SSJS extracted from `<script runat="server">`) that registers the unicorn object you pass and sets every unicorn rule to `off` except the 276 audited as safe: 252 recommended rules (Section 3) and 24 others (Section 4). It never turns a rule on, so a Section 4 rule runs only if your own config enables it. These 276 rules keep whatever your own unicorn config sets, including rules you turned off or configured. Rules outside the audits are off on SSJS even when you enabled them yourself; that is deliberate, so a new or renamed rule cannot reach SSJS before it is audited. Because it only ever writes `off`, it never fails on a unicorn version that lacks a rule.
 
 Keep the full recommended rule set, but scope it to JavaScript and SSJS (including extracted HTML JavaScript). AMPscript, Handlebars and MSO use custom ASTs that JavaScript-only Unicorn visitors cannot traverse safely. Replace Unicorn's builtin globals within this copied preset with an empty map so the language/runtime configs own globals; this does not remove globals from other matching config entries. The SFMC presets do not enable general `no-undef` checking, and separate HTML server blocks are linted independently.
 
 ### Earlier setup: the two override configs
 
-The override configs still work. They turn off exactly the 83 rules of Section 2 but leave every rule outside the audits on, so they protect less than `unicornSsjs()`. They are plain rules objects without a `plugins` key; insert each directly **after** your unicorn config:
+The override configs still work. They turn off exactly the 88 rules of Section 2. They do not turn off unaudited rules or the unsafe rules of Section 4, so they protect less than `unicornSsjs()`. They are plain rules objects without a `plugins` key; insert each directly **after** your unicorn config:
 
 | Config | Applies to |
 |---|---|
@@ -83,9 +83,9 @@ export default defineConfig(
 
 ---
 
-## Section 2 — Rules to override for SSJS (83)
+## Section 2 — Rules to override for SSJS (88)
 
-These 83 recommended rules introduce unavailable or unresolved APIs, conflict with recorded runtime semantics, pressure users toward unsafe changes through diagnostics, or introduce unsupported syntax. Some paths are conditionally inert under strict ES5 parsing. The override config sets each to `'off'` for SSJS. All 83 are enabled in unicorn v80.0.0's recommended configuration. Rows marked **(80 audit)** were added by the v80 re-audit; "since 76" means the same behaviour already existed in v76 and was missed by the v76 classification.
+These 88 recommended rules introduce unavailable or unresolved APIs, conflict with recorded runtime semantics, pressure users toward unsafe changes through diagnostics, or introduce unsupported syntax. Some paths are conditionally inert under strict ES5 parsing. The override config sets each to `'off'` for SSJS. All 88 are enabled in unicorn v80.0.0's recommended configuration. Rows marked **(80 audit)** were added by the v80 re-audit, rows marked **(later finding)** on 2026-12-02; "since 76" means the same behaviour already existed in v76 and was missed by the v76 classification.
 
 ### Group A — API, runtime-semantic and diagnostic protections (63)
 
@@ -155,7 +155,7 @@ These 83 recommended rules introduce unavailable or unresolved APIs, conflict wi
 | [`prefer-single-replace`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/prefer-single-replace.md) | **(80 audit, since 76)** Autofix merges chained single-character `.replace()` calls into native `String#replaceAll`, unavailable in CloudPage probes. 80 also fixes chains that contain comments. | [ECMAScript built-ins](https://ssjs.guide/ecmascript-builtins/) |
 | [`prefer-url-search-parameters`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/prefer-url-search-parameters.md) | **(80 audit, since 76)** Fires on ordinary query-string splitting (`query.split("&")…`) and suggests `new URLSearchParams(...)`, which does not exist in SSJS (verified live: `URL` and `URLSearchParams` are `undefined`); 80 also reports the comment-containing cases. Same treatment as the diagnostic-only pressure of `prefer-includes-over-repeated-comparisons`. | [ECMAScript built-ins](https://ssjs.guide/ecmascript-builtins/) |
 
-### Group B — introduce or require ES6+ syntax / ES-module / async constructs (20)
+### Group B — introduce or require ES6+ syntax / ES-module / async constructs (25)
 
 | Rule | Why it breaks SSJS | SFMC evidence |
 |---|---|---|
@@ -179,6 +179,11 @@ These 83 recommended rules introduce unavailable or unresolved APIs, conflict wi
 | [`prefer-logical-operator-over-ternary`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/prefer-logical-operator-over-ternary.md) | **(80 audit, since 76)** Editor suggestions emit ES2020 `??` (and `?.`) for plain ES5 ternaries such as `value ? value : "none"`; 80 adds more cases. Not ES5 syntax. | [Engine limitations](https://ssjs.guide/engine-limitations/) |
 | [`prefer-simple-sort-comparator`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/prefer-simple-sort-comparator.md) | **(80 audit, since 76)** Its suggestion replaces an if/return comparator with the arrow function `(a, b) => a - b`, ES2015 syntax. | [Engine limitations](https://ssjs.guide/engine-limitations/) |
 | [`prefer-unicode-code-point-escapes`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/prefer-unicode-code-point-escapes.md) | **(80 audit, since 76)** Autofix rewrites `\u00e9` to ES2015 code-point escape `\u{E9}` (and regex escapes with the `u` flag); not ES5 syntax. 80 skips only printable-ASCII and short escapes. | [Engine limitations](https://ssjs.guide/engine-limitations/) |
+| [`no-useless-concat`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/no-useless-concat.md) | **(later finding, 76 and 80)** Autofix joins string literals and writes control characters (other than short escapes such as `\n`), DEL and U+2028/U+2029 in the result as ES2015 `\u{…}` escapes, e.g. `"a" + "b\x1b"` → `'ab\u{1b}'`. The engine cannot parse them. | [Engine limitations](https://ssjs.guide/engine-limitations/) |
+| [`better-dom-traversing`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/better-dom-traversing.md) | **(later finding, 76 and 80)** Its suggestion merges chained `querySelector` calls into one selector string and writes control characters (other than short escapes such as `\n`), DEL and U+2028/U+2029 as ES2015 `\u{…}` escapes, e.g. `el.querySelector("a\x1b").querySelector("b\x1b")` → `el.querySelector(":scope a\u{1b} b\u{1b}")`. The engine cannot parse them. | [Engine limitations](https://ssjs.guide/engine-limitations/) |
+| [`no-invalid-dom-token`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/no-invalid-dom-token.md) | **(later finding, new in 80)** Its suggestion splits a `classList` token string into separate string arguments and writes control characters (other than short escapes such as `\n`), DEL and U+2028/U+2029 as ES2015 `\u{…}` escapes, e.g. `el.classList.add("a\x1b b")` → `el.classList.add('a\u{1b}', 'b')`. The engine cannot parse them. | [Engine limitations](https://ssjs.guide/engine-limitations/) |
+| [`no-invalid-style-set-property`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/no-invalid-style-set-property.md) | **(later finding, new in 80)** Its suggestion moves `!important` out of a `style.setProperty` value into a third argument and writes control characters (other than short escapes such as `\n`), DEL and U+2028/U+2029 as ES2015 `\u{…}` escapes, e.g. `"red\x1b !important"` → `'red\u{1b}', 'important'`. The engine cannot parse them. | [Engine limitations](https://ssjs.guide/engine-limitations/) |
+| [`prefer-keyboard-event-key`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/prefer-keyboard-event-key.md) | **(later finding, 76 only)** In unicorn 76 its autofix turns key codes of control characters into `key` comparisons written as ES2015 `\u{…}` escapes, e.g. `e.keyCode === 127` → `e.key === '\u{7f}'`. Unicorn 80 wrote none for key codes 0–255, but the override protects both versions. | [Engine limitations](https://ssjs.guide/engine-limitations/) |
 
 > **Regex caution:** Availability of `RegExp#test` does not establish equivalence with `.match()` or `.search()`. Recorded SSJS no-match arrays, zero-result search behavior and conflicting global-regex state evidence must be checked against the actual transformation predicate.
 
@@ -198,6 +203,8 @@ Every rule in v80's recommended set was compared with v76: the rule source and t
 | Already off since 76 | 60 | off |
 | Removed from the recommended set | 1 (`no-async-promise-finally`) | — |
 
+These counts are from 2026-11-29. On 2026-12-02 five of the rules counted active here were turned off for SSJS because their fixes or suggestions write `\u{…}` escapes (Section 2): from "Changed, still safe" `no-useless-concat`, `better-dom-traversing` and `prefer-keyboard-event-key`, and from "New in 80" `no-invalid-dom-token` and `no-invalid-style-set-property`. The 80 verdict of `prefer-keyboard-event-key` stays active; it is off because of its 76 autofix.
+
 - **Changed for the worse:** `no-array-sort-for-min-max`, `no-immediate-mutation`, `prefer-single-replace`, `prefer-url-search-parameters`. Their v76 fixes or suggestions already emitted `replaceAll`, spread, computed keys or `URLSearchParams`; v80 now also reports and fixes code that contains comments, and `no-immediate-mutation` merges declarations with the following assignment.
 - **Unsafe since 76:** `consistent-date-clone`, `dom-node-dataset`, `logical-assignment-operators`, `no-accidental-bitwise-operator`, `no-array-callback-reference`, `no-array-method-this-argument`, `no-boolean-sort-comparator`, `no-computed-property-existence-check`, `no-useless-undefined`, `no-xor-as-exponentiation`, `numeric-separators-style`, `prefer-https`, `prefer-logical-operator-over-ternary`, `prefer-object-iterable-methods`, `prefer-simple-sort-comparator`, `prefer-unicode-code-point-escapes`. Several are autofixes, so `eslint --fix` on a `.ssjs` file wrote code such as `value ||= "none"` or `1_133_955` that the engine cannot parse — also with unicorn 76.
 - **New and off:** `prefer-escaped-irregular-whitespace`, `prefer-literal-ascii`, `prefer-regexp-exec`.
@@ -207,12 +214,11 @@ Every rule in v80's recommended set was compared with v76: the rule source and t
 
 ---
 
-## Section 3 — Active rules, including conditional cases (257)
+## Section 3 — Active rules, including conditional cases (252)
 
 These recommended rules are **not** disabled by the override config. Active is a policy classification, not proof that every transformation is safe in SFMC. Modern-syntax-gated paths may be inert under strict ES5 parsing; DOM, Node.js, TypeScript and custom/polyfilled-object paths require their own environment contracts. Each links to its official Unicorn documentation. See the evidence qualifications below before accepting generated changes.
 
 <!-- BEGIN ACTIVE-LIST -->
-- [better-dom-traversing](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/better-dom-traversing.md)
 - [catch-error-name](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/catch-error-name.md)
 - [class-reference-in-static-methods](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/class-reference-in-static-methods.md)
 - [consistent-assert](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/consistent-assert.md)
@@ -280,14 +286,12 @@ These recommended rules are **not** disabled by the override config. Active is a
 - [no-invalid-argument-count](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/no-invalid-argument-count.md)
 - [no-invalid-boolean-attribute-value](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/no-invalid-boolean-attribute-value.md)
 - [no-invalid-character-comparison](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/no-invalid-character-comparison.md)
-- [no-invalid-dom-token](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/no-invalid-dom-token.md)
 - [no-invalid-fetch-options](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/no-invalid-fetch-options.md)
 - [no-invalid-integrity](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/no-invalid-integrity.md)
 - [no-invalid-intl-options](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/no-invalid-intl-options.md)
 - [no-invalid-property-descriptor](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/no-invalid-property-descriptor.md)
 - [no-invalid-remove-event-listener](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/no-invalid-remove-event-listener.md)
 - [no-invalid-response-options](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/no-invalid-response-options.md)
-- [no-invalid-style-set-property](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/no-invalid-style-set-property.md)
 - [no-invalid-temporal-arithmetic](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/no-invalid-temporal-arithmetic.md)
 - [no-invalid-url-protocol-comparison](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/no-invalid-url-protocol-comparison.md)
 - [no-invalid-well-known-symbol-methods](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/no-invalid-well-known-symbol-methods.md)
@@ -357,7 +361,6 @@ These recommended rules are **not** disabled by the override config. Active is a
 - [no-useless-boolean-cast](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/no-useless-boolean-cast.md)
 - [no-useless-collection-argument](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/no-useless-collection-argument.md)
 - [no-useless-compound-assignment](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/no-useless-compound-assignment.md)
-- [no-useless-concat](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/no-useless-concat.md)
 - [no-useless-continue](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/no-useless-continue.md)
 - [no-useless-delete-check](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/no-useless-delete-check.md)
 - [no-useless-else](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/no-useless-else.md)
@@ -415,7 +418,6 @@ These recommended rules are **not** disabled by the override config. Active is a
 - [prefer-iterable-in-constructor](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/prefer-iterable-in-constructor.md)
 - [prefer-iterator-to-array](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/prefer-iterator-to-array.md)
 - [prefer-iterator-to-array-at-end](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/prefer-iterator-to-array-at-end.md)
-- [prefer-keyboard-event-key](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/prefer-keyboard-event-key.md)
 - [prefer-location-assign](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/prefer-location-assign.md)
 - [prefer-math-abs](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/prefer-math-abs.md)
 - [prefer-math-constants](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/prefer-math-constants.md)
@@ -475,3 +477,71 @@ These recommended rules are **not** disabled by the override config. Active is a
 
 The HTML processor has `supportsAutofix: false`: diagnostics remain, while fixes and editor suggestions are stripped. Standalone upstream tests establish the generated outputs; suppression tests cover both public overrides and ordinary `.js`/`.mjs` non-leakage.
 
+---
+
+## Section 4 — Rules outside the recommended set
+
+Unicorn's recommended preset does not enable these rules, so they run only if you turn them on yourself. They were audited on 2026-12-01. `sfmc.unicornSsjs(unicorn)` keeps your setting for the 24 non-recommended rules of unicorn 80 marked `active` and turns off the rules marked `off` or `not-applicable`. The older override configs do not cover this section: if you use them, do not enable a rule marked `off` for SSJS files.
+
+- **active:** no fix, suggestion or report was found that leads ES5 code to something SSJS cannot run. Many of these rules are inert on ES5 code.
+- **off:** a fix, suggestion or report leads to code SSJS cannot run. This includes rules that only do so with certain options, because `unicornSsjs()` does not look at your options.
+- **not-applicable:** the rule does not support JavaScript in that version. ESLint rejects a config that enables it for a JavaScript file.
+- **absent:** that version does not have the rule.
+
+Where the unicorn 80 rule documentation has usable samples, those samples and the fixes and suggestions the rules write for them were run live on an Engagement CloudPage, before Core loading and with Core 1.1.5. Every rule that supports JavaScript was also checked in its source and with ES5 snippets, in both versions. Unicorn 76 had no separate live run. For `comment-content`, the replacement text can come from your own options and is not checked.
+
+<!-- BEGIN NON-RECOMMENDED -->
+| Rule | unicorn 80 | unicorn 76 | Why |
+|---|---|---|---|
+| [`comma-spacing`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/comma-spacing.md) | not-applicable | absent | Does not support JavaScript (languages: json, soml). |
+| [`comment-content`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/comment-content.md) | active | active | Only rewrites comment text. The replacement text comes from its defaults or your own options. |
+| [`consistent-arrow-return-style`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/consistent-arrow-return-style.md) | active | active | Inert on ES5 code: it only checks arrow functions. |
+| [`consistent-destructuring`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/consistent-destructuring.md) | active | active | Inert on ES5 code: it only acts when the object was already destructured. |
+| [`consistent-function-style`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/consistent-function-style.md) | off | off | Reports nothing by default. With an option such as `{callbacks: "arrow-function"}` it suggests `(x) => {…}` for an ES5 callback, and the `arrow-function` and `method` styles ask for syntax the engine cannot parse. |
+| [`custom-error-definition`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/custom-error-definition.md) | active | active | Inert on ES5 code: it only checks classes. |
+| [`id-match`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/id-match.md) | active | active | Report-only check of identifier names against your own pattern. |
+| [`indent`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/indent.md) | not-applicable | absent | Does not support JavaScript (languages: css, json). |
+| [`iteration-fallback-style`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/iteration-fallback-style.md) | active | active | On ES5 code it only reports `for…in` loops. Both styles, an `if` guard and an `\|\| {}` fallback, are ES3. Its documentation pairs truthiness guards with `\|\|` and `source != null` guards with `??`; `??` is ES2020, so use `\|\|` or an `if` guard. Its autofix is limited to `for…of`, which ES5 code cannot contain. |
+| [`key-name-casing`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/key-name-casing.md) | not-applicable | absent | Does not support JavaScript (languages: json, soml, yml, toml). |
+| [`no-array-front-mutation`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-array-front-mutation.md) | active | active | Report-only. `shift()` and `unshift()` work in SSJS, and an index cursor, one of the documented alternatives, is ES3. The documentation also shows `for…of` and an imported queue, which SSJS cannot run; the rule never writes them. |
+| [`no-asterisk-prefix-in-documentation-comments`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-asterisk-prefix-in-documentation-comments.md) | active | active | Only changes whitespace and asterisks inside documentation comments. Recommended in 80 (see Section 3). |
+| [`no-async-promise-finally`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-async-promise-finally.md) | active | active | Inert on ES5 code: it only reports async callbacks. The `promise.finally(…)` line in its documentation is a syntax error in SSJS, but the rule never writes it. Recommended in 76. |
+| [`no-barrel-files`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-barrel-files.md) | active | active | Inert on ES5 code: it only checks ES module exports. |
+| [`no-deprecated-css-features`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v76.0.0/docs/rules/no-deprecated-css-features.md) | absent | not-applicable | Does not support JavaScript (languages: css). |
+| [`no-duplicate-css-selectors`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v76.0.0/docs/rules/no-duplicate-css-selectors.md) | absent | not-applicable | Does not support JavaScript (languages: css). |
+| [`no-duplicate-font-family-names`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v76.0.0/docs/rules/no-duplicate-font-family-names.md) | absent | not-applicable | Does not support JavaScript (languages: css). |
+| [`no-empty-link-text`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-empty-link-text.md) | not-applicable | absent | Does not support JavaScript (languages: markdown). |
+| [`no-invalid-file-input-accept`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-invalid-file-input-accept.md) | active | active | Inert on ES5 code: in JavaScript it only checks JSX. |
+| [`no-invalid-media-features`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v76.0.0/docs/rules/no-invalid-media-features.md) | absent | not-applicable | Does not support JavaScript (languages: css). |
+| [`no-javascript-url`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-javascript-url.md) | not-applicable | absent | Does not support JavaScript (languages: markdown). |
+| [`no-keyword-prefix`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-keyword-prefix.md) | active | active | Report-only naming check; renaming an identifier is ES3. |
+| [`no-loss-of-precision`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-loss-of-precision.md) | not-applicable | absent | Does not support JavaScript (languages: css, json, toml, soml). |
+| [`no-manually-wrapped-comments`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-manually-wrapped-comments.md) | active | active | Only joins lines of comments. |
+| [`no-missing-local-resource`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-missing-local-resource.md) | active | active | Inert on ES5 code: in 80, its only JavaScript check is for `new URL(…, import.meta.url)`; 76 has no JavaScript check. |
+| [`no-nesting-with-mixed-specificity`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v76.0.0/docs/rules/no-nesting-with-mixed-specificity.md) | absent | not-applicable | Does not support JavaScript (languages: css). |
+| [`no-redundant-nested-style-rules`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v76.0.0/docs/rules/no-redundant-nested-style-rules.md) | absent | not-applicable | Does not support JavaScript (languages: css). |
+| [`no-repeated-call-wrappers`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-repeated-call-wrappers.md) | active | absent | Report-only. Moving the wrapper into the function adds no new syntax or built-in. |
+| [`no-unknown-css-annotations`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v76.0.0/docs/rules/no-unknown-css-annotations.md) | absent | not-applicable | Does not support JavaScript (languages: css). |
+| [`no-unknown-pseudo-selectors`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v76.0.0/docs/rules/no-unknown-pseudo-selectors.md) | absent | not-applicable | Does not support JavaScript (languages: css). |
+| [`no-unnecessary-default-arguments`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-unnecessary-default-arguments.md) | active | absent | Inert on ES5 code: it needs parameter or destructuring defaults. |
+| [`no-unreadable-new-expression`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-unreadable-new-expression.md) | active | active | Report-only. Splitting the expression into separate statements is ES3. |
+| [`no-unsafe-dom-html`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-unsafe-dom-html.md) | active | active | Report-only check of browser DOM calls such as `innerHTML` and never writes code. As with the other DOM rules, it has nothing useful to check in SSJS; its advice, such as `setHTML()`, is for browsers. |
+| [`no-unscoped-css-nesting-selector`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v76.0.0/docs/rules/no-unscoped-css-nesting-selector.md) | absent | not-applicable | Does not support JavaScript (languages: css). |
+| [`no-unused-properties`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-unused-properties.md) | active | active | Report-only. Removing an unused property adds no new syntax or built-in. |
+| [`prefer-dispose`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-dispose.md) | active | active | Inert on ES5 code: it only acts on resources declared with `const` or `let`. |
+| [`prefer-error-is-error`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-error-is-error.md) | off | off | Autofix turns `x instanceof Error` and the `Object.prototype.toString` check into `Error.isError(x)`, which does not exist in SSJS. |
+| [`prefer-explicit-viewport-units`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v76.0.0/docs/rules/prefer-explicit-viewport-units.md) | absent | not-applicable | Does not support JavaScript (languages: css). |
+| [`prefer-import-meta-properties`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-import-meta-properties.md) | active | active | Inert on ES5 code: it only checks code that uses `import.meta`. |
+| [`prefer-iterator-concat`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-iterator-concat.md) | active | active | Inert on ES5 code: it only checks arrays built from spread elements. |
+| [`prefer-json-import`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-json-import.md) | active | active | Inert on ES5 code: it only runs on ES modules, and SSJS is linted as a script. |
+| [`prefer-media-feature-range-syntax`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v76.0.0/docs/rules/prefer-media-feature-range-syntax.md) | absent | not-applicable | Does not support JavaScript (languages: css). |
+| [`prefer-regexp-escape`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-regexp-escape.md) | off | off | Replaces a hand-written regular expression escape with `RegExp.escape(string)`, which does not exist in SSJS. |
+| [`prefer-short-arrow-method`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-short-arrow-method.md) | active | active | Inert on ES5 code: it only checks shorthand methods. |
+| [`prefer-temporal`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-temporal.md) | off | off | Suggests `Temporal.Now.*` for `new Date()`, autofixes `Date.now()` when `checkDateNow` is set, and asks for Temporal in place of other `Date` calls. `Temporal` does not exist in SSJS. |
+| [`prefer-uint8array-base64`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-uint8array-base64.md) | off | off | Fixes and suggestions use `Uint8Array.fromBase64()` and `toBase64()`, which do not exist in SSJS. |
+| [`prefer-uint8array-hex`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-uint8array-hex.md) | off | off | Fixes and suggestions use `Uint8Array.fromHex()` and `toHex()`, which do not exist in SSJS. The probe of `buffer.toHex()` ran only because its generated fixture supplies `toHex`. |
+| [`require-frontmatter-fields`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/require-frontmatter-fields.md) | not-applicable | active | Does not support JavaScript in 80. In 76 it does, but it only checks YAML frontmatter. |
+| [`require-post-message-target-origin`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/require-post-message-target-origin.md) | off | off | For any one-argument `x.postMessage(data)` call it suggests adding `self.location.origin`, `x.location.origin` or `"*"`. SSJS has no browser `self` or `window`, and the method is not the browser one, so the extra argument changes its call. The probe samples ran only because their fixtures supply those objects. |
+| [`string-content`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/string-content.md) | off | off | Reports nothing without options. With `patterns`, its fix or suggestion rewrites the whole string literal and writes control characters (other than short escapes such as `\n`), DEL, U+2028/U+2029 and lone surrogates as ES2015 `\u{…}` escapes, even when the replacement text is plain. The engine cannot parse them. |
+| [`try-complexity`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/try-complexity.md) | active | active | Report-only limit on decisions inside a `try` block. Moving code out of the block adds no new syntax or built-in. |
+<!-- END NON-RECOMMENDED -->

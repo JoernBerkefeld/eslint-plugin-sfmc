@@ -88,6 +88,11 @@ export const sha = (text) => createHash('sha256').update(text).digest('hex');
 export const normalize = (code) => code.replaceAll('\r\n', '\n').trim();
 export const idOf = (code) => sha(normalize(code));
 
+// The level a rule is probed with. Unicorn lists its non-recommended rules as `off`; at
+// that level the rule does not run and no fix is recorded.
+export const probeLevel = (level) =>
+    [undefined, 0, 'off'].includes(Array.isArray(level) ? level[0] : level) ? 'error' : level;
+
 export function readJson(file, fallback) {
     return existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : fallback;
 }

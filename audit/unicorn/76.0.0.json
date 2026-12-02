@@ -4,70 +4,95 @@
     "supported": true,
     "source": "Backfilled 2026-11-29 from docs/unicorn-compatibility.md (76 edition), unicornSsjsOffRules in src/index.js, the 76 witnesses in tests/unicorn-protection.test.js and tests/unicorn-hazards.test.js, and the verification DB CloudPage probes.",
     "recommendedCount": 315,
-    "offCount": 80,
+    "offCount": 83,
+    "notRecommendedCount": 42,
+    "notRecommendedAuditedAt": "2026-12-01",
     "rules": [
         {
             "rule": "better-dom-traversing",
-            "verdict": "active",
+            "verdict": "off",
             "change": "baseline",
-            "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "reason": "Its suggestion merges chained `querySelector` calls into one selector string and writes control characters (other than short escapes such as `\\n`), DEL and U+2028/U+2029 as ES2015 `\\u{…}` escapes, e.g. `el.querySelector(\"a\\x1b\").querySelector(\"b\\x1b\")` → `el.querySelector(\":scope a\\u{1b} b\\u{1b}\")`. The engine cannot parse them.",
+            "evidence": [
+                "harness: `el.querySelector(\"a\\x1b\").querySelector(\"b\\x1b\")` → `el.querySelector(\":scope a\\u{1b} b\\u{1b}\")` fails ES5 parsing (76 and 80)",
+                "Engine limitations: https://ssjs.guide/engine-limitations/",
+                "docs/unicorn-compatibility.md Section 3 (76 active list) (basis of the original active verdict, superseded by laterFinding)"
+            ],
+            "group": "B",
+            "laterFinding": "2026-12-02: its fix or suggestion writes ES2015 `\\u{…}` escapes, which the engine cannot parse; it was classified active.",
+            "originalVerdict": "active"
         },
         {
             "rule": "catch-error-name",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "class-reference-in-static-methods",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "consistent-assert",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "consistent-boolean-name",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "consistent-class-member-order",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "consistent-compound-words",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "consistent-conditional-object-spread",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "consistent-date-clone",
             "verdict": "off",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"],
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ],
             "laterFinding": "Re-audit 2026-11-29 (unicorn 80 audit): same autofix in 76; it was classified active. Confirmed by a live probe on 2026-11-29 (see the 80.0.0 row).",
             "originalVerdict": "active",
             "group": "A"
@@ -77,70 +102,90 @@
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "consistent-existence-index-check",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "consistent-export-decorator-position",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "consistent-function-scoping",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "consistent-json-file-read",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "consistent-optional-chaining",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "consistent-template-literal-escape",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "consistent-tuple-labels",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "default-export-style",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "dom-node-dataset",
             "verdict": "off",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"],
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ],
             "laterFinding": "Probe database 2026-11-30: the 76 autofix already rewrites `el.hasAttribute('data-x')` to `Object.hasOwn(el.dataset, 'x')`; it was classified active. See the 80.0.0 row.",
             "originalVerdict": "active",
             "group": "A"
@@ -150,70 +195,90 @@
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "error-message",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "escape-case",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "expiring-todo-comments",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "explicit-length-check",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "explicit-timer-delay",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "filename-case",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "import-style",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "isolated-functions",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "logical-assignment-operators",
             "verdict": "off",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"],
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ],
             "laterFinding": "Re-audit 2026-11-29 (unicorn 80 audit): same autofix in 76; it was classified active, but the output is not ES5.",
             "originalVerdict": "active",
             "group": "B"
@@ -223,42 +288,54 @@
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "name-replacements",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "new-for-builtins",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-abusive-eslint-disable",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-accessor-recursion",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-accidental-bitwise-operator",
             "verdict": "off",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"],
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ],
             "laterFinding": "Re-audit 2026-11-29 (unicorn 80 audit): same suggestion in 76; it was classified active.",
             "originalVerdict": "active",
             "group": "B"
@@ -268,14 +345,18 @@
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-array-callback-reference",
             "verdict": "off",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"],
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ],
             "laterFinding": "Re-audit 2026-11-29 (unicorn 80 audit): same arrow suggestions in 76; it was classified active.",
             "originalVerdict": "active",
             "group": "B"
@@ -285,28 +366,36 @@
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-array-fill-with-reference-type",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-array-from-fill",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-array-method-this-argument",
             "verdict": "off",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"],
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ],
             "laterFinding": "Re-audit 2026-11-29 (unicorn 80 audit): same suggestion in 76; it was classified active.",
             "originalVerdict": "active",
             "group": "A"
@@ -316,7 +405,9 @@
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-array-reverse",
@@ -347,7 +438,9 @@
             "verdict": "off",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"],
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ],
             "laterFinding": "Re-audit 2026-11-29 (unicorn 80 audit): same spread suggestion in 76; it was classified active.",
             "originalVerdict": "active",
             "group": "B"
@@ -369,42 +462,54 @@
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-async-promise-finally",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-await-expression-member",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-await-in-promise-methods",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-blob-to-file",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-boolean-sort-comparator",
             "verdict": "off",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"],
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ],
             "laterFinding": "Re-audit 2026-11-29 (unicorn 80 audit): same arrow suggestion in 76; it was classified active.",
             "originalVerdict": "active",
             "group": "B"
@@ -414,35 +519,45 @@
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-canvas-to-image",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-chained-comparison",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-collection-bracket-access",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-computed-property-existence-check",
             "verdict": "off",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"],
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ],
             "laterFinding": "Re-audit 2026-11-29 (unicorn 80 audit): same suggestion in 76; it was classified active. Confirmed by a live probe on 2026-11-29 (see the 80.0.0 row).",
             "originalVerdict": "active",
             "group": "A"
@@ -452,98 +567,126 @@
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-confusing-array-with",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-console-spaces",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-constant-zero-expression",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-declarations-before-early-exit",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-document-cookie",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-double-comparison",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-duplicate-if-branches",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-duplicate-logical-operands",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-duplicate-loops",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-duplicate-set-values",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-empty-file",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-error-property-assignment",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-exports-in-scripts",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-for-each",
@@ -551,7 +694,9 @@
             "change": "baseline",
             "group": "A",
             "reason": "Assumes `.forEach` — missing",
-            "evidence": ["ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"]
+            "evidence": [
+                "ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"
+            ]
         },
         {
             "rule": "no-for-loop",
@@ -569,14 +714,18 @@
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-immediate-mutation",
             "verdict": "off",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"],
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ],
             "laterFinding": "Re-audit 2026-11-29 (unicorn 80 audit): same computed-key autofix in 76; it was classified active.",
             "originalVerdict": "active",
             "group": "B"
@@ -597,14 +746,18 @@
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-incorrect-template-string-interpolation",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-instanceof-builtins",
@@ -612,140 +765,180 @@
             "change": "baseline",
             "group": "A",
             "reason": "Autofixes `instanceof Array` to `Array.isArray` — missing",
-            "evidence": ["ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"]
+            "evidence": [
+                "ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"
+            ]
         },
         {
             "rule": "no-invalid-argument-count",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-invalid-character-comparison",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-invalid-fetch-options",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-invalid-remove-event-listener",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-invalid-well-known-symbol-methods",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-late-current-target-access",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-late-event-control",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-lonely-if",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-loop-iterable-mutation",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-magic-array-flat-depth",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-mismatched-map-key",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-misrefactored-assignment",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-multiple-promise-resolver-calls",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-named-default",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-negated-array-predicate",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-negated-comparison",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-negated-condition",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-negation-in-equality-check",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-nested-ternary",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-new-array",
@@ -763,56 +956,72 @@
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-non-function-verb-prefix",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-nonstandard-builtin-properties",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-null",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-object-as-default-parameter",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-object-methods-with-collections",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-optional-chaining-on-undeclared-variable",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-process-exit",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-redundant-comparison",
@@ -830,119 +1039,153 @@
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-selector-as-dom-name",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-shorthand-property-overrides",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-single-promise-in-promise-methods",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-static-only-class",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-subtraction-comparison",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-thenable",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-this-assignment",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-this-outside-of-class",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-top-level-assignment-in-function",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-top-level-side-effects",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-transition-all",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-typeof-undefined",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-uncalled-method",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-undeclared-class-members",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-unnecessary-array-flat-depth",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-unnecessary-array-flat-map",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-unnecessary-array-splice-count",
@@ -960,49 +1203,63 @@
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-unnecessary-boolean-comparison",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-unnecessary-fetch-options",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-unnecessary-global-this",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-unnecessary-nested-ternary",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-unnecessary-polyfills",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-unnecessary-slice-end",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-unnecessary-splice",
@@ -1020,91 +1277,117 @@
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-unreadable-array-destructuring",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-unreadable-for-of-expression",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-unreadable-iife",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-unreadable-object-destructuring",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-unsafe-buffer-conversion",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-unsafe-promise-all-settled-values",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-unsafe-property-key",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-unsafe-sqlite-interpolation",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-unsafe-string-replacement",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-unused-builtin-method-return",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-unused-iterator-helper",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-useless-boolean-cast",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-useless-coercion",
@@ -1122,140 +1405,185 @@
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-useless-compound-assignment",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-useless-concat",
-            "verdict": "active",
+            "verdict": "off",
             "change": "baseline",
-            "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "reason": "Autofix joins string literals and writes control characters (other than short escapes such as `\\n`), DEL and U+2028/U+2029 in the result as ES2015 `\\u{…}` escapes, e.g. `\"a\" + \"b\\x1b\"` → `'ab\\u{1b}'`. The engine cannot parse them.",
+            "evidence": [
+                "harness: `\"a\" + \"b\\x1b\"` → `'ab\\u{1b}'` fails ES5 parsing, also for `\\x00`, `\\x7f` and `\\u2028` (76 and 80)",
+                "Engine limitations: https://ssjs.guide/engine-limitations/",
+                "docs/unicorn-compatibility.md Section 3 (76 active list) (basis of the original active verdict, superseded by laterFinding)"
+            ],
+            "group": "B",
+            "laterFinding": "2026-12-02: its fix or suggestion writes ES2015 `\\u{…}` escapes, which the engine cannot parse; it was classified active.",
+            "originalVerdict": "active"
         },
         {
             "rule": "no-useless-continue",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-useless-delete-check",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-useless-else",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-useless-error-capture-stack-trace",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-useless-fallback-in-spread",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-useless-iterator-to-array",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-useless-length-check",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-useless-logical-operand",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-useless-override",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-useless-promise-resolve-reject",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-useless-re-export",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-useless-recursion",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-useless-set-construction",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-useless-spread",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-useless-switch-case",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-useless-template-literals",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-useless-undefined",
             "verdict": "off",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"],
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ],
             "laterFinding": "Re-audit 2026-11-29 (unicorn 80 audit): same argument-removal autofix in 76; it was classified active.",
             "originalVerdict": "active",
             "group": "A"
@@ -1265,14 +1593,18 @@
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "no-xor-as-exponentiation",
             "verdict": "off",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"],
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ],
             "laterFinding": "Re-audit 2026-11-29 (unicorn 80 audit): same suggestion in 76; it was classified active, but the output is not ES5.",
             "originalVerdict": "active",
             "group": "B"
@@ -1282,21 +1614,27 @@
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "number-literal-case",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "numeric-separators-style",
             "verdict": "off",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"],
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ],
             "laterFinding": "Re-audit 2026-11-29 (unicorn 80 audit): same autofix in 76; it was classified active, but the output is not ES5.",
             "originalVerdict": "active",
             "group": "B"
@@ -1306,42 +1644,54 @@
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "prefer-abort-signal-any",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "prefer-abort-signal-timeout",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "prefer-add-event-listener",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "prefer-add-event-listener-options",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "prefer-aggregate-error",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "prefer-array-find",
@@ -1349,7 +1699,9 @@
             "change": "baseline",
             "group": "A",
             "reason": "Pushes `Array#find/findLast` — missing",
-            "evidence": ["ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"]
+            "evidence": [
+                "ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"
+            ]
         },
         {
             "rule": "prefer-array-flat",
@@ -1357,7 +1709,9 @@
             "change": "baseline",
             "group": "A",
             "reason": "Pushes `Array#flat` — missing",
-            "evidence": ["ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"]
+            "evidence": [
+                "ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"
+            ]
         },
         {
             "rule": "prefer-array-flat-map",
@@ -1365,7 +1719,9 @@
             "change": "baseline",
             "group": "A",
             "reason": "Pushes `Array#flatMap` — missing",
-            "evidence": ["ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"]
+            "evidence": [
+                "ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"
+            ]
         },
         {
             "rule": "prefer-array-from-async",
@@ -1373,21 +1729,27 @@
             "change": "baseline",
             "group": "A",
             "reason": "Pushes `Array.fromAsync` without established target-runtime support; conservative output protection, with async syntax independently unsupported",
-            "evidence": ["Engine limitations: https://ssjs.guide/engine-limitations/"]
+            "evidence": [
+                "Engine limitations: https://ssjs.guide/engine-limitations/"
+            ]
         },
         {
             "rule": "prefer-array-from-map",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "prefer-array-from-range",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "prefer-array-index-of",
@@ -1395,14 +1757,18 @@
             "change": "baseline",
             "group": "A",
             "reason": "Replaces find-index patterns with `indexOf`/`lastIndexOf` (not the reverse); generated branches require supported native methods or an actually supplied polyfill",
-            "evidence": ["ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"]
+            "evidence": [
+                "ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"
+            ]
         },
         {
             "rule": "prefer-array-iterable-methods",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "prefer-array-last-methods",
@@ -1420,7 +1786,9 @@
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "prefer-array-some",
@@ -1428,7 +1796,9 @@
             "change": "baseline",
             "group": "A",
             "reason": "Pushes `Array#some` — missing",
-            "evidence": ["ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"]
+            "evidence": [
+                "ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"
+            ]
         },
         {
             "rule": "prefer-at",
@@ -1436,56 +1806,72 @@
             "change": "baseline",
             "group": "A",
             "reason": "Pushes `.at()` — missing",
-            "evidence": ["ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"]
+            "evidence": [
+                "ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"
+            ]
         },
         {
             "rule": "prefer-await",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "prefer-bigint-literals",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "prefer-blob-reading-methods",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "prefer-block-statement-over-iife",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "prefer-boolean-return",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "prefer-class-fields",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "prefer-classlist-toggle",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "prefer-code-point",
@@ -1493,21 +1879,27 @@
             "change": "baseline",
             "group": "A",
             "reason": "Editor suggestions introduce `codePointAt/fromCodePoint`; not automatic fixes, and method availability is still required",
-            "evidence": ["ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"]
+            "evidence": [
+                "ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"
+            ]
         },
         {
             "rule": "prefer-combined-guards",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "prefer-continue",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "prefer-date-now",
@@ -1515,7 +1907,9 @@
             "change": "baseline",
             "group": "A",
             "reason": "Replaces numeric timestamp expressions with `Date.now()`, which returns a Date object in recorded SSJS rather than the expected number",
-            "evidence": ["ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"]
+            "evidence": [
+                "ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"
+            ]
         },
         {
             "rule": "prefer-default-parameters",
@@ -1533,63 +1927,81 @@
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "prefer-dom-node-append",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "prefer-dom-node-html-methods",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "prefer-dom-node-remove",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "prefer-dom-node-replace-children",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "prefer-dom-node-text-content",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "prefer-early-return",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "prefer-else-if",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "prefer-event-target",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "prefer-export-from",
@@ -1597,21 +2009,27 @@
             "change": "baseline",
             "group": "B",
             "reason": "Pushes `export … from` — ES modules",
-            "evidence": ["Engine limitations: https://ssjs.guide/engine-limitations/"]
+            "evidence": [
+                "Engine limitations: https://ssjs.guide/engine-limitations/"
+            ]
         },
         {
             "rule": "prefer-flat-math-min-max",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "prefer-get-or-insert-computed",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "prefer-global-number-constants",
@@ -1628,7 +2046,9 @@
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "prefer-group-by",
@@ -1646,21 +2066,27 @@
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "prefer-hoisting-branch-code",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "prefer-https",
             "verdict": "off",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"],
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ],
             "laterFinding": "Re-audit 2026-11-29 (unicorn 80 audit): same autofix in 76; it was classified active. Confirmed by a live probe on 2026-11-29 (see the 80.0.0 row).",
             "originalVerdict": "active",
             "group": "A"
@@ -1670,7 +2096,9 @@
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "prefer-includes",
@@ -1678,7 +2106,9 @@
             "change": "baseline",
             "group": "A",
             "reason": "Pushes `Array/String#includes()` — missing in SSJS",
-            "evidence": ["ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"]
+            "evidence": [
+                "ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"
+            ]
         },
         {
             "rule": "prefer-includes-over-repeated-comparisons",
@@ -1696,7 +2126,9 @@
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "prefer-iterator-helpers",
@@ -1704,21 +2136,27 @@
             "change": "baseline",
             "group": "A",
             "reason": "Pushes the iterator-helper protocol — unsupported",
-            "evidence": ["Engine limitations: https://ssjs.guide/engine-limitations/"]
+            "evidence": [
+                "Engine limitations: https://ssjs.guide/engine-limitations/"
+            ]
         },
         {
             "rule": "prefer-iterator-to-array",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "prefer-iterator-to-array-at-end",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "prefer-iterator-zip",
@@ -1733,24 +2171,35 @@
         },
         {
             "rule": "prefer-keyboard-event-key",
-            "verdict": "active",
+            "verdict": "off",
             "change": "baseline",
-            "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "reason": "In 76, its autofix turns key codes of control characters into `key` comparisons written as ES2015 `\\u{…}` escapes, e.g. `e.keyCode === 127` → `e.key === '\\u{7f}'`. The engine cannot parse them. 80 does not write them.",
+            "evidence": [
+                "harness: `keyCode`/`which`/`charCode` 0–255 → 63 of 768 76 outputs such as `key === '\\u{0}'` fail ES5 parsing; 80: none",
+                "Engine limitations: https://ssjs.guide/engine-limitations/",
+                "docs/unicorn-compatibility.md Section 3 (76 active list) (basis of the original active verdict, superseded by laterFinding)"
+            ],
+            "group": "B",
+            "laterFinding": "2026-12-02: its fix or suggestion writes ES2015 `\\u{…}` escapes, which the engine cannot parse; it was classified active.",
+            "originalVerdict": "active"
         },
         {
             "rule": "prefer-location-assign",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "prefer-logical-operator-over-ternary",
             "verdict": "off",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"],
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ],
             "laterFinding": "Re-audit 2026-11-29 (unicorn 80 audit): same `??` suggestion in 76; it was classified active, but the output is not ES5.",
             "originalVerdict": "active",
             "group": "B"
@@ -1771,21 +2220,27 @@
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "prefer-math-constants",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "prefer-math-min-max",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "prefer-math-trunc",
@@ -1793,21 +2248,27 @@
             "change": "baseline",
             "group": "A",
             "reason": "Pushes `Math.trunc` — missing",
-            "evidence": ["ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"]
+            "evidence": [
+                "ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"
+            ]
         },
         {
             "rule": "prefer-minimal-ternary",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "prefer-modern-dom-apis",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "prefer-modern-math-apis",
@@ -1815,7 +2276,9 @@
             "change": "baseline",
             "group": "A",
             "reason": "Pushes `Math.log10/log2/hypot` — missing; forbids `Math.log(x)/Math.LN10` and `Math.sqrt(a*a+b*b)` workarounds",
-            "evidence": ["ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"]
+            "evidence": [
+                "ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"
+            ]
         },
         {
             "rule": "prefer-module",
@@ -1823,7 +2286,9 @@
             "change": "baseline",
             "group": "B",
             "reason": "Pushes ES modules — unsupported",
-            "evidence": ["Engine limitations: https://ssjs.guide/engine-limitations/"]
+            "evidence": [
+                "Engine limitations: https://ssjs.guide/engine-limitations/"
+            ]
         },
         {
             "rule": "prefer-native-coercion-functions",
@@ -1831,7 +2296,9 @@
             "change": "baseline",
             "group": "A",
             "reason": "Replacing a wrapper with native coercion changes zero-argument behavior: recorded SSJS `String()` differs from a wrapper called without its parameter",
-            "evidence": ["ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"]
+            "evidence": [
+                "ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"
+            ]
         },
         {
             "rule": "prefer-negative-index",
@@ -1839,7 +2306,9 @@
             "change": "baseline",
             "group": "A",
             "reason": "Pushes `.at()` — missing; forbids the `.length - i` workaround",
-            "evidence": ["ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"]
+            "evidence": [
+                "ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"
+            ]
         },
         {
             "rule": "prefer-node-protocol",
@@ -1847,7 +2316,9 @@
             "change": "baseline",
             "group": "B",
             "reason": "Pushes `node:` imports — no module system",
-            "evidence": ["Engine limitations: https://ssjs.guide/engine-limitations/"]
+            "evidence": [
+                "Engine limitations: https://ssjs.guide/engine-limitations/"
+            ]
         },
         {
             "rule": "prefer-number-coercion",
@@ -1855,7 +2326,9 @@
             "change": "baseline",
             "group": "A",
             "reason": "Number-static patterns unsafe on the ES3 engine",
-            "evidence": ["ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"]
+            "evidence": [
+                "ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"
+            ]
         },
         {
             "rule": "prefer-number-is-safe-integer",
@@ -1863,7 +2336,9 @@
             "change": "baseline",
             "group": "A",
             "reason": "Pushes `Number.isSafeInteger` — missing",
-            "evidence": ["ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"]
+            "evidence": [
+                "ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"
+            ]
         },
         {
             "rule": "prefer-number-properties",
@@ -1871,7 +2346,9 @@
             "change": "baseline",
             "group": "A",
             "reason": "Pushes `Number.parseInt/parseFloat/isNaN/isFinite` statics — missing",
-            "evidence": ["ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"]
+            "evidence": [
+                "ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"
+            ]
         },
         {
             "rule": "prefer-object-define-properties",
@@ -1889,7 +2366,9 @@
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "prefer-object-from-entries",
@@ -1908,7 +2387,9 @@
             "verdict": "off",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"],
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ],
             "laterFinding": "Re-audit 2026-11-29 (unicorn 80 audit): same autofix in 76; it was classified active.",
             "originalVerdict": "active",
             "group": "A"
@@ -1918,7 +2399,9 @@
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "prefer-optional-catch-binding",
@@ -1926,56 +2409,72 @@
             "change": "baseline",
             "group": "B",
             "reason": "Pushes `catch {}` (ES2019) — may not parse on ES3",
-            "evidence": ["Engine limitations: https://ssjs.guide/engine-limitations/"]
+            "evidence": [
+                "Engine limitations: https://ssjs.guide/engine-limitations/"
+            ]
         },
         {
             "rule": "prefer-path2d",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "prefer-private-class-fields",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "prefer-promise-try",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "prefer-promise-with-resolvers",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "prefer-prototype-methods",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "prefer-query-selector",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "prefer-queue-microtask",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "prefer-reflect-apply",
@@ -1983,7 +2482,9 @@
             "change": "baseline",
             "group": "A",
             "reason": "Pushes `Reflect.apply` — `Reflect` missing",
-            "evidence": ["ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"]
+            "evidence": [
+                "ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"
+            ]
         },
         {
             "rule": "prefer-regexp-test",
@@ -2001,14 +2502,18 @@
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "prefer-scoped-selector",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "prefer-set-has",
@@ -2016,7 +2521,9 @@
             "change": "baseline",
             "group": "A",
             "reason": "Pushes `Set` — ES6, unsupported",
-            "evidence": ["Engine limitations: https://ssjs.guide/engine-limitations/"]
+            "evidence": [
+                "Engine limitations: https://ssjs.guide/engine-limitations/"
+            ]
         },
         {
             "rule": "prefer-set-methods",
@@ -2024,7 +2531,9 @@
             "change": "baseline",
             "group": "A",
             "reason": "Pushes `Set` methods — ES2024, unsupported",
-            "evidence": ["Engine limitations: https://ssjs.guide/engine-limitations/"]
+            "evidence": [
+                "Engine limitations: https://ssjs.guide/engine-limitations/"
+            ]
         },
         {
             "rule": "prefer-set-size",
@@ -2032,21 +2541,27 @@
             "change": "baseline",
             "group": "A",
             "reason": "Pushes `Set` — ES6, unsupported",
-            "evidence": ["Engine limitations: https://ssjs.guide/engine-limitations/"]
+            "evidence": [
+                "Engine limitations: https://ssjs.guide/engine-limitations/"
+            ]
         },
         {
             "rule": "prefer-simple-condition-first",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "prefer-simple-sort-comparator",
             "verdict": "off",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"],
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ],
             "laterFinding": "Re-audit 2026-11-29 (unicorn 80 audit): same arrow suggestion in 76; it was classified active.",
             "originalVerdict": "active",
             "group": "B"
@@ -2056,35 +2571,45 @@
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "prefer-single-array-predicate",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "prefer-single-call",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "prefer-single-object-destructuring",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "prefer-single-replace",
             "verdict": "off",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"],
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ],
             "laterFinding": "Re-audit 2026-11-29 (unicorn 80 audit): same replaceAll autofix in 76; it was classified active.",
             "originalVerdict": "active",
             "group": "A"
@@ -2094,14 +2619,18 @@
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "prefer-split-limit",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "prefer-spread",
@@ -2109,7 +2638,9 @@
             "change": "baseline",
             "group": "A",
             "reason": "Pushes spread `...` — ES6 syntax, throws on ES3",
-            "evidence": ["Engine limitations: https://ssjs.guide/engine-limitations/"]
+            "evidence": [
+                "Engine limitations: https://ssjs.guide/engine-limitations/"
+            ]
         },
         {
             "rule": "prefer-string-match-all",
@@ -2128,7 +2659,9 @@
             "change": "baseline",
             "group": "A",
             "reason": "Pushes `padStart/padEnd` — missing",
-            "evidence": ["ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"]
+            "evidence": [
+                "ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"
+            ]
         },
         {
             "rule": "prefer-string-raw",
@@ -2136,7 +2669,9 @@
             "change": "baseline",
             "group": "A",
             "reason": "Pushes `String.raw` tag — missing",
-            "evidence": ["ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"]
+            "evidence": [
+                "ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"
+            ]
         },
         {
             "rule": "prefer-string-repeat",
@@ -2144,7 +2679,9 @@
             "change": "baseline",
             "group": "A",
             "reason": "Pushes `String#repeat` — missing",
-            "evidence": ["ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"]
+            "evidence": [
+                "ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"
+            ]
         },
         {
             "rule": "prefer-string-replace-all",
@@ -2176,7 +2713,9 @@
             "change": "baseline",
             "group": "A",
             "reason": "Pushes `String#startsWith/endsWith` — missing",
-            "evidence": ["ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"]
+            "evidence": [
+                "ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"
+            ]
         },
         {
             "rule": "prefer-string-trim-start-end",
@@ -2184,7 +2723,9 @@
             "change": "baseline",
             "group": "A",
             "reason": "Pushes `trimStart/trimEnd` — missing",
-            "evidence": ["ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"]
+            "evidence": [
+                "ECMAScript built-ins: https://ssjs.guide/ecmascript-builtins/"
+            ]
         },
         {
             "rule": "prefer-structured-clone",
@@ -2202,7 +2743,9 @@
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "prefer-temporal-conversion",
@@ -2220,21 +2763,27 @@
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "prefer-then-catch",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "prefer-toggle-attribute",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "prefer-top-level-await",
@@ -2242,35 +2791,45 @@
             "change": "baseline",
             "group": "B",
             "reason": "Pushes top-level `await` — async unsupported",
-            "evidence": ["Engine limitations: https://ssjs.guide/engine-limitations/"]
+            "evidence": [
+                "Engine limitations: https://ssjs.guide/engine-limitations/"
+            ]
         },
         {
             "rule": "prefer-type-error",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "prefer-type-literal-last",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "prefer-unary-minus",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "prefer-unicode-code-point-escapes",
             "verdict": "off",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"],
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ],
             "laterFinding": "Re-audit 2026-11-29 (unicorn 80 audit): same autofix in 76; it was classified active, but the output is not ES5.",
             "originalVerdict": "active",
             "group": "B"
@@ -2280,21 +2839,27 @@
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "prefer-url-href",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "prefer-url-search-parameters",
             "verdict": "off",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"],
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ],
             "laterFinding": "Re-audit 2026-11-29 (unicorn 80 audit): 76 already suggested URLSearchParams for the same pattern; it was classified active. Confirmed by a live probe on 2026-11-29 (see the 80.0.0 row).",
             "originalVerdict": "active",
             "group": "A"
@@ -2304,14 +2869,18 @@
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "relative-url-style",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "require-array-join-separator",
@@ -2329,91 +2898,589 @@
             "change": "baseline",
             "group": "B",
             "reason": "Both numeric and string comparator suggestions introduce arrow functions even under ES5 parsing",
-            "evidence": ["Engine limitations: https://ssjs.guide/engine-limitations/"]
+            "evidence": [
+                "Engine limitations: https://ssjs.guide/engine-limitations/"
+            ]
         },
         {
             "rule": "require-css-escape",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "require-module-attributes",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "require-module-specifiers",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "require-number-to-fixed-digits-argument",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "require-passive-events",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "require-proxy-trap-boolean-return",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "single-line-block-comment-style",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "switch-case-braces",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "switch-case-break-position",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "template-indent",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "text-encoding-identifier-case",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
         },
         {
             "rule": "throw-new-error",
             "verdict": "active",
             "change": "baseline",
             "reason": "Active under the 76 policy: no ES5-reachable fix, suggestion or diagnostic was found that leads to code SSJS cannot run.",
-            "evidence": ["docs/unicorn-compatibility.md Section 3 (76 active list)"]
+            "evidence": [
+                "docs/unicorn-compatibility.md Section 3 (76 active list)"
+            ]
+        },
+        {
+            "rule": "comment-content",
+            "recommended": false,
+            "verdict": "active",
+            "change": "baseline",
+            "reason": "Only rewrites comment text. The replacement text comes from its defaults or your own options.",
+            "evidence": [
+                "rule source review of 76.0.0, options included (2026-12-01)",
+                "targeted ES5 snippets run against 76 and 80 (2026-12-01)"
+            ]
+        },
+        {
+            "rule": "consistent-arrow-return-style",
+            "recommended": false,
+            "verdict": "active",
+            "change": "baseline",
+            "reason": "Inert on ES5 code: it only checks arrow functions.",
+            "evidence": [
+                "rule source review of 76.0.0, options included (2026-12-01)",
+                "targeted ES5 snippets run against 76 and 80 (2026-12-01)"
+            ]
+        },
+        {
+            "rule": "consistent-destructuring",
+            "recommended": false,
+            "verdict": "active",
+            "change": "baseline",
+            "reason": "Inert on ES5 code: it only acts when the object was already destructured.",
+            "evidence": [
+                "rule source review of 76.0.0, options included (2026-12-01)",
+                "targeted ES5 snippets run against 76 and 80 (2026-12-01)"
+            ]
+        },
+        {
+            "rule": "consistent-function-style",
+            "recommended": false,
+            "verdict": "off",
+            "change": "baseline",
+            "group": "B",
+            "reason": "Reports nothing by default. With an option such as `{callbacks: \"arrow-function\"}` it suggests `(x) => {…}` for an ES5 callback, and the `arrow-function` and `method` styles ask for syntax the engine cannot parse.",
+            "evidence": [
+                "harness: `items.forEach(function (x) { use(x); })` → suggestion `items.forEach((x) => { use(x); })` fails ES5 parsing (76 and 80)",
+                "Engine limitations: https://ssjs.guide/engine-limitations/",
+                "rule source review of 76.0.0, options included (2026-12-01)"
+            ]
+        },
+        {
+            "rule": "custom-error-definition",
+            "recommended": false,
+            "verdict": "active",
+            "change": "baseline",
+            "reason": "Inert on ES5 code: it only checks classes.",
+            "evidence": [
+                "rule source review of 76.0.0, options included (2026-12-01)",
+                "targeted ES5 snippets run against 76 and 80 (2026-12-01)"
+            ]
+        },
+        {
+            "rule": "id-match",
+            "recommended": false,
+            "verdict": "active",
+            "change": "baseline",
+            "reason": "Report-only check of identifier names against your own pattern.",
+            "evidence": [
+                "rule source review of 76.0.0, options included (2026-12-01)",
+                "targeted ES5 snippets run against 76 and 80 (2026-12-01)"
+            ]
+        },
+        {
+            "rule": "iteration-fallback-style",
+            "recommended": false,
+            "verdict": "active",
+            "change": "baseline",
+            "reason": "On ES5 code it only reports `for…in` loops. Both styles, an `if` guard and an `|| {}` fallback, are ES3. Its documentation pairs truthiness guards with `||` and `source != null` guards with `??`; `??` is ES2020, so use `||` or an `if` guard. Its autofix is limited to `for…of`, which ES5 code cannot contain.",
+            "evidence": [
+                "rule source review of 76.0.0, options included (2026-12-01)",
+                "targeted ES5 snippets run against 76 and 80 (2026-12-01)"
+            ]
+        },
+        {
+            "rule": "no-array-front-mutation",
+            "recommended": false,
+            "verdict": "active",
+            "change": "baseline",
+            "reason": "Report-only. `shift()` and `unshift()` work in SSJS, and an index cursor, one of the documented alternatives, is ES3. The documentation also shows `for…of` and an imported queue, which SSJS cannot run; the rule never writes them.",
+            "evidence": [
+                "rule source review of 76.0.0, options included (2026-12-01)",
+                "targeted ES5 snippets run against 76 and 80 (2026-12-01)"
+            ]
+        },
+        {
+            "rule": "no-asterisk-prefix-in-documentation-comments",
+            "recommended": false,
+            "verdict": "active",
+            "change": "baseline",
+            "reason": "Only changes whitespace and asterisks inside documentation comments.",
+            "evidence": [
+                "rule source review of 76.0.0, options included (2026-12-01)",
+                "targeted ES5 snippets run against 76 and 80 (2026-12-01)"
+            ]
+        },
+        {
+            "rule": "no-barrel-files",
+            "recommended": false,
+            "verdict": "active",
+            "change": "baseline",
+            "reason": "Inert on ES5 code: it only checks ES module exports.",
+            "evidence": [
+                "rule source review of 76.0.0, options included (2026-12-01)",
+                "targeted ES5 snippets run against 76 and 80 (2026-12-01)"
+            ]
+        },
+        {
+            "rule": "no-deprecated-css-features",
+            "recommended": false,
+            "verdict": "not-applicable",
+            "change": "baseline",
+            "reason": "Does not support JavaScript in 76.0.0 (languages: css/css). ESLint rejects a config that enables it for a JavaScript file.",
+            "evidence": [
+                "meta.languages of the installed rule (76.0.0)"
+            ]
+        },
+        {
+            "rule": "no-duplicate-css-selectors",
+            "recommended": false,
+            "verdict": "not-applicable",
+            "change": "baseline",
+            "reason": "Does not support JavaScript in 76.0.0 (languages: css/css). ESLint rejects a config that enables it for a JavaScript file.",
+            "evidence": [
+                "meta.languages of the installed rule (76.0.0)"
+            ]
+        },
+        {
+            "rule": "no-duplicate-font-family-names",
+            "recommended": false,
+            "verdict": "not-applicable",
+            "change": "baseline",
+            "reason": "Does not support JavaScript in 76.0.0 (languages: css/css). ESLint rejects a config that enables it for a JavaScript file.",
+            "evidence": [
+                "meta.languages of the installed rule (76.0.0)"
+            ]
+        },
+        {
+            "rule": "no-invalid-file-input-accept",
+            "recommended": false,
+            "verdict": "active",
+            "change": "baseline",
+            "reason": "Inert on ES5 code: in JavaScript it only checks JSX.",
+            "evidence": [
+                "rule source review of 76.0.0, options included (2026-12-01)",
+                "targeted ES5 snippets run against 76 and 80 (2026-12-01)"
+            ]
+        },
+        {
+            "rule": "no-invalid-media-features",
+            "recommended": false,
+            "verdict": "not-applicable",
+            "change": "baseline",
+            "reason": "Does not support JavaScript in 76.0.0 (languages: css/css). ESLint rejects a config that enables it for a JavaScript file.",
+            "evidence": [
+                "meta.languages of the installed rule (76.0.0)"
+            ]
+        },
+        {
+            "rule": "no-keyword-prefix",
+            "recommended": false,
+            "verdict": "active",
+            "change": "baseline",
+            "reason": "Report-only naming check; renaming an identifier is ES3.",
+            "evidence": [
+                "rule source review of 76.0.0, options included (2026-12-01)",
+                "targeted ES5 snippets run against 76 and 80 (2026-12-01)"
+            ]
+        },
+        {
+            "rule": "no-manually-wrapped-comments",
+            "recommended": false,
+            "verdict": "active",
+            "change": "baseline",
+            "reason": "Only joins lines of comments.",
+            "evidence": [
+                "rule source review of 76.0.0, options included (2026-12-01)",
+                "targeted ES5 snippets run against 76 and 80 (2026-12-01)"
+            ]
+        },
+        {
+            "rule": "no-missing-local-resource",
+            "recommended": false,
+            "verdict": "active",
+            "change": "baseline",
+            "reason": "Inert on JavaScript: 76 accepts JavaScript files, but the rule has no JavaScript check.",
+            "evidence": [
+                "rule source review of 76.0.0, options included (2026-12-01)",
+                "targeted ES5 snippets run against 76 and 80 (2026-12-01)"
+            ]
+        },
+        {
+            "rule": "no-nesting-with-mixed-specificity",
+            "recommended": false,
+            "verdict": "not-applicable",
+            "change": "baseline",
+            "reason": "Does not support JavaScript in 76.0.0 (languages: css/css). ESLint rejects a config that enables it for a JavaScript file.",
+            "evidence": [
+                "meta.languages of the installed rule (76.0.0)"
+            ]
+        },
+        {
+            "rule": "no-redundant-nested-style-rules",
+            "recommended": false,
+            "verdict": "not-applicable",
+            "change": "baseline",
+            "reason": "Does not support JavaScript in 76.0.0 (languages: css/css). ESLint rejects a config that enables it for a JavaScript file.",
+            "evidence": [
+                "meta.languages of the installed rule (76.0.0)"
+            ]
+        },
+        {
+            "rule": "no-unknown-css-annotations",
+            "recommended": false,
+            "verdict": "not-applicable",
+            "change": "baseline",
+            "reason": "Does not support JavaScript in 76.0.0 (languages: css/css). ESLint rejects a config that enables it for a JavaScript file.",
+            "evidence": [
+                "meta.languages of the installed rule (76.0.0)"
+            ]
+        },
+        {
+            "rule": "no-unknown-pseudo-selectors",
+            "recommended": false,
+            "verdict": "not-applicable",
+            "change": "baseline",
+            "reason": "Does not support JavaScript in 76.0.0 (languages: css/css). ESLint rejects a config that enables it for a JavaScript file.",
+            "evidence": [
+                "meta.languages of the installed rule (76.0.0)"
+            ]
+        },
+        {
+            "rule": "no-unreadable-new-expression",
+            "recommended": false,
+            "verdict": "active",
+            "change": "baseline",
+            "reason": "Report-only. Splitting the expression into separate statements is ES3.",
+            "evidence": [
+                "rule source review of 76.0.0, options included (2026-12-01)",
+                "targeted ES5 snippets run against 76 and 80 (2026-12-01)"
+            ]
+        },
+        {
+            "rule": "no-unsafe-dom-html",
+            "recommended": false,
+            "verdict": "active",
+            "change": "baseline",
+            "reason": "Report-only check of browser DOM calls such as `innerHTML` and never writes code. As with the other DOM rules, it has nothing useful to check in SSJS; its advice, such as `setHTML()`, is for browsers.",
+            "evidence": [
+                "rule source review of 76.0.0, options included (2026-12-01)",
+                "targeted ES5 snippets run against 76 and 80 (2026-12-01)"
+            ]
+        },
+        {
+            "rule": "no-unscoped-css-nesting-selector",
+            "recommended": false,
+            "verdict": "not-applicable",
+            "change": "baseline",
+            "reason": "Does not support JavaScript in 76.0.0 (languages: css/css). ESLint rejects a config that enables it for a JavaScript file.",
+            "evidence": [
+                "meta.languages of the installed rule (76.0.0)"
+            ]
+        },
+        {
+            "rule": "no-unused-properties",
+            "recommended": false,
+            "verdict": "active",
+            "change": "baseline",
+            "reason": "Report-only. Removing an unused property adds no new syntax or built-in.",
+            "evidence": [
+                "rule source review of 76.0.0, options included (2026-12-01)",
+                "targeted ES5 snippets run against 76 and 80 (2026-12-01)"
+            ]
+        },
+        {
+            "rule": "prefer-dispose",
+            "recommended": false,
+            "verdict": "active",
+            "change": "baseline",
+            "reason": "Inert on ES5 code: it only acts on resources declared with `const` or `let`.",
+            "evidence": [
+                "rule source review of 76.0.0, options included (2026-12-01)",
+                "targeted ES5 snippets run against 76 and 80 (2026-12-01)"
+            ]
+        },
+        {
+            "rule": "prefer-error-is-error",
+            "recommended": false,
+            "verdict": "off",
+            "change": "baseline",
+            "group": "A",
+            "reason": "Autofix turns `x instanceof Error` and the `Object.prototype.toString` check into `Error.isError(x)`, which does not exist in SSJS.",
+            "evidence": [
+                "live probe 2026-12-01, MCDEV_Training_QA CloudPage (before Core loading and Core 1.1.5): `Error.isError(error)` throws \"Object expected: isError\"; the replaced check runs",
+                "unicorn probe database audit/unicorn/probes (samples of this rule, evidence unicorn-probes-20261201)",
+                "rule source review of 76.0.0, options included (2026-12-01)",
+                "targeted ES5 snippets run against 76 and 80 (2026-12-01)"
+            ]
+        },
+        {
+            "rule": "prefer-explicit-viewport-units",
+            "recommended": false,
+            "verdict": "not-applicable",
+            "change": "baseline",
+            "reason": "Does not support JavaScript in 76.0.0 (languages: css/css). ESLint rejects a config that enables it for a JavaScript file.",
+            "evidence": [
+                "meta.languages of the installed rule (76.0.0)"
+            ]
+        },
+        {
+            "rule": "prefer-import-meta-properties",
+            "recommended": false,
+            "verdict": "active",
+            "change": "baseline",
+            "reason": "Inert on ES5 code: it only checks code that uses `import.meta`.",
+            "evidence": [
+                "rule source review of 76.0.0, options included (2026-12-01)",
+                "targeted ES5 snippets run against 76 and 80 (2026-12-01)"
+            ]
+        },
+        {
+            "rule": "prefer-iterator-concat",
+            "recommended": false,
+            "verdict": "active",
+            "change": "baseline",
+            "reason": "Inert on ES5 code: it only checks arrays built from spread elements.",
+            "evidence": [
+                "rule source review of 76.0.0, options included (2026-12-01)",
+                "targeted ES5 snippets run against 76 and 80 (2026-12-01)"
+            ]
+        },
+        {
+            "rule": "prefer-json-import",
+            "recommended": false,
+            "verdict": "active",
+            "change": "baseline",
+            "reason": "Inert on ES5 code: it only runs on ES modules, and SSJS is linted as a script.",
+            "evidence": [
+                "rule source review of 76.0.0, options included (2026-12-01)",
+                "targeted ES5 snippets run against 76 and 80 (2026-12-01)"
+            ]
+        },
+        {
+            "rule": "prefer-media-feature-range-syntax",
+            "recommended": false,
+            "verdict": "not-applicable",
+            "change": "baseline",
+            "reason": "Does not support JavaScript in 76.0.0 (languages: css/css). ESLint rejects a config that enables it for a JavaScript file.",
+            "evidence": [
+                "meta.languages of the installed rule (76.0.0)"
+            ]
+        },
+        {
+            "rule": "prefer-regexp-escape",
+            "recommended": false,
+            "verdict": "off",
+            "change": "baseline",
+            "group": "A",
+            "reason": "Replaces a hand-written regular expression escape with `RegExp.escape(string)`, which does not exist in SSJS.",
+            "evidence": [
+                "live probe 2026-12-01, MCDEV_Training_QA CloudPage (before Core loading and Core 1.1.5): `RegExp.escape(string)` throws \"Object expected: escape\"; the replaced code runs",
+                "unicorn probe database audit/unicorn/probes (samples of this rule, evidence unicorn-probes-20261201)",
+                "rule source review of 76.0.0, options included (2026-12-01)",
+                "targeted ES5 snippets run against 76 and 80 (2026-12-01)"
+            ]
+        },
+        {
+            "rule": "prefer-short-arrow-method",
+            "recommended": false,
+            "verdict": "active",
+            "change": "baseline",
+            "reason": "Inert on ES5 code: it only checks shorthand methods.",
+            "evidence": [
+                "rule source review of 76.0.0, options included (2026-12-01)",
+                "targeted ES5 snippets run against 76 and 80 (2026-12-01)"
+            ]
+        },
+        {
+            "rule": "prefer-temporal",
+            "recommended": false,
+            "verdict": "off",
+            "change": "baseline",
+            "group": "A",
+            "reason": "Suggests `Temporal.Now.*` for `new Date()`, autofixes `Date.now()` when `checkDateNow` is set, and asks for Temporal in place of other `Date` calls. `Temporal` does not exist in SSJS.",
+            "evidence": [
+                "live probe 2026-12-01, MCDEV_Training_QA CloudPage (before Core loading and Core 1.1.5): `Temporal.Now.instant()`, `.zonedDateTimeISO()` and `.plainDateTimeISO()` all throw; `new Date()` runs",
+                "unicorn probe database audit/unicorn/probes (samples of this rule, evidence unicorn-probes-20261201)",
+                "rule source review of 76.0.0, options included (2026-12-01)",
+                "targeted ES5 snippets run against 76 and 80 (2026-12-01)"
+            ]
+        },
+        {
+            "rule": "prefer-uint8array-base64",
+            "recommended": false,
+            "verdict": "off",
+            "change": "baseline",
+            "group": "A",
+            "reason": "Fixes and suggestions use `Uint8Array.fromBase64()` and `toBase64()`, which do not exist in SSJS.",
+            "evidence": [
+                "live probe 2026-12-01, MCDEV_Training_QA CloudPage (before Core loading and Core 1.1.5): `Uint8Array.fromBase64(base64)` throws \"Object expected: fromBase64\"",
+                "unicorn probe database audit/unicorn/probes (samples of this rule, evidence unicorn-probes-20261201)",
+                "rule source review of 76.0.0, options included (2026-12-01)",
+                "targeted ES5 snippets run against 76 and 80 (2026-12-01)"
+            ]
+        },
+        {
+            "rule": "prefer-uint8array-hex",
+            "recommended": false,
+            "verdict": "off",
+            "change": "baseline",
+            "group": "A",
+            "reason": "Fixes and suggestions use `Uint8Array.fromHex()` and `toHex()`, which do not exist in SSJS. The probe of `buffer.toHex()` ran only because its generated fixture supplies `toHex`.",
+            "evidence": [
+                "live probe 2026-12-01, MCDEV_Training_QA CloudPage (before Core loading and Core 1.1.5): `Uint8Array.fromHex(text)` throws \"Object expected: fromHex\"",
+                "unicorn probe database audit/unicorn/probes (samples of this rule, evidence unicorn-probes-20261201)",
+                "rule source review of 76.0.0, options included (2026-12-01)",
+                "targeted ES5 snippets run against 76 and 80 (2026-12-01)"
+            ]
+        },
+        {
+            "rule": "require-frontmatter-fields",
+            "recommended": false,
+            "verdict": "active",
+            "change": "baseline",
+            "reason": "Inert on ES5 code: it accepts JavaScript files in 76 but only checks YAML frontmatter. It does not support JavaScript in 80, so it stays off in `unicornSsjs()`.",
+            "evidence": [
+                "rule source review of 76.0.0, options included (2026-12-01)",
+                "targeted ES5 snippets run against 76 and 80 (2026-12-01)"
+            ]
+        },
+        {
+            "rule": "require-post-message-target-origin",
+            "recommended": false,
+            "verdict": "off",
+            "change": "baseline",
+            "group": "A",
+            "reason": "For any one-argument `x.postMessage(data)` call it suggests adding `self.location.origin`, `x.location.origin` or `\"*\"`. SSJS has no browser `self` or `window`, and the method is not the browser one, so the extra argument changes its call. The probe samples ran only because their fixtures supply those objects.",
+            "evidence": [
+                "harness: `w.postMessage(1)` → suggestions `w.postMessage(1, w.location.origin)` and `w.postMessage(1, self.location.origin)` (76 and 80)",
+                "unicorn probe database audit/unicorn/probes (samples of this rule, evidence unicorn-probes-20261201)",
+                "rule source review of 76.0.0, options included (2026-12-01)"
+            ]
+        },
+        {
+            "rule": "string-content",
+            "recommended": false,
+            "verdict": "off",
+            "change": "baseline",
+            "group": "B",
+            "reason": "Reports nothing without options. With `patterns`, its fix or suggestion rewrites the whole string literal and writes control characters (other than short escapes such as `\\n`), DEL, U+2028/U+2029 and lone surrogates as ES2015 `\\u{…}` escapes, even when the replacement text is plain. The engine cannot parse them.",
+            "evidence": [
+                "harness with `{patterns: {foo: \"bar\"}}`: `\"foo\\x1b[0m\"` → `\"bar\\u{1b}[0m\"` and `\"foo\\u2028\"` → `\"bar\\u{2028}\"` fail ES5 parsing; so does the `fix: false` suggestion `\"foo\\u0000\"` → `\"bar\\u{0}\"` (76 and 80)",
+                "Engine limitations: https://ssjs.guide/engine-limitations/",
+                "rule source review of 76.0.0, options included (2026-12-01)"
+            ]
+        },
+        {
+            "rule": "try-complexity",
+            "recommended": false,
+            "verdict": "active",
+            "change": "baseline",
+            "reason": "Report-only limit on decisions inside a `try` block. Moving code out of the block adds no new syntax or built-in.",
+            "evidence": [
+                "rule source review of 76.0.0, options included (2026-12-01)",
+                "targeted ES5 snippets run against 76 and 80 (2026-12-01)"
+            ]
         }
     ]
 }

@@ -394,7 +394,7 @@ function standaloneHandlebarsConfigs(configName) {
 // ── Optional eslint-plugin-unicorn override for SSJS ──────────────────────────
 
 /**
- * The 83 `eslint-plugin-unicorn` recommended rules (audited against unicorn
+ * The 88 `eslint-plugin-unicorn` recommended rules (audited against unicorn
  * v76.0.0 and v80.0.0; the list is the union of both audits) that are
  * incompatible with the SFMC SSJS (JINT / ES3-ES5) engine — they either
  * fix/suggest code using a missing built-in, change recorded runtime semantics,
@@ -522,26 +522,35 @@ const unicornSsjsOffRules = {
     'unicorn/no-array-callback-reference': 'off',
     'unicorn/no-boolean-sort-comparator': 'off',
     'unicorn/prefer-simple-sort-comparator': 'off',
+    // Later finding (2026-12-02): these write control characters, DEL and U+2028/U+2029
+    // in string literals as ES2015 \u{…} escapes. prefer-keyboard-event-key only in 76.
+    'unicorn/no-useless-concat': 'off',
+    'unicorn/better-dom-traversing': 'off',
+    'unicorn/no-invalid-dom-token': 'off',
+    'unicorn/no-invalid-style-set-property': 'off',
+    'unicorn/prefer-keyboard-event-key': 'off',
 };
 
 /**
- * Every `eslint-plugin-unicorn` rule the newest audit marked safe for SSJS
- * (verdict `active` there and not in `unicornSsjsOffRules`). A rule only an
- * older audit covered stays off: the newest version was not checked for it.
+ * Every `eslint-plugin-unicorn` rule, recommended or not, that the newest audit
+ * marked safe for SSJS (verdict `active` there and not `off` in any supported
+ * audit). A rule that only an older audit marked safe stays off.
  * `unicornSsjs()` leaves these to the user's own
  * unicorn config and turns every other unicorn rule off for SSJS, so renamed,
  * new or unaudited rules stay off until an audit adds them here.
  * tests/unicorn-function.test.js keeps this list equal to audit/unicorn/.
  */
 const unicornSsjsActiveRules = new Set([
-    'better-dom-traversing',
     'catch-error-name',
     'class-reference-in-static-methods',
+    'comment-content',
+    'consistent-arrow-return-style',
     'consistent-assert',
     'consistent-boolean-name',
     'consistent-class-member-order',
     'consistent-compound-words',
     'consistent-conditional-object-spread',
+    'consistent-destructuring',
     'consistent-empty-array-spread',
     'consistent-existence-index-check',
     'consistent-export-decorator-position',
@@ -550,6 +559,7 @@ const unicornSsjsActiveRules = new Set([
     'consistent-optional-chaining',
     'consistent-template-literal-escape',
     'consistent-tuple-labels',
+    'custom-error-definition',
     'default-export-style',
     'empty-brace-spaces',
     'error-message',
@@ -558,8 +568,10 @@ const unicornSsjsActiveRules = new Set([
     'explicit-length-check',
     'explicit-timer-delay',
     'filename-case',
+    'id-match',
     'import-style',
     'isolated-functions',
+    'iteration-fallback-style',
     'max-nested-calls',
     'name-replacements',
     'new-for-builtins',
@@ -569,11 +581,14 @@ const unicornSsjsActiveRules = new Set([
     'no-array-concat-in-loop',
     'no-array-fill-with-reference-type',
     'no-array-from-fill',
+    'no-array-front-mutation',
     'no-array-reduce',
     'no-asterisk-prefix-in-documentation-comments',
     'no-async-iterator-callback',
+    'no-async-promise-finally',
     'no-await-expression-member',
     'no-await-in-promise-methods',
+    'no-barrel-files',
     'no-blob-to-file',
     'no-break-in-nested-loop',
     'no-canvas-to-image',
@@ -602,25 +617,27 @@ const unicornSsjsActiveRules = new Set([
     'no-invalid-argument-count',
     'no-invalid-boolean-attribute-value',
     'no-invalid-character-comparison',
-    'no-invalid-dom-token',
     'no-invalid-fetch-options',
+    'no-invalid-file-input-accept',
     'no-invalid-integrity',
     'no-invalid-intl-options',
     'no-invalid-property-descriptor',
     'no-invalid-remove-event-listener',
     'no-invalid-response-options',
-    'no-invalid-style-set-property',
     'no-invalid-temporal-arithmetic',
     'no-invalid-url-protocol-comparison',
     'no-invalid-well-known-symbol-methods',
+    'no-keyword-prefix',
     'no-late-current-target-access',
     'no-late-event-control',
     'no-leading-empty-lines',
     'no-lonely-if',
     'no-loop-iterable-mutation',
     'no-magic-array-flat-depth',
+    'no-manually-wrapped-comments',
     'no-mismatched-map-key',
     'no-misrefactored-assignment',
+    'no-missing-local-resource',
     'no-multiple-promise-resolver-calls',
     'no-named-default',
     'no-negated-array-predicate',
@@ -637,6 +654,7 @@ const unicornSsjsActiveRules = new Set([
     'no-optional-chaining-on-undeclared-variable',
     'no-prevent-default-in-passive-listener',
     'no-process-exit',
+    'no-repeated-call-wrappers',
     'no-return-array-push',
     'no-selector-as-dom-name',
     'no-shorthand-property-overrides',
@@ -656,6 +674,7 @@ const unicornSsjsActiveRules = new Set([
     'no-unnecessary-array-flat-map',
     'no-unnecessary-await',
     'no-unnecessary-boolean-comparison',
+    'no-unnecessary-default-arguments',
     'no-unnecessary-fetch-options',
     'no-unnecessary-global-this',
     'no-unnecessary-nested-ternary',
@@ -666,8 +685,10 @@ const unicornSsjsActiveRules = new Set([
     'no-unreadable-array-destructuring',
     'no-unreadable-for-of-expression',
     'no-unreadable-iife',
+    'no-unreadable-new-expression',
     'no-unreadable-object-destructuring',
     'no-unsafe-buffer-conversion',
+    'no-unsafe-dom-html',
     'no-unsafe-json-serialization',
     'no-unsafe-promise-all-settled-values',
     'no-unsafe-property-key',
@@ -675,11 +696,11 @@ const unicornSsjsActiveRules = new Set([
     'no-unsafe-string-replacement',
     'no-unused-builtin-method-return',
     'no-unused-iterator-helper',
+    'no-unused-properties',
     'no-url-in-search-params',
     'no-useless-boolean-cast',
     'no-useless-collection-argument',
     'no-useless-compound-assignment',
-    'no-useless-concat',
     'no-useless-continue',
     'no-useless-delete-check',
     'no-useless-else',
@@ -719,6 +740,7 @@ const unicornSsjsActiveRules = new Set([
     'prefer-combined-guards',
     'prefer-continue',
     'prefer-direct-iteration',
+    'prefer-dispose',
     'prefer-dom-node-append',
     'prefer-dom-node-html-methods',
     'prefer-dom-node-remove',
@@ -734,10 +756,12 @@ const unicornSsjsActiveRules = new Set([
     'prefer-has-check',
     'prefer-hoisting-branch-code',
     'prefer-identifier-import-export-specifiers',
+    'prefer-import-meta-properties',
     'prefer-iterable-in-constructor',
+    'prefer-iterator-concat',
     'prefer-iterator-to-array',
     'prefer-iterator-to-array-at-end',
-    'prefer-keyboard-event-key',
+    'prefer-json-import',
     'prefer-location-assign',
     'prefer-math-abs',
     'prefer-math-constants',
@@ -757,6 +781,7 @@ const unicornSsjsActiveRules = new Set([
     'prefer-queue-microtask',
     'prefer-response-static-json',
     'prefer-scoped-selector',
+    'prefer-short-arrow-method',
     'prefer-short-escape-sequences',
     'prefer-simple-condition-first',
     'prefer-simplified-conditions',
@@ -791,6 +816,7 @@ const unicornSsjsActiveRules = new Set([
     'template-indent',
     'text-encoding-identifier-case',
     'throw-new-error',
+    'try-complexity',
 ]);
 
 // ── MSO / Outlook email rule configs (auto-included, no separate plugin load) ──
@@ -1187,7 +1213,7 @@ plugin.configs = {
     // ── Required overrides when eslint-plugin-unicorn covers SSJS ────────────
 
     /**
-     * REQUIRED when unicorn covers standalone `.ssjs` files: turns off the 83
+     * REQUIRED when unicorn covers standalone `.ssjs` files: turns off the 88
      * unicorn recommended rules incompatible with SFMC SSJS. Plain rules object with NO
      * `plugins` key — eslint-plugin-sfmc does not load unicorn. Insert this object
      * AFTER your own unicorn config (which registers the `unicorn` plugin);
@@ -1201,7 +1227,7 @@ plugin.configs = {
     },
 
     /**
-     * REQUIRED when unicorn covers SSJS embedded in HTML: same 83-rule override
+     * REQUIRED when unicorn covers SSJS embedded in HTML: same 88-rule override
      * for virtual `**\/*.html/*.js` files. Insert AFTER your unicorn config.
      * Omit this config if unicorn is not enabled for embedded SSJS.
      */
@@ -1219,8 +1245,9 @@ plugin.configs = {
  *
  *     ...sfmc.unicornSsjs(eslintPluginUnicorn)
  *
- * Every rule of the given unicorn version that no audit marked safe for SSJS
- * is turned off; the audited rules keep whatever your unicorn config sets.
+ * Every rule of the given unicorn version is turned off unless the newest
+ * audit marked it safe for SSJS and no supported audit marked it off; the
+ * rules audited as safe keep whatever your unicorn config sets.
  * Only `'off'` is written, so a rule missing from an older or newer unicorn
  * never causes a "Could not find rule" error.
  *

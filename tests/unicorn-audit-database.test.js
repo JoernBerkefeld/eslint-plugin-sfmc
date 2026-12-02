@@ -2,9 +2,11 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
 import unicorn from 'eslint-plugin-unicorn';
+import { probeLevel } from '../scripts/unicorn-probe/library.mjs';
 import sfmcPlugin from '../src/index.js';
 
-// Per-version audit records: audit/unicorn/<version>.json, one row per recommended rule.
+// Per-version audit records: audit/unicorn/<version>.json, one row per current rule.
+// Rows of rules outside the recommended set have `recommended: false`.
 const directory = new URL('../audit/unicorn/', import.meta.url);
 const audits = readdirSync(directory)
     .filter((name) => name.endsWith('.json'))
@@ -27,6 +29,8 @@ function probeManifest(version) {
     }
 }
 
+const isRecommended = (row) => row.recommended !== false;
+
 function enabledRecommended(plugin) {
     return Object.entries(plugin.configs.recommended.rules)
         .filter(([, level]) => ![0, 'off'].includes(Array.isArray(level) ? level[0] : level))
@@ -39,14 +43,23 @@ describe('Unicorn audit records', () => {
         for (const audit of audits) {
             const names = audit.rules.map((row) => row.rule);
             assert.equal(new Set(names).size, names.length, audit.unicornVersion);
-            assert.equal(audit.recommendedCount, audit.rules.length, audit.unicornVersion);
+            const recommended = audit.rules.filter((row) => isRecommended(row));
+            assert.equal(audit.recommendedCount, recommended.length, audit.unicornVersion);
+            assert.equal(
+                audit.notRecommendedCount,
+                audit.rules.length - recommended.length,
+                audit.unicornVersion,
+            );
             assert.equal(
                 audit.offCount,
-                audit.rules.filter((row) => row.verdict === 'off').length,
+                recommended.filter((row) => row.verdict === 'off').length,
                 audit.unicornVersion,
             );
             for (const row of audit.rules) {
-                assert.ok(['off', 'active'].includes(row.verdict), `${row.rule}: verdict`);
+                const verdicts = isRecommended(row)
+                    ? ['off', 'active']
+                    : ['off', 'active', 'not-applicable'];
+                assert.ok(verdicts.includes(row.verdict), `${row.rule}: verdict`);
                 assert.ok(row.reason && row.evidence.length > 0, `${row.rule}: reason/evidence`);
             }
         }
@@ -60,16 +73,37 @@ describe('Unicorn audit records', () => {
         );
         assert.ok(audit.supported);
         assert.deepEqual(
-            audit.rules.map((row) => row.rule).toSorted((a, b) => a.localeCompare(b)),
+            audit.rules
+                .filter((row) => isRecommended(row))
+                .map((row) => row.rule)
+                .toSorted((a, b) => a.localeCompare(b)),
             enabledRecommended(unicorn),
+        );
+        assert.deepEqual(
+            audit.rules.map((row) => row.rule).toSorted((a, b) => a.localeCompare(b)),
+            Object.keys(unicorn.rules)
+                .filter((name) => !unicorn.rules[name].meta.deprecated)
+                .toSorted((a, b) => a.localeCompare(b)),
         );
     });
 
-    it('the override list is the union of every supported version’s off rows', () => {
+    it('marks exactly the non-recommended rules without JavaScript support as not applicable', () => {
+        const audit = audits.find((entry) => entry.unicornVersion === unicorn.meta.version);
+        for (const row of audit.rules) {
+            if (isRecommended(row)) {
+                continue;
+            }
+            const { languages } = unicorn.rules[row.rule].meta;
+            const supportsJs = languages.includes('js/js') || languages.includes('*');
+            assert.equal(row.verdict === 'not-applicable', !supportsJs, row.rule);
+        }
+    });
+
+    it('the override list is the union of every supported version’s recommended off rows', () => {
         const union = new Set(
             supported.flatMap((audit) =>
                 audit.rules
-                    .filter((row) => row.verdict === 'off')
+                    .filter((row) => isRecommended(row) && row.verdict === 'off')
                     .map((row) => `unicorn/${row.rule}`),
             ),
         );
@@ -121,6 +155,16 @@ describe('Unicorn audit records', () => {
             }
         }
         assert.deepEqual(missing, [], 'samples without a live result — run the probes');
+    });
+
+    it('probes rules unicorn lists as off, so their fixes are recorded', () => {
+        for (const level of [undefined, 0, 'off', ['off', {}]]) {
+            assert.equal(probeLevel(level), 'error');
+        }
+        assert.equal(probeLevel('warn'), 'warn');
+        assert.deepEqual(probeLevel(['error', { a: 1 }]), ['error', { a: 1 }]);
+        const { rules } = probeManifest(unicorn.meta.version);
+        assert.ok(rules['prefer-error-is-error'].fixes.length > 0);
     });
 
     it('every overridden rule exists in at least one supported version', () => {

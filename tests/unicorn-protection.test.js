@@ -287,6 +287,31 @@ const witnesses = [
         output: 'var start = new Date(); var copy = new Date(start);',
         kind: 'fix',
     },
+    // Later finding (2026-12-02): ES2015 \u{…} escapes for control characters.
+    {
+        rule: 'no-useless-concat',
+        code: String.raw`var text = "a" + "b\x1b";`,
+        output: String.raw`var text = 'ab\u{1b}';`,
+        kind: 'fix',
+    },
+    {
+        rule: 'better-dom-traversing',
+        code: String.raw`var el = {}; var found = el.querySelector("a\x1b").querySelector("b\x1b");`,
+        output: String.raw`var el = {}; var found = el.querySelector(":scope a\u{1b} b\u{1b}");`,
+        kind: 'suggestion',
+    },
+    {
+        rule: 'no-invalid-dom-token',
+        code: String.raw`var el = {}; el.classList.add("a\x1b b");`,
+        output: String.raw`var el = {}; el.classList.add('a\u{1b}', 'b');`,
+        kind: 'suggestion',
+    },
+    {
+        rule: 'no-invalid-style-set-property',
+        code: String.raw`var el = {}; el.style.setProperty("color", "red\x1b !important");`,
+        output: String.raw`var el = {}; el.style.setProperty("color", 'red\u{1b}', 'important');`,
+        kind: 'suggestion',
+    },
 ];
 
 /**
