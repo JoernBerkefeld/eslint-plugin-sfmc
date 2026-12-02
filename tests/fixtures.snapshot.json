@@ -197,6 +197,14 @@
       "messageId": "emptyThen"
     }
   ],
+  "testFixture/rules/amp/no-empty-then.html": [
+    {
+      "ruleId": "sfmc/amp-no-empty-then",
+      "severity": 2,
+      "line": 16,
+      "messageId": "emptyThen"
+    }
+  ],
   "testFixture/rules/amp/no-html-comment.amp": [
     {
       "ruleId": "sfmc/amp-no-html-comment",

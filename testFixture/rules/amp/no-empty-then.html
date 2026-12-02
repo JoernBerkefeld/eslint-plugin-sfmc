@@ -1,0 +1,18 @@
+<!-- Rule: sfmc/amp-no-empty-then (HTML context)
+     An IF may stay open at the end of its block; the THEN part is then the
+     HTML up to the block that holds ELSE / ELSEIF / ENDIF. -->
+
+<!-- ACCEPTED: THEN part is HTML between two blocks -->
+%%[ VAR @skip SET @skip = RequestParameter("skip") IF @skip != "1" THEN ]%%
+<p>Hello</p>
+%%[ ENDIF ]%%
+
+<!-- ACCEPTED: THEN part is HTML between script-tag blocks -->
+<script runat="server" language="ampscript">IF @skip == "1" THEN</script>
+<div class="banner">Skipped</div>
+<script runat="server" language="ampscript">ENDIF</script>
+
+<!-- FAIL: THEN directly followed by ELSE in the same block -->
+%%[ IF @skip == "2" THEN ELSE ]%%
+<p>Not two</p>
+%%[ ENDIF ]%%

@@ -54,6 +54,16 @@ This rule has no configuration options.
 ]%%
 ```
 
+The `THEN` part may also be HTML, text, inline output or further blocks between the block that ends with `THEN` and the block that holds `ELSE`, `ELSEIF` or `ENDIF`. That is not flagged:
+
+```html
+%%[ IF @showBanner == "1" THEN ]%%
+<div class="banner">Welcome back</div>
+%%[ ENDIF ]%%
+```
+
+Only whitespace between those two blocks still counts as an empty `THEN`. In HTML files each block is linted on its own, so there an `IF` left open at the end of its block is never flagged.
+
 ## When to Disable
 
 ```js
