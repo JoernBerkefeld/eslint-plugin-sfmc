@@ -7,6 +7,8 @@
  *   2. %%= ... =%% inline expressions → virtual .amp files
  *   3. <script runat="server" language="ampscript"> → virtual .amp files
  *   4. <script runat="server"> (non-ampscript) → virtual .js files
+ *   4b. browser <script> (no runat="server", JavaScript type) → virtual
+ *      browser-script-N.mjs files (browser-module-N.mjs for type="module")
  *   5. {{ ... }} Handlebars expressions and {!$...} bindings → one virtual .hbs
  *      file holding the whole document with AMPscript regions blanked out
  *   6. %%name%% personalization strings directly followed by [ or = → one
@@ -24,13 +26,15 @@
  */
 
 import { matchPersonalizationString } from 'ampscript-parser';
+import { tokenize } from 'espree';
 import { preprocess as msoPreprocess } from 'eslint-plugin-mso-email/processor';
 import { MSO_COMMENT_PATTERN } from 'eslint-plugin-mso-email/comment-pattern';
+import { getScriptRegions } from './script-regions.js';
 
 const AMPSCRIPT_SCRIPT_OPEN_RE =
     /^<script\b(?=[^>]*\brunat\s*=\s*['"]server['"])(?=[^>]*\blanguage\s*=\s*['"]ampscript['"])[^>]*>/i;
 const SSJS_SCRIPT_OPEN_RE =
-    /<script\b(?=[^>]*\brunat\s*=\s*['"]server['"])(?![^>]*\blanguage\s*=\s*['"]ampscript['"])[^>]*>/gi;
+    /<script\b(?=[^>]*(?<![\w-])runat\s*=\s*['"]server['"])(?![^>]*\blanguage\s*=\s*['"]ampscript['"])[^>]*>/gi;
 const SCRIPT_CLOSE_G = /<\/script\s*>/gi;
 
 /**
@@ -40,6 +44,59 @@ const SCRIPT_CLOSE_G = /<\/script\s*>/gi;
  */
 const AMPSCRIPT_SCRIPT_REGION_RE =
     /<script\s[^>]*language\s*=\s*["']ampscript["'][^>]*>[\s\S]*?<\/script>/gi;
+
+/**
+Template output that may sit inside browser JavaScript.
+ */
+const BROWSER_TEMPLATE_RE = /%%\[[\s\S]*?\]%%|%%=[\s\S]*?=%%|\{\{\{?[\s\S]*?\}\}\}?|\{!\$[^}]*\}/g;
+const INCOMPLETE_TEMPLATE_RE = /%%\[|%%=|\{\{|\{!\$/;
+
+/**
+ * Replaces every character except line breaks with a space.
+ *
+ * @param {string} text - Text to blank.
+ * @returns {string} Blanked text of the same length.
+ */
+function blank(text) {
+    return text.replaceAll(/[^\n\r]/g, ' ');
+}
+
+/**
+ * Prepares the body of a browser script for the JavaScript parser. AMPscript,
+ * Handlebars and {!$...} output inside a string, template literal or comment is
+ * blanked (offsets kept). When such output stands in the code itself, or a
+ * delimiter is left open, the generated JavaScript cannot be known and the
+ * script is skipped, as in vscode-sfmc-language.
+ *
+ * @param {string} body - Script body.
+ * @returns {string | undefined} Body to lint, or undefined to skip the script.
+ */
+function projectBrowserScript(body) {
+    const templates = [];
+    const masked = body.replaceAll(BROWSER_TEMPLATE_RE, (match, offset) => {
+        templates.push([offset, offset + match.length]);
+        return blank(match);
+    });
+    if (INCOMPLETE_TEMPLATE_RE.test(masked)) {
+        return;
+    }
+    if (templates.length === 0) {
+        return body;
+    }
+    let tokens;
+    try {
+        tokens = tokenize(masked, { ecmaVersion: 'latest', range: true, comment: true });
+    } catch {
+        return;
+    }
+    const safeRanges = [...tokens, ...(tokens.comments ?? [])]
+        .filter((token) => ['String', 'Template', 'Line', 'Block'].includes(token.type))
+        .map((token) => token.range);
+    const isAllQuoted = templates.every(([start, end]) =>
+        safeRanges.some(([from, to]) => start >= from && end <= to),
+    );
+    return isAllQuoted ? masked : undefined;
+}
 
 function countNewlinesBefore(text, pos) {
     let count = 0;
@@ -242,6 +299,34 @@ export function preprocess(text, filename) {
         });
     }
 
+    // --- Pass 2b: extract browser JavaScript ---
+    // <script> elements without runat="server" whose type is JavaScript. They get
+    // their own virtual extension, so configs for **/*.html/*.js (SSJS) never
+    // reach them. JSON, templates and other non-JavaScript types are left out.
+    let browserCount = 0;
+    for (const region of getScriptRegions(text)) {
+        if (region.kind !== 'browser-classic' && region.kind !== 'browser-module') {
+            continue;
+        }
+        const body = text.slice(region.bodyStart, region.bodyEnd);
+        if (body.trim() === '') {
+            continue;
+        }
+        const projected = projectBrowserScript(body);
+        if (projected === undefined) {
+            continue;
+        }
+        const lineStart = text.lastIndexOf('\n', region.bodyStart - 1) + 1;
+        const padding =
+            '\n'.repeat(countNewlinesBefore(text, region.bodyStart)) +
+            ' '.repeat(region.bodyStart - lineStart);
+        const prefix = region.kind === 'browser-module' ? 'browser-module' : 'browser-script';
+        blocks.push({
+            text: padding + projected,
+            filename: `${filename}/${prefix}-${browserCount++}.mjs`,
+        });
+    }
+
     // --- Pass 3: extract Handlebars (MCN) regions ---
     // Handlebars expressions and {!$...} bindings can appear anywhere in the
     // HTML. The Handlebars parser treats surrounding HTML as content, so we emit
@@ -286,7 +371,7 @@ export function preprocess(text, filename) {
         blocks.push(...msoPreprocess(text, filename));
     }
 
-    return blocks.length === 0 ? [text] : blocks;
+    return blocks;
 }
 
 export function postprocess(messages) {

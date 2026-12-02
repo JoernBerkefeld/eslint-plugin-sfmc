@@ -7,7 +7,7 @@
  */
 
 const SCRIPT_OPEN_RE =
-    /<script\b(?=[^>]*\brunat\s*=\s*['"]server['"])(?![^>]*\blanguage\s*=\s*['"]ampscript['"])[^>]*>/gi;
+    /<script\b(?=[^>]*(?<![\w-])runat\s*=\s*['"]server['"])(?![^>]*\blanguage\s*=\s*['"]ampscript['"])[^>]*>/gi;
 const SCRIPT_CLOSE_RE = /<\/script\s*>/gi;
 
 export function preprocess(text, filename) {
@@ -36,7 +36,7 @@ export function preprocess(text, filename) {
         });
     }
 
-    return blocks.length === 0 ? [text] : blocks;
+    return blocks;
 }
 
 export function postprocess(messages, _filename) {

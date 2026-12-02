@@ -74,13 +74,13 @@ Version **5.3.0** exports 54 SFMC rules. Every rule retains version-pinned docum
 
 ### Marketing Cloud Engagement (default)
 
-| Config                     | Files                        | What it does                                              |
-| -------------------------- | ---------------------------- | --------------------------------------------------------- |
-| `sfmc.configs.ampscript`   | `**/*.ampscript`, `**/*.amp` | AMPscript rules only (recommended severity)               |
-| `sfmc.configs.ssjs`        | `**/*.ssjs`                  | SSJS rules only (recommended severity)                    |
-| `sfmc.configs.recommended` | Both of the above            | All rules at recommended severity for standalone files    |
-| `sfmc.configs.embedded`    | `**/*.html`                  | Combined processor extracts both languages from HTML      |
-| `sfmc.configs.strict`      | All of the above + HTML      | All rules at `error` severity for standalone and embedded |
+| Config                     | Files                        | What it does                                                                  |
+| -------------------------- | ---------------------------- | ----------------------------------------------------------------------------- |
+| `sfmc.configs.ampscript`   | `**/*.ampscript`, `**/*.amp` | AMPscript rules only (recommended severity)                                   |
+| `sfmc.configs.ssjs`        | `**/*.ssjs`                  | SSJS rules only (recommended severity)                                        |
+| `sfmc.configs.recommended` | Both of the above            | All rules at recommended severity for standalone files                        |
+| `sfmc.configs.embedded`    | `**/*.html`                  | Combined processor extracts both languages (and browser JavaScript) from HTML |
+| `sfmc.configs.strict`      | All of the above + HTML      | All rules at `error` severity for standalone and embedded                     |
 
 `recommended`, `embedded`, and `strict` are arrays — spread them with `...`.
 
@@ -198,6 +198,23 @@ The MSO rules are **auto-included** in the HTML-embedded configs: `embedded`, `s
 
 Severities above are the same in `embedded`, `strict`, `embedded-next`, and `strict-next` (MSO markup is engine-agnostic — it behaves identically for Engagement and Next). For MSO rule details and options, see the [`eslint-plugin-mso-email` docs](https://github.com/JoernBerkefeld/eslint-plugin-mso-email).
 
+## Browser JavaScript in HTML
+
+The HTML configs (`embedded`, `strict`, `embedded-next`, `strict-next`) also extract browser JavaScript: every `<script>` without `runat="server"` whose type is JavaScript. Each one becomes a virtual file of its own, next to the SSJS blocks:
+
+| `<script>`                  | Virtual file                     | Parsed as                                       |
+| --------------------------- | -------------------------------- | ----------------------------------------------- |
+| `runat="server"`            | `page.html/ssjs-block-N.js`      | SSJS (ES5, SSJS rules)                          |
+| no `runat`, classic         | `page.html/browser-script-N.mjs` | ES2025, `sourceType: 'script'`, browser globals |
+| no `runat`, `type="module"` | `page.html/browser-module-N.mjs` | ES2025, `sourceType: 'module'`, browser globals |
+
+- ES2025 is the newest syntax that current Chrome, Edge, Firefox and Safari all run; ES2026 `using` declarations are reported as a parsing error. Only syntax is checked, not whether a browser API exists (for that, add `eslint-plugin-compat` to your own config).
+- `**/*.html/*.js` matches SSJS only, so SSJS settings such as `sfmc.unicornSsjs()` never reach browser code, and browser settings never reach SSJS.
+- No sfmc rules run on browser scripts: the configs only make them parse, so syntax errors are reported. Your own JavaScript rules apply when their `files` pattern matches the virtual name, for example `files: ['**/*.html/browser-*.mjs']`. A pattern such as `**/*.js` does not reach them.
+- Left out: JSON, import maps, templates and other non-JavaScript types, `<script src="…">` without a body, and scripts inside HTML comments.
+- AMPscript (`%%= =%%`, `%%[ ]%%`), Handlebars and `{!$…}` output inside a string, template literal or comment is blanked before parsing. When such output stands in the code itself, the script is skipped, because the JavaScript it produces is not known. A bare `%%Name%%` personalization string is not blanked.
+- An HTML file with nothing to extract lints clean.
+
 ## Using `eslint-plugin-unicorn` with SFMC
 
 [`eslint-plugin-unicorn`](https://github.com/sindresorhus/eslint-plugin-unicorn) is a high-quality, widely used plugin that we **strongly recommend** — but it is built for modern JavaScript, not SFMC's **SSJS** runtime. SFMC SSJS runs on a JINT-based ES3/ES5-era engine that lacks many built-ins (`Array#includes`, `String#startsWith`, `Set`, `Map`, `Math.trunc`, spread `...`, ES modules, `async`/`await`, …). CloudPage probes found zero-argument string `slice()` throwing after a working `"Hello".substring()` call. Native `Object.fromEntries`, `toReversed`, `toSorted`, `toSpliced`, `replaceAll`, `matchAll` and `structuredClone` were unavailable: `typeof` returned `undefined` and direct calls threw, both without Core and with Core 1.1.1 or 1.1.5.
@@ -230,11 +247,11 @@ The earlier setup still works: `sfmc.configs['unicorn-ssjs']` (`**/*.ssjs`) and 
 
 ## Processors
 
-| Processor        | Purpose                                                           |
-| ---------------- | ----------------------------------------------------------------- |
-| `sfmc/ampscript` | Extract `%%[ ]%%`, `%%= =%%`, `<script language="ampscript">`     |
-| `sfmc/ssjs`      | Extract `<script runat="server">` (non-ampscript)                 |
-| `sfmc/sfmc`      | Combined: extracts AMPscript, SSJS, Handlebars, and MSO from HTML |
+| Processor        | Purpose                                                                               |
+| ---------------- | ------------------------------------------------------------------------------------- |
+| `sfmc/ampscript` | Extract `%%[ ]%%`, `%%= =%%`, `<script language="ampscript">`                         |
+| `sfmc/ssjs`      | Extract `<script runat="server">` (non-ampscript)                                     |
+| `sfmc/sfmc`      | Combined: extracts AMPscript, SSJS, browser JavaScript, Handlebars, and MSO from HTML |
 
 ## License
 

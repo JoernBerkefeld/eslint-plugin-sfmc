@@ -48,6 +48,8 @@ The override configs still work. They turn off exactly the 88 rules of Section 2
 | `unicorn-ssjs` | `**/*.ssjs` |
 | `unicorn-ssjs-embedded` | `**/*.html/*.js` (SSJS extracted from `<script runat="server">`) |
 
+Browser scripts extracted from the same HTML files are named `*.html/browser-script-N.mjs` / `*.html/browser-module-N.mjs`, so none of these SSJS settings reach them.
+
 ```js
 export default [
     { ...eslintPluginUnicorn.configs.recommended, files: ['**/*.{js,mjs,cjs,ssjs}'] },

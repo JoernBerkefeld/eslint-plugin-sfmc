@@ -144,7 +144,7 @@ export function preprocess(text, filename) {
         index++;
     }
 
-    return blocks.length === 0 ? [text] : blocks;
+    return blocks;
 }
 
 export function postprocess(messages) {

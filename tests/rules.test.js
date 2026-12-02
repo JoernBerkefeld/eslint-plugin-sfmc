@@ -75,6 +75,7 @@ import * as handlebarsParser from '../src/handlebars-parser.js';
 
 import { preprocess, postprocess } from '../src/processor.js';
 import { preprocess as ampscriptPreprocess } from '../src/ampscript-processor.js';
+import { preprocess as ssjsPreprocess } from '../src/ssjs-processor.js';
 
 // ── AMPscript RuleTester ──────────────────────────────────────────────────────
 
@@ -801,10 +802,45 @@ ampTester.run('amp-no-empty-then', ampNoEmptyThen, {
         {
             code: '%%[if @x == 1 then\nset @y = 2\nelse\nset @y = 3\nendif]%%',
         },
+        // THEN part is HTML between two blocks
+        {
+            code: '%%[ IF @skip != "1" THEN ]%%\n<p>Hello</p>\n%%[ ENDIF ]%%',
+        },
+        // THEN part is inline output
+        {
+            code: '%%[ IF @x == 1 THEN ]%%%%=v(@x)=%%%%[ ELSE ]%%no%%[ ENDIF ]%%',
+        },
+        // THEN part is a further block
+        {
+            code: '%%[ IF @x == 1 THEN ]%%\n%%[ SET @y = 2 ]%%\n%%[ ELSEIF @x == 2 THEN ]%%two%%[ ENDIF ]%%',
+        },
+        // Script-tag blocks with HTML in between
+        {
+            code: '<script runat="server" language="ampscript">IF @x == 1 THEN</script><b>x</b><script runat="server" language="ampscript">ENDIF</script>',
+        },
+        // Open IF at the end of a lone block (HTML processor lints each block alone)
+        {
+            code: '%%[ IF @x == 1 THEN ]%%',
+        },
     ],
     invalid: [
         {
             code: '%%[if @x == 1 then\nendif]%%',
+            errors: [{ messageId: 'emptyThen' }],
+        },
+        // Only whitespace between the THEN block and the ENDIF block
+        {
+            code: '%%[ IF @x == 1 THEN ]%%\n  \n%%[ ENDIF ]%%',
+            errors: [{ messageId: 'emptyThen' }],
+        },
+        // Adjacent THEN and ELSE blocks
+        {
+            code: '%%[ IF @x == 1 THEN ]%%%%[ ELSE ]%%no%%[ ENDIF ]%%',
+            errors: [{ messageId: 'emptyThen' }],
+        },
+        // ELSE in the same block as THEN, ENDIF later
+        {
+            code: '%%[ IF @x == 1 THEN ELSE ]%%no%%[ ENDIF ]%%',
             errors: [{ messageId: 'emptyThen' }],
         },
         {
@@ -2645,6 +2681,9 @@ console.log('All new AMPscript syntax rule tests passed.');
 import { describe, it } from 'node:test';
 import { strict as assert } from 'node:assert';
 
+const browserBlocks = (html) =>
+    preprocess(html, 'test.html').filter((b) => b.filename.includes('/browser-'));
+
 describe('combined SFMC processor', () => {
     it('extracts %%[ ]%% blocks as virtual .amp files', () => {
         const html = '<p>Hello</p>%%[set @x = 1]%%<p>World</p>';
@@ -2695,11 +2734,78 @@ describe('combined SFMC processor', () => {
         assert.ok(jsBlocks.length > 0, `Expected >= 1 .js blocks, got ${jsBlocks.length}`);
     });
 
-    it('returns original text when no SFMC regions found', () => {
-        const html = '<p>Just HTML</p>';
-        const result = preprocess(html, 'test.html');
-        assert.equal(result.length, 1);
-        assert.equal(result[0], html);
+    it('returns no blocks when nothing can be extracted', () => {
+        const html = '<p>Just HTML</p><style>a{}</style>';
+        assert.deepEqual(preprocess(html, 'test.html'), []);
+    });
+
+    describe('browser scripts', () => {
+        it('extracts a classic browser script as browser-script-N.mjs', () => {
+            const blocks = browserBlocks('<p>x</p>\n<script>\nvar a = 1;\n</script>');
+            assert.equal(blocks.length, 1);
+            assert.equal(blocks[0].filename, 'test.html/browser-script-0.mjs');
+            assert.equal(blocks[0].text.split('\n', 3)[2], 'var a = 1;');
+        });
+
+        it('extracts type="module" as browser-module-N.mjs', () => {
+            const blocks = browserBlocks('<script type="module">import a from "./a.js";</script>');
+            assert.deepEqual(
+                blocks.map((b) => b.filename),
+                ['test.html/browser-module-0.mjs'],
+            );
+        });
+
+        it('keeps the column of code on the opening-tag line', () => {
+            const [block] = browserBlocks('<div>\n  <script>foo(1);</script>');
+            const line = block.text.split('\n', 2)[1];
+            assert.equal(line.indexOf('foo'), '  <script>'.length);
+        });
+
+        it('leaves out non-JavaScript types, src-only scripts and server scripts', () => {
+            const html = [
+                '<script type="application/json">{"a":1}</script>',
+                '<script type="application/ld+json">{"@type":"Thing"}</script>',
+                '<script type="text/template"><b>x</b></script>',
+                '<script src="https://example.com/a.js"></script>',
+                '<script runat="server">Platform.Load("core", "1");</script>',
+                '<!-- <script>var hidden = 1;</script> -->',
+            ].join('\n');
+            assert.equal(browserBlocks(html).length, 0);
+            const ssjs = preprocess(html, 'test.html').filter((b) =>
+                b.filename.endsWith('/ssjs-block-0.js'),
+            );
+            assert.equal(ssjs.length, 1);
+        });
+
+        it('blanks quoted AMPscript output and keeps offsets', () => {
+            const body = 'var name = "%%=v(@name)=%%"; // %%[ ]%%';
+            const [block] = browserBlocks(`<script>${body}</script>`);
+            assert.equal(block.text.length, '<script>'.length + body.length);
+            assert.ok(!block.text.includes('%%'));
+            assert.ok(block.text.includes('var name = "'));
+        });
+
+        it('skips a script whose AMPscript output stands in the code', () => {
+            assert.equal(browserBlocks('<script>var n = %%=v(@n)=%%;</script>').length, 0);
+            assert.equal(browserBlocks('<script>var n = "%%=v(@n)";</script>').length, 0);
+        });
+
+        it('treats data-runat="server" as a browser script, not SSJS', () => {
+            const names = preprocess(
+                '<script data-runat="server">let z = 1;</script>',
+                'test.html',
+            ).map((b) => b.filename);
+            assert.deepEqual(names, ['test.html/browser-script-0.mjs']);
+            assert.deepEqual(
+                ssjsPreprocess('<script data-runat="server">x</script>', 't.html'),
+                [],
+            );
+            assert.deepEqual(ssjsPreprocess('<p>Just HTML</p>', 't.html'), []);
+        });
+
+        it('keeps a script with a JavaScript syntax error so ESLint reports it', () => {
+            assert.equal(browserBlocks('<script>var a = ;</script>').length, 1);
+        });
     });
 
     it('does not extract <script runat=server language=ampscript> as SSJS', () => {
@@ -2808,12 +2914,10 @@ describe('processors treat personalisation strings as plain text', () => {
             const result = ampscriptPreprocess(html, 'test.html');
             assert.deepEqual(
                 result,
-                amp.length === 0
-                    ? [html]
-                    : amp.map((text, index) => ({
-                          text,
-                          filename: `test.html/ampscript-block-${index}.amp`,
-                      })),
+                amp.map((text, index) => ({
+                    text,
+                    filename: `test.html/ampscript-block-${index}.amp`,
+                })),
             );
         });
 
@@ -2885,8 +2989,8 @@ describe('processors treat personalisation strings as plain text', () => {
 
     it('does not hang on an unclosed inline expression opener', () => {
         const html = '<a>%%= v(@a)</a>';
-        assert.deepEqual(preprocess(html, 'test.html'), [html]);
-        assert.deepEqual(ampscriptPreprocess(html, 'test.html'), [html]);
+        assert.deepEqual(preprocess(html, 'test.html'), []);
+        assert.deepEqual(ampscriptPreprocess(html, 'test.html'), []);
     });
 });
 
@@ -3472,6 +3576,56 @@ console.log('All Handlebars config-wiring tests passed.');
 // eslint-plugin-mso-email and that the re-exported mso/* rule-configs fire
 // through the embedded/strict configs — without a second processor and without
 // a processor conflict.
+
+describe('Browser script config wiring (embedded HTML)', () => {
+    it('lints HTML with only a browser script clean', async () => {
+        const messages = await lintHtml(
+            sfmcPlugin.configs.embedded,
+            '<style>a{}</style><script>var a = 1;</script>',
+        );
+        assert.deepEqual(messages, []);
+    });
+
+    it('parses browser scripts as modern JavaScript with browser globals', async () => {
+        const html = [
+            '<script runat="server">Platform.Load("core", "1.1.5"); var s = 1;</script>',
+            '<script>',
+            'const show = () => document.querySelector(".x")?.remove();',
+            'show();',
+            '</script>',
+        ].join('\n');
+        const messages = await lintHtml(
+            [
+                ...sfmcPlugin.configs.embedded,
+                { files: ['**/*.mjs'], rules: { 'no-undef': 'error' } },
+            ],
+            html,
+        );
+        assert.deepEqual(messages, []);
+    });
+
+    it('reports a parsing error at the right place in a browser script', async () => {
+        const messages = await lintHtml(
+            sfmcPlugin.configs.embedded,
+            '<p>x</p>\n  <script>var a = ;</script>',
+        );
+        assert.equal(messages.length, 1);
+        assert.ok(messages[0].fatal);
+        assert.equal(messages[0].line, 2);
+        assert.equal(messages[0].column, 19);
+    });
+
+    it('keeps SSJS rules and ES5 parsing off browser scripts', async () => {
+        const messages = await lintHtml(
+            sfmcPlugin.configs.strict,
+            '<script>let a = 1; Platform.Function.Lookup("a", "b", "c", "d");</script>',
+        );
+        assert.deepEqual(
+            messages.map((m) => m.ruleId),
+            [],
+        );
+    });
+});
 
 describe('MSO config wiring (embedded HTML)', () => {
     // An invalid MSO condition ("mos" typo) plus a layout table missing

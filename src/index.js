@@ -94,6 +94,7 @@ import {
 
 // ── Data imports ──────────────────────────────────────────────────────────────
 import { SSJS_GLOBALS_MAP } from 'ssjs-data';
+import globals from 'globals';
 
 // ── Plugin definition ─────────────────────────────────────────────────────────
 
@@ -819,6 +820,39 @@ const unicornSsjsActiveRules = new Set([
     'try-complexity',
 ]);
 
+// ── Browser JavaScript in HTML ──
+
+/**
+ * Language options for browser JavaScript the combined processor extracts from
+ * `<script>` elements without runat="server": `browser-script-N.mjs` for classic
+ * scripts, `browser-module-N.mjs` for type="module". No sfmc rules run on them;
+ * your own JavaScript rules apply when their `files` patterns match these names.
+ *
+ * @returns {object[]} Flat config objects.
+ */
+function browserScriptConfigs() {
+    return [
+        {
+            name: 'sfmc/embedded-browser-scripts',
+            files: ['**/*.html/browser-script-*.mjs'],
+            languageOptions: {
+                ecmaVersion: 2025,
+                sourceType: 'script',
+                globals: { ...globals.browser },
+            },
+        },
+        {
+            name: 'sfmc/embedded-browser-modules',
+            files: ['**/*.html/browser-module-*.mjs'],
+            languageOptions: {
+                ecmaVersion: 2025,
+                sourceType: 'module',
+                globals: { ...globals.browser },
+            },
+        },
+    ];
+}
+
 // ── MSO / Outlook email rule configs (auto-included, no separate plugin load) ──
 
 /**
@@ -961,6 +995,8 @@ plugin.configs = {
             rules: { ...hbsOffRules },
         },
         // MSO / Outlook conditional-comment + VML/CSS checks (auto-included).
+        // Browser JavaScript from <script> elements without runat="server".
+        ...browserScriptConfigs(),
         ...msoRuleConfigs(),
     ],
 
@@ -1019,6 +1055,8 @@ plugin.configs = {
             rules: { ...hbsOffRules },
         },
         // MSO / Outlook conditional-comment + VML/CSS checks (auto-included).
+        // Browser JavaScript from <script> elements without runat="server".
+        ...browserScriptConfigs(),
         ...msoRuleConfigs(),
     ],
 
@@ -1135,6 +1173,8 @@ plugin.configs = {
         // Standalone .hbs files are Handlebars templates — always MCN.
         ...standaloneHandlebarsConfigs('embedded-next'),
         // MSO / Outlook conditional-comment + VML/CSS checks (auto-included).
+        // Browser JavaScript from <script> elements without runat="server".
+        ...browserScriptConfigs(),
         ...msoRuleConfigs(),
     ],
 
@@ -1207,6 +1247,8 @@ plugin.configs = {
         // Standalone .hbs files are Handlebars templates — always MCN.
         ...standaloneHandlebarsConfigs('strict-next'),
         // MSO / Outlook conditional-comment + VML/CSS checks (auto-included).
+        // Browser JavaScript from <script> elements without runat="server".
+        ...browserScriptConfigs(),
         ...msoRuleConfigs(),
     ],
 
