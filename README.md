@@ -1,5 +1,7 @@
 # eslint-plugin-sfmc
 
+<img src="https://raw.githubusercontent.com/JoernBerkefeld/eslint-plugin-sfmc/main/images/eslint-plugin-sfmc-256.png" alt="eslint-plugin-sfmc logo" width="128" height="128">
+
 Unified ESLint plugin for **Salesforce Marketing Cloud** — linting rules for both **AMPscript** and **Server-Side JavaScript (SSJS)**.
 
 ## Installation
