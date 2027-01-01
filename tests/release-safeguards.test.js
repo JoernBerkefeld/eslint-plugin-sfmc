@@ -71,20 +71,23 @@ test('real npm artifact loads its own identity and docs outside the source tree 
             process.env.npm_execpath,
             'Run this test through npm test or npm run test:release',
         );
-        const [packed] = JSON.parse(
-            execFileSync(
-                process.execPath,
-                [
-                    process.env.npm_execpath,
-                    'pack',
-                    '--json',
-                    '--offline',
-                    '--ignore-scripts',
-                    '--no-workspaces',
-                    '--pack-destination',
-                    temporary,
-                ],
-                { cwd: root, encoding: 'utf8' },
+        // npm 12 returns an object keyed by package name, older versions an array.
+        const [packed] = Object.values(
+            JSON.parse(
+                execFileSync(
+                    process.execPath,
+                    [
+                        process.env.npm_execpath,
+                        'pack',
+                        '--json',
+                        '--offline',
+                        '--ignore-scripts',
+                        '--no-workspaces',
+                        '--pack-destination',
+                        temporary,
+                    ],
+                    { cwd: root, encoding: 'utf8' },
+                ),
             ),
         );
         assert.equal(packed.version, metadata.version);
