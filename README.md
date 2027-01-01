@@ -27,6 +27,18 @@ export default [
 ];
 ```
 
+## Run it on every pull request
+
+Your Git server can run `npx eslint .` for every pull request and block the merge if it finds an error. These guides explain it step by step, including the access rights you need and what to ask your administrator for:
+
+- [Start here: prepare the project](https://github.com/JoernBerkefeld/eslint-plugin-mcdev/blob/main/docs/ci/README.md)
+- [GitHub](https://github.com/JoernBerkefeld/eslint-plugin-mcdev/blob/main/docs/ci/github.md)
+- [GitLab](https://github.com/JoernBerkefeld/eslint-plugin-mcdev/blob/main/docs/ci/gitlab.md)
+- [Bitbucket](https://github.com/JoernBerkefeld/eslint-plugin-mcdev/blob/main/docs/ci/bitbucket.md)
+- [Jenkins, Azure Pipelines and other CI servers](https://github.com/JoernBerkefeld/eslint-plugin-mcdev/blob/main/docs/ci/jenkins.md)
+
+They set up this plugin together with [`eslint-plugin-mcdev`](https://www.npmjs.com/package/eslint-plugin-mcdev), which checks the metadata of [mcdev](https://github.com/Accenture/sfmc-devtools) projects. Without mcdev, follow [this short section](https://github.com/JoernBerkefeld/eslint-plugin-mcdev/blob/main/docs/ci/README.md#only-ampscript-and-ssjs-without-mcdev).
+
 ## VS Code Setup
 
 To see `eslint(sfmc/...)` diagnostics in VS Code for `.amp`, `.ssjs`, and `.html` files you need the [VS Code ESLint extension](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint) to validate the custom SFMC language IDs.
