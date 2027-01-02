@@ -30,6 +30,7 @@ import { tokenize } from 'espree';
 import { preprocess as msoPreprocess } from 'eslint-plugin-mso-email/processor';
 import { MSO_COMMENT_PATTERN } from 'eslint-plugin-mso-email/comment-pattern';
 import { rememberBlockStarts, restoreColumns } from './block-columns.js';
+import { forgetDefinitions, resetDefinitions } from './file-definitions.js';
 import { getScriptRegions } from './script-regions.js';
 
 const AMPSCRIPT_SCRIPT_OPEN_RE =
@@ -378,10 +379,12 @@ export function preprocess(text, filename) {
     }
 
     rememberBlockStarts(filename, text, blockStarts);
+    resetDefinitions(filename);
     return blocks;
 }
 
 export function postprocess(messages, filename) {
+    forgetDefinitions(filename);
     return restoreColumns(messages, filename);
 }
 

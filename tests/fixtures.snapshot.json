@@ -920,20 +920,26 @@
   "testFixture/rules/ssjs/no-unavailable-method.ssjs": [
     {
       "ruleId": "sfmc/ssjs-no-unavailable-method",
-      "severity": 1,
-      "line": 23,
+      "severity": 2,
+      "line": 30,
+      "messageId": "broken"
+    },
+    {
+      "ruleId": "sfmc/ssjs-no-unavailable-method",
+      "severity": 2,
+      "line": 33,
       "messageId": "unavailable"
     },
     {
       "ruleId": "sfmc/ssjs-no-unavailable-method",
-      "severity": 1,
-      "line": 26,
+      "severity": 2,
+      "line": 36,
       "messageId": "unavailable"
     },
     {
       "ruleId": "sfmc/ssjs-no-unavailable-method",
-      "severity": 1,
-      "line": 29,
+      "severity": 2,
+      "line": 39,
       "messageId": "unavailable"
     }
   ],

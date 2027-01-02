@@ -19,6 +19,16 @@ var store = { set: function (v) { return v; }, url: function () { return ""; } }
 store.set(1);
 store.url();
 
+/* ✅ ACCEPTED — splice() with exactly two arguments works natively */
+arr.splice(0, 1);
+
+/* ✅ ACCEPTED — this file defines the method itself */
+String.prototype.trim = function () { return this.replace(/^\s+|\s+$/g, ""); };
+var trimmed = joined.trim();
+
+/* ❌ FAIL — splice() with elements to insert overwrites the array from the left */
+arr.splice(1, 0, 9);
+
 /* ❌ FAIL — Array.prototype.map does not exist in SFMC SSJS (ES3) */
 var doubled = arr.map(function(x) { return x * 2; });
 

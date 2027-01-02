@@ -5,7 +5,7 @@
 |                      |                                                       |
 | -------------------- | ----------------------------------------------------- |
 | **Type**             | `problem`                                             |
-| **Default severity** | `warn` in `recommended` and `strict`                  |
+| **Default severity** | `error` in `recommended` and `strict`                 |
 | **Fixable**          | **Suggestion** only (lightbulb / `Ctrl+.` in VS Code) |
 
 ## Why This Rule Exists
@@ -17,7 +17,8 @@ return wrong results:
 - **Unavailable** — the method does not exist on the object at all. Calling it throws
   `expecting object: <methodName>` at runtime.
 - **Broken** — the method exists natively but its implementation is incorrect:
-  - `splice` ignores its first two parameters and replaces elements from the left.
+  - `splice` works only with exactly two arguments, `splice(start, deleteCount)`. With one
+    argument it throws, and with elements to insert it overwrites the array from the left.
   - `lastIndexOf` always returns `-1`.
 
 This rule detects both categories and offers a lightbulb suggestion to insert a polyfill
@@ -42,7 +43,7 @@ the language-server quick-fix so both tools place polyfills consistently.
 | `Array.prototype.reduce`      | unavailable |                                                                 |
 | `Array.prototype.reduceRight` | unavailable |                                                                 |
 | `Array.prototype.some`        | unavailable |                                                                 |
-| `Array.prototype.splice`      | broken      | Natively ignores `startIndex` and `deleteCount`                 |
+| `Array.prototype.splice`      | broken      | Not flagged with exactly two arguments, which works natively    |
 | `Array.isArray`               | unavailable |                                                                 |
 | `Array.of`                    | unavailable |                                                                 |
 
@@ -64,16 +65,25 @@ but this rule examines member calls, not bare global calls, so it does not repor
 
 | Setting  | Values                            | Default  |
 | -------- | --------------------------------- | -------- |
-| severity | `"error"` \| `"warn"` \| `"off"`  | `"warn"` |
+| severity | `"error"` \| `"warn"` \| `"off"`  | `"error"` |
 | `ignore` | Array of method names to suppress | `[]`     |
 
-Use `ignore` when polyfills are loaded externally via a Content Block or Code Resource
-that runs before your script.
+The rule is silent for methods that your file defines itself, for example with
+`Array.prototype.map = …`, `Object.keys = …` or `var JSON = { parse: … }`. In an HTML file
+this includes definitions in an earlier `<script runat="server">` block. Methods of your own
+objects, such as `var util = { find: … }`, are not reported either.
+
+`Function.prototype.bind` is the exception: `Function.prototype` is sealed in SFMC, so
+assigning to it has no effect. Use the standalone `bindFn` helper that the rule suggests.
+
+The rule cannot see polyfills in other files, or ones that are assigned through an alias such
+as `var proto = Array.prototype`. If you load them from a Content Block or Code
+Resource that runs before your script, list those methods in `ignore`.
 
 ```js
 // eslint.config.js
 rules: {
-    'sfmc/ssjs-no-unavailable-method': ['warn', { ignore: ['map', 'filter', 'forEach'] }]
+    'sfmc/ssjs-no-unavailable-method': ['error', { ignore: ['map', 'filter', 'forEach'] }]
 }
 ```
 
@@ -116,12 +126,12 @@ nums.slice(0, 2);
 ```js
 // eslint.config.js
 rules: {
-    'sfmc/ssjs-no-unavailable-method': ['warn', { ignore: ['map', 'filter'] }]
+    'sfmc/ssjs-no-unavailable-method': ['error', { ignore: ['map', 'filter'] }]
 }
 ```
 
 ```js
-// No warning — 'map' and 'filter' are in the ignore list
+// Not reported — 'map' and 'filter' are in the ignore list
 var doubled = nums.map(function (n) {
   return n * 2;
 });

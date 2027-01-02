@@ -7,6 +7,7 @@
  */
 
 import { rememberBlockStarts, restoreColumns } from './block-columns.js';
+import { forgetDefinitions, resetDefinitions } from './file-definitions.js';
 
 const SCRIPT_OPEN_RE =
     /<script\b(?=[^>]*(?<![\w-])runat\s*=\s*['"]server['"])(?![^>]*\blanguage\s*=\s*['"]ampscript['"])[^>]*>/gi;
@@ -41,10 +42,12 @@ export function preprocess(text, filename) {
     }
 
     rememberBlockStarts(filename, text, blockStarts);
+    resetDefinitions(filename);
     return blocks;
 }
 
 export function postprocess(messages, filename) {
+    forgetDefinitions(filename);
     return restoreColumns(messages, filename);
 }
 

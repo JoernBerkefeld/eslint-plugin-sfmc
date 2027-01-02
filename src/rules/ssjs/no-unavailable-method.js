@@ -26,6 +26,7 @@ import {
     knownUnsupportedByPrototypeName,
     knownUnsupportedByStaticName,
 } from 'ssjs-data';
+import { getDefinitions } from '../../file-definitions.js';
 
 // SFMC-specific top-level objects whose methods must never be flagged even
 // when their method names collide with Array.prototype (e.g. Platform.find).
@@ -43,6 +44,36 @@ const SFMC_RECEIVERS = new Set([
     'List',
     'Query',
 ]);
+
+/**
+ * Name of a member access, for both `obj.name` and `obj['name']`.
+ *
+ * @param {object} node - AST node
+ * @returns {string | undefined} the name, or undefined when it is not a static member access
+ */
+function memberName(node) {
+    if (node.type !== 'MemberExpression') {
+        return;
+    }
+    if (!node.computed) {
+        return node.property.name;
+    }
+    return typeof node.property.value === 'string' ? node.property.value : undefined;
+}
+
+/**
+ * Only the delete form splice(start, deleteCount) works natively; the one-argument
+ * form throws and the insert form overwrites elements from the left.
+ *
+ * @param {object} node - CallExpression
+ * @returns {boolean} true for the delete form
+ */
+function isWorkingSplice(node) {
+    return (
+        node.arguments.length === 2 &&
+        node.arguments.every((argument) => argument.type !== 'SpreadElement')
+    );
+}
 
 export default {
     meta: {
@@ -85,16 +116,29 @@ export default {
         const options = context.options[0] || {};
         const ignored = new Set(options.ignore || []);
 
-        // Track which methods already have a polyfill assignment in this file.
-        // We detect: Array.prototype.X = function ...  or  Array.X = function ...
-        const alreadyPolyfilled = new Set();
+        // Methods defined by this file, or by an earlier script block of the same page:
+        // 'owner.method' for objects, '*.method' for prototypes, because the type of the
+        // receiver of a prototype call is unknown.
+        const defined = getDefinitions(context);
 
         // Defer reports until Program:exit so we can suppress ones that have
         // a polyfill definition earlier in the file.
         const pendingReports = [];
 
-        function isAlreadyPolyfilled(method) {
-            return alreadyPolyfilled.has(method);
+        function isAlreadyPolyfilled(owner, method) {
+            return defined.has(owner.endsWith('.prototype') ? `*.${method}` : `${owner}.${method}`);
+        }
+
+        // var JSON = { parse: … }  /  util = { find: … }
+        function recordObject(target, value) {
+            if (target.type !== 'Identifier' || value?.type !== 'ObjectExpression') {
+                return;
+            }
+            for (const { key, computed } of value.properties) {
+                if (key && !computed) {
+                    defined.add(`${target.name}.${key.name ?? key.value}`);
+                }
+            }
         }
 
         function buildSuggestFix(entry) {
@@ -119,40 +163,33 @@ export default {
 
         return {
             // Detect polyfill assignments already present in the file:
-            // Array.prototype.map = ...  /  Array.isArray = ...  /  String.prototype.trim = ...
+            // Array.prototype.map = ...  /  Object.keys = ...  /  JSON = { parse: ... }
+            VariableDeclarator(node) {
+                recordObject(node.id, node.init);
+            },
+
             AssignmentExpression(node) {
-                const left = node.left;
-                if (left.type !== 'MemberExpression') {
+                recordObject(node.left, node.right);
+                const method = memberName(node.left);
+                if (!method) {
                     return;
                 }
-
-                const object = left.object;
-                const property = left.property;
-                if (property.type !== 'Identifier') {
-                    return;
-                }
-
-                // Array.X = ...
-                if (object.type === 'Identifier' && object.name === 'Array') {
-                    alreadyPolyfilled.add(property.name);
-                    return;
-                }
-
-                // Array.prototype.X = ...  or  String.prototype.X = ...
-                if (
-                    object.type === 'MemberExpression' &&
-                    object.object.type === 'Identifier' &&
-                    (object.object.name === 'Array' || object.object.name === 'String') &&
-                    object.property.type === 'Identifier' &&
-                    object.property.name === 'prototype'
+                const owner = node.left.object;
+                if (owner.type === 'Identifier') {
+                    defined.add(`${owner.name}.${method}`);
+                } else if (
+                    memberName(owner) === 'prototype' &&
+                    // Function.prototype is sealed: the assignment silently does nothing.
+                    owner.object.name !== 'Function'
                 ) {
-                    alreadyPolyfilled.add(property.name);
+                    defined.add(`*.${method}`);
                 }
             },
 
             CallExpression(node) {
                 const callee = node.callee;
-                if (callee.type !== 'MemberExpression') {
+                // obj[name]() calls a method whose name is only known at runtime.
+                if (callee.type !== 'MemberExpression' || callee.computed) {
                     return;
                 }
 
@@ -207,6 +244,10 @@ export default {
 
                     const entry = polyfillByPrototypeName.get(methodName);
 
+                    if (methodName === 'splice' && isWorkingSplice(node)) {
+                        return;
+                    }
+
                     // For methods that also exist on String.prototype in ES3
                     // (indexOf, lastIndexOf), only flag when the receiver is
                     // a literal array or the call is chained from an array method
@@ -224,7 +265,7 @@ export default {
                         }
                     }
 
-                    pendingReports.push({ node: property, entry });
+                    pendingReports.push({ node: property, entry, receiver });
                     return;
                 }
 
@@ -242,14 +283,22 @@ export default {
                 if (entry.owner === 'Global' || entry.owner === 'GlobalValues') {
                     return;
                 }
-                pendingReports.push({ node: property, entry, noPolyfill: true });
+                pendingReports.push({ node: property, entry, receiver, noPolyfill: true });
             },
 
             'Program:exit'() {
-                for (const { node, entry, noPolyfill } of pendingReports) {
+                for (const { node, entry, receiver, noPolyfill } of pendingReports) {
                     // KNOWN_UNSUPPORTED entries use `member`; polyfillable use `method`.
                     const methodName = entry.method ?? entry.member;
                     const ownerDisplay = entry.owner.replace(/\.prototype$/, '');
+
+                    if (
+                        isAlreadyPolyfilled(entry.owner, methodName) ||
+                        // A method of the user's own object, e.g. util.find()
+                        defined.has(`${receiver?.name}.${methodName}`)
+                    ) {
+                        continue;
+                    }
 
                     if (noPolyfill) {
                         // No verified polyfill is bundled — report with the ssjs-data suggestion
@@ -266,10 +315,6 @@ export default {
                                 suggestion: entry.suggestion,
                             },
                         });
-                        continue;
-                    }
-
-                    if (isAlreadyPolyfilled(methodName)) {
                         continue;
                     }
 

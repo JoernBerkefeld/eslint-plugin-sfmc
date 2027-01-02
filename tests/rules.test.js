@@ -1688,6 +1688,22 @@ ssjsTester.run('ssjs-no-unavailable-method', ssjsNoUnavailableMethod, {
             code: 'Array.prototype.map = function (cb) { var r=[]; for(var i=0;i<this.length;i++){r.push(cb(this[i]));} return r; };\nvar a = [1,2,3];\na.map(function(x){return x;});',
         },
         { code: 'Array.isArray = function(v){ return true; }; Array.isArray([]);' },
+        { code: 'var JSON = { parse: function () {} }; JSON.parse(s);' },
+        { code: 'JSON = { "parse": function () {} }; JSON.parse(s);' },
+
+        // Methods of the user's own objects
+        { code: 'var util = { find: function () {} }; util.find(1);' },
+        { code: 'var util = {}; util.trim = function () {}; util.trim(s);' },
+        { code: 'Date.prototype.toISOString = function () {}; d.toISOString();' },
+        { code: 'Array.prototype["map"] = function () {}; a.map(f);' },
+        { code: 'Object.keys = Object.keys || function () {}; Object.keys(o);' },
+        { code: 'String.prototype.padStart = function () {}; s.padStart(2);' },
+
+        // splice(start, deleteCount) works natively
+        { code: 'var a = [1,2,3]; a.splice(1, 1);' },
+
+        // The called name is the value of the variable, not "map"
+        { code: 'handlers[map](x);' },
 
         // SFMC objects — must not be flagged even when method name matches
         { code: 'Platform.Function.Lookup("DE","F","K","V");' },
@@ -1858,7 +1874,7 @@ ssjsTester.run('ssjs-no-unavailable-method', ssjsNoUnavailableMethod, {
 
         // ── Broken prototype methods ──────────────────────────────────────────
         {
-            code: 'var a = [1,2,3]; a.splice(1, 1);',
+            code: 'var a = [1,2,3]; a.splice(1);',
             errors: [
                 {
                     messageId: 'broken',
@@ -1866,6 +1882,30 @@ ssjsTester.run('ssjs-no-unavailable-method', ssjsNoUnavailableMethod, {
                     suggestions: 1,
                 },
             ],
+        },
+        {
+            code: 'var a = [1,2,3]; a.splice(1, 0, 9);',
+            errors: [{ messageId: 'broken', suggestions: 1 }],
+        },
+
+        // Function.prototype is sealed, so this assignment has no effect at runtime
+        {
+            code: 'Function.prototype.bind = function () {}; f.bind(o);',
+            errors: [{ messageId: 'unavailable', suggestions: 1 }],
+        },
+
+        // ── A definition of something else does not count as a polyfill ───────
+        {
+            code: 'Array.prototype.isArray = function () {}; Array.isArray([]);',
+            errors: [{ messageId: 'unavailable', suggestions: 1 }],
+        },
+        {
+            code: 'helper.map = function () {}; a.map(f);',
+            errors: [{ messageId: 'unavailable', suggestions: 1 }],
+        },
+        {
+            code: 'Array.prototype[map] = function () {}; a.map(f);',
+            errors: [{ messageId: 'unavailable', suggestions: 1 }],
         },
 
         // ── Static methods ────────────────────────────────────────────────────
@@ -4014,6 +4054,18 @@ async function marked(code, ruleId, filePath = 'page.html', extra = []) {
         });
 }
 
+describe('ssjs-no-unavailable-method severity', () => {
+    for (const config of ['recommended', 'strict']) {
+        it(`is an error in ${config}`, () => {
+            const severities = sfmcPlugin.configs[config]
+                .map((entry) => entry.rules?.['sfmc/ssjs-no-unavailable-method'])
+                .filter(Boolean);
+            assert.ok(severities.length > 0);
+            assert.ok(severities.every((severity) => severity === 'error'));
+        });
+    }
+});
+
 describe('findings in embedded code mark the right characters', () => {
     const AMP = 'sfmc/amp-no-unknown-function';
     const ARITY = 'sfmc/amp-function-arity';
@@ -4065,6 +4117,14 @@ describe('findings in embedded code mark the right characters', () => {
             assert.deepEqual(await marked(code, ruleId), expected);
         });
     }
+
+    it('only calls without a polyfill in the same or an earlier block', async () => {
+        const call = '<script runat="server">a.map(b);</script>\n';
+        const polyfill = '<script runat="server">Array.prototype.map = function () {};</script>\n';
+        assert.deepEqual(await marked(polyfill + call, SSJS), []);
+        assert.deepEqual(await marked(call + polyfill, SSJS), ['1:26 map']);
+        assert.deepEqual(await marked(call, SSJS), ['1:26 map']);
+    });
 
     it('an .amp file', async () => {
         const code = '<p>Hello %%=ProperCse(firstname)=%%,</p>';
