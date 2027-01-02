@@ -19,5 +19,8 @@ VAR @bad
 SET @bad = CustomFn("arg")
 ]%%
 
+<!-- FAIL - only the name ProperCse is marked, in the middle of the line -->
+<p>Hello %%=ProperCse(firstname)=%%,</p>
+
 </body>
 </html>

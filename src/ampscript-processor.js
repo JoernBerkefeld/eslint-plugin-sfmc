@@ -7,10 +7,11 @@
  *   3. <script runat="server" language="ampscript"> ... </script> tags
  *
  * Returns extracted regions as virtual .amp files for the AMPscript parser.
- * Line offsets are preserved so ESLint reports errors at correct locations.
+ * Lines and columns are preserved so ESLint reports errors at correct locations.
  */
 
 import { matchPersonalizationString } from 'ampscript-parser';
+import { rememberBlockStarts, restoreColumns } from './block-columns.js';
 
 const SCRIPT_OPEN_RE =
     /^<script\b(?=[^>]*\brunat\s*=\s*['"]server['"])(?=[^>]*\blanguage\s*=\s*['"]ampscript['"])[^>]*>/i;
@@ -44,6 +45,7 @@ function findInlineExpressionEnd(text, from) {
 
 export function preprocess(text, filename) {
     const blocks = [];
+    const blockStarts = [];
     let index = 0;
 
     while (index < text.length) {
@@ -60,6 +62,7 @@ export function preprocess(text, filename) {
                     const fullBlock = text.slice(index, blockEnd);
                     const padding = '\n'.repeat(countNewlinesBefore(text, index));
 
+                    blockStarts[blocks.length] = index;
                     blocks.push({
                         text: padding + fullBlock,
                         filename: `${filename}/ampscript-block-${blocks.length}.amp`,
@@ -100,6 +103,7 @@ export function preprocess(text, filename) {
             const fullBlock = text.slice(blockStart, index);
             const padding = '\n'.repeat(countNewlinesBefore(text, blockStart));
 
+            blockStarts[blocks.length] = blockStart;
             blocks.push({
                 text: padding + fullBlock,
                 filename: `${filename}/ampscript-block-${blocks.length}.amp`,
@@ -124,6 +128,7 @@ export function preprocess(text, filename) {
             const wrappedBlock = `%%[${innerCode}]%%`;
             const padding = '\n'.repeat(countNewlinesBefore(text, expressionStart));
 
+            blockStarts[blocks.length] = expressionStart;
             blocks.push({
                 text: padding + wrappedBlock,
                 filename: `${filename}/ampscript-block-${blocks.length}.amp`,
@@ -144,11 +149,12 @@ export function preprocess(text, filename) {
         index++;
     }
 
+    rememberBlockStarts(filename, text, blockStarts);
     return blocks;
 }
 
-export function postprocess(messages) {
-    return messages.flat();
+export function postprocess(messages, filename) {
+    return restoreColumns(messages, filename);
 }
 
 export default { preprocess, postprocess, supportsAutofix: false };

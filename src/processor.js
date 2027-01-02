@@ -17,7 +17,7 @@
  *
  * Returns extracted regions as virtual files for ESLint to lint with the
  * appropriate parser/rules based on file extension matching.
- * Line offsets are preserved so ESLint reports errors at correct locations.
+ * Lines and columns are preserved so ESLint reports errors at correct locations.
  *
  * MSO / Outlook conditional-comment checks are delegated to
  * eslint-plugin-mso-email: when the document contains MSO markup, that plugin's
@@ -29,6 +29,7 @@ import { matchPersonalizationString } from 'ampscript-parser';
 import { tokenize } from 'espree';
 import { preprocess as msoPreprocess } from 'eslint-plugin-mso-email/processor';
 import { MSO_COMMENT_PATTERN } from 'eslint-plugin-mso-email/comment-pattern';
+import { rememberBlockStarts, restoreColumns } from './block-columns.js';
 import { getScriptRegions } from './script-regions.js';
 
 const AMPSCRIPT_SCRIPT_OPEN_RE =
@@ -176,6 +177,7 @@ function keepOnlyRegions(text, regions) {
 
 export function preprocess(text, filename) {
     const blocks = [];
+    const blockStarts = [];
     let ampCount = 0;
     let ssjsCount = 0;
     const delimitedRegions = [];
@@ -195,6 +197,7 @@ export function preprocess(text, filename) {
                     const blockEnd = closeMatch.index + closeMatch[0].length;
                     const fullBlock = text.slice(index, blockEnd);
                     const padding = '\n'.repeat(countNewlinesBefore(text, index));
+                    blockStarts[blocks.length] = index;
                     blocks.push({
                         text: padding + fullBlock,
                         filename: `${filename}/ampscript-block-${ampCount++}.amp`,
@@ -231,6 +234,7 @@ export function preprocess(text, filename) {
             delimitedRegions.push([blockStart, index]);
             const fullBlock = text.slice(blockStart, index);
             const padding = '\n'.repeat(countNewlinesBefore(text, blockStart));
+            blockStarts[blocks.length] = blockStart;
             blocks.push({
                 text: padding + fullBlock,
                 filename: `${filename}/ampscript-block-${ampCount++}.amp`,
@@ -252,6 +256,7 @@ export function preprocess(text, filename) {
             const innerCode = text.slice(expressionStart + 3, index - 3);
             const wrappedBlock = `%%[${innerCode}]%%`;
             const padding = '\n'.repeat(countNewlinesBefore(text, expressionStart));
+            blockStarts[blocks.length] = expressionStart;
             blocks.push({
                 text: padding + wrappedBlock,
                 filename: `${filename}/ampscript-block-${ampCount++}.amp`,
@@ -293,6 +298,7 @@ export function preprocess(text, filename) {
         const startLine = linesBefore.length - 1;
         const padding = '\n'.repeat(startLine);
 
+        blockStarts[blocks.length] = openEnd;
         blocks.push({
             text: padding + jsCode,
             filename: `${filename}/ssjs-block-${ssjsCount++}.js`,
@@ -371,11 +377,12 @@ export function preprocess(text, filename) {
         blocks.push(...msoPreprocess(text, filename));
     }
 
+    rememberBlockStarts(filename, text, blockStarts);
     return blocks;
 }
 
-export function postprocess(messages) {
-    return messages.flat();
+export function postprocess(messages, filename) {
+    return restoreColumns(messages, filename);
 }
 
 export default { preprocess, postprocess, supportsAutofix: false };

@@ -18,15 +18,20 @@ export default {
     create(context) {
         return {
             FunctionCall(node) {
-                const lower = node.name.toLowerCase();
-
-                if (!functionNames.has(lower)) {
-                    context.report({
-                        node,
-                        messageId: 'unknownFunction',
-                        data: { name: node.name },
-                    });
+                if (functionNames.has(node.name.toLowerCase())) {
+                    return;
                 }
+                const { start } = node.loc;
+                context.report({
+                    node,
+                    // only the name is wrong, not its arguments
+                    loc: {
+                        start,
+                        end: { line: start.line, column: start.column + node.name.length },
+                    },
+                    messageId: 'unknownFunction',
+                    data: { name: node.name },
+                });
             },
         };
     },

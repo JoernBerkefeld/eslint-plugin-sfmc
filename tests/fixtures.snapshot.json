@@ -427,6 +427,12 @@
       "severity": 2,
       "line": 19,
       "messageId": "unknownFunction"
+    },
+    {
+      "ruleId": "sfmc/amp-no-unknown-function",
+      "severity": 2,
+      "line": 23,
+      "messageId": "unknownFunction"
     }
   ],
   "testFixture/rules/amp/no-var-redeclaration.amp": [

@@ -74,8 +74,14 @@ import * as handlebarsParser from '../src/handlebars-parser.js';
 // ── Processor imports ─────────────────────────────────────────────────────────
 
 import { preprocess, postprocess } from '../src/processor.js';
-import { preprocess as ampscriptPreprocess } from '../src/ampscript-processor.js';
-import { preprocess as ssjsPreprocess } from '../src/ssjs-processor.js';
+import {
+    preprocess as ampscriptPreprocess,
+    postprocess as ampscriptPostprocess,
+} from '../src/ampscript-processor.js';
+import {
+    preprocess as ssjsPreprocess,
+    postprocess as ssjsPostprocess,
+} from '../src/ssjs-processor.js';
 
 // ── AMPscript RuleTester ──────────────────────────────────────────────────────
 
@@ -3972,6 +3978,132 @@ describe('Documented Unicorn language isolation', () => {
             assert.equal(config.languageOptions.globals.Promise, undefined);
             assert.equal(config.languageOptions.globals.Platform, 'readonly');
         }
+    });
+});
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// Columns of findings in embedded code
+// ═══════════════════════════════════════════════════════════════════════════════
+
+/**
+ * Lints a document and cuts out what each finding of one rule marks.
+ *
+ * @param {string} code - Document to lint.
+ * @param {string} ruleId - Rule to look at.
+ * @param {string} [filePath] - Name of the document.
+ * @param {object[]} [extra] - Config entries to add.
+ * @returns {Promise.<string[]>} Marked text, each with its `line:column`.
+ */
+async function marked(code, ruleId, filePath = 'page.html', extra = []) {
+    const eslint = new ESLint({
+        overrideConfigFile: true,
+        overrideConfig: [
+            ...sfmcPlugin.configs.recommended,
+            ...sfmcPlugin.configs.embedded,
+            ...extra,
+        ],
+    });
+    const [{ messages }] = await eslint.lintText(code, { filePath });
+    const lines = code.replace(/^\u{FEFF}/u, '').split(/\r?\n/);
+    return messages
+        .filter((m) => m.ruleId === ruleId)
+        .map((m) => {
+            assert.equal(m.endLine, m.line);
+            const text = lines[m.line - 1].slice(m.column - 1, m.endColumn - 1);
+            return `${m.line}:${m.column} ${text}`;
+        });
+}
+
+describe('findings in embedded code mark the right characters', () => {
+    const AMP = 'sfmc/amp-no-unknown-function';
+    const ARITY = 'sfmc/amp-function-arity';
+    const SSJS = 'sfmc/ssjs-no-unavailable-method';
+
+    for (const [name, code, ruleId, expected] of [
+        [
+            'an inline expression',
+            '<h1>Hi</h1>\n<p>Hello %%=ProperCse(firstname)=%%,</p>',
+            AMP,
+            ['2:13 ProperCse'],
+        ],
+        ['the first column', '%%=Foo(a)=%%', AMP, ['1:4 Foo']],
+        [
+            'several inline expressions on one line',
+            '<p>%%=Foo(a)=%% and %%=Bar(b)=%%</p>',
+            AMP,
+            ['1:7 Foo', '1:24 Bar'],
+        ],
+        [
+            'a rule that marks the whole call',
+            '<p>Hi %%=Lookup("a", "b", c)=%%</p>',
+            ARITY,
+            ['1:10 Lookup("a", "b", c)'],
+        ],
+        ['a block on one line', '<b>x</b> %%[ set @a = Foo(b) ]%%', AMP, ['1:23 Foo']],
+        [
+            'the first and a later line of a block',
+            '<p> %%[ set @a = Foo(b)\n  set @c = Bar(d)\n]%%',
+            AMP,
+            ['1:18 Foo', '2:12 Bar'],
+        ],
+        [
+            'an AMPscript script tag',
+            '<p> <script runat="server" language="ampscript">set @a = Foo(b)</script>',
+            AMP,
+            ['1:58 Foo'],
+        ],
+        [
+            'the first and a later line of server-side JavaScript',
+            '<p>\n  <script runat="server">a.forEach(b);\na.map(b);</script>',
+            SSJS,
+            ['2:28 forEach', '3:3 map'],
+        ],
+        ['Windows line breaks', '<p>\r\n<p> %%=Foo(a)=%%', AMP, ['2:8 Foo']],
+        ['a byte-order mark', '\u{FEFF}<p> %%=Foo(a)=%%', AMP, ['1:8 Foo']],
+    ]) {
+        it(name, async () => {
+            assert.deepEqual(await marked(code, ruleId), expected);
+        });
+    }
+
+    it('an .amp file', async () => {
+        const code = '<p>Hello %%=ProperCse(firstname)=%%,</p>';
+        assert.deepEqual(await marked(code, AMP, 'page.amp'), ['1:13 ProperCse']);
+    });
+
+    it('a document that also has browser JavaScript and Handlebars', async () => {
+        const code = '<p>%%=Foo(a)=%% <script>debugger;</script> {{bar baz}}';
+        const extra = [
+            { files: ['**/*.mjs'], rules: { 'no-debugger': 'error' } },
+            { files: ['**/*.html/*.hbs'], rules: { 'sfmc/hbs-no-unknown-helper': 'error' } },
+        ];
+        assert.deepEqual(await marked(code, AMP, 'page.html', extra), ['1:7 Foo']);
+        assert.deepEqual(await marked(code, 'no-debugger', 'page.html', extra), ['1:25 debugger;']);
+        assert.deepEqual(await marked(code, 'sfmc/hbs-no-unknown-helper', 'page.html', extra), [
+            '1:44 {{bar baz}}',
+        ]);
+    });
+
+    it('a syntax error, which has no end', () => {
+        const html = '<p> <script runat="server">var a = ;</script>';
+        for (const [cut, restore] of [
+            [preprocess, postprocess],
+            [ssjsPreprocess, ssjsPostprocess],
+        ]) {
+            cut(html, 'page.html');
+            assert.deepEqual(restore([[{ line: 1, column: 9 }]], 'page.html'), [
+                { line: 1, column: 36 },
+            ]);
+        }
+    });
+
+    it('the AMPscript-only processor', () => {
+        ampscriptPreprocess('<p>%%=Foo(a)=%% %%[ x ]%%', 'page.html');
+        const found = { line: 1, column: 4, endLine: 1, endColumn: 7 };
+        assert.deepEqual(ampscriptPostprocess([[found], [found]], 'page.html'), [
+            { line: 1, column: 7, endLine: 1, endColumn: 10 },
+            { line: 1, column: 20, endLine: 1, endColumn: 23 },
+        ]);
     });
 });
 
